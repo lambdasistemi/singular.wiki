@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-09T15:35:55.401Z",
+  "updatedAt": "2026-09-09T15:53:50.615Z",
   "operationalState": "paused",
-  "summary": "As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract so that my application can rely on its uniqueness and lifecycle rules. Planning is founded; execution awaits commissioning. The naming lifecycle is a concrete on-chain test application, not evidence of consumer readiness by itself. Off-chain product scope remains open. The Scalus spike is the next bounded experiment. Shared MPFS code factoring is a possible later milestone only.\n\n```mermaid\nflowchart LR\n  C[cardano-keri consumer] -->|agreed transaction shapes| S[Singular on-chain registry and policies]\n  N[Naming contract test application] -->|bounded lifecycle cases| S\n  H[Test-only transaction fixtures] -->|compiled on-chain positive and negative checks| S\n  S -->|reproducible artifacts and measured evidence| A[Independent consumer acceptance]\n```",
+  "summary": "As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract so that my application can rely on its uniqueness and lifecycle rules. Planning is founded; execution awaits commissioning. The naming lifecycle is a concrete on-chain test application, not evidence of consumer readiness by itself. Off-chain product scope remains open. Contract design is the next planned work; no execution or implementation language is selected. The Scalus experiment is deferred outside this milestone. Shared MPFS code factoring is a possible later milestone only.\n\n```mermaid\nflowchart LR\n  C[cardano-keri consumer] -->|agreed transaction shapes| S[Singular on-chain registry and policies]\n  N[Naming contract test application] -->|bounded lifecycle cases| S\n  H[Test-only transaction fixtures] -->|compiled on-chain positive and negative checks| S\n  S -->|reproducible artifacts and measured evidence| A[Independent consumer acceptance]\n``` Each epic delivers its own runnable, versioned release: executable contracts/scenarios, on-chain claims/maintenance, recovery/permanent retirement, then independently accepted consumer conformance. Each successor extends the prior accepted artifact; packaging and release checks belong to every epic.",
   "groups": [
     {
       "id": "consumer",
@@ -22,13 +22,17 @@
     {
       "id": "decisions",
       "title": "Open product decisions"
+    },
+    {
+      "id": "deferred",
+      "title": "Deferred work outside this milestone"
     }
   ],
   "stories": [
     {
       "id": "scalus-feasibility",
-      "group": "assurance",
-      "title": "Test Haskell interoperability before Scalus adoption",
+      "group": "deferred",
+      "title": "Deferred Scalus experiment outside this milestone",
       "persona": "a Singular on-chain developer",
       "want": "a bounded Scala/Scalus feasibility experiment",
       "benefit": "toolchain selection follows measured registry compatibility and turnaround",
@@ -41,13 +45,13 @@
             "url": "https://github.com/lambdasistemi/singular/issues/14"
           }
         ],
-        "note": "Standalone first spike; metadata filed, execution not commissioned."
+        "note": "Open deferred backlog experiment #14, deliberately excluded from this milestone and its critical path. No date or future milestone assigned; bounded Haskell interoperability criteria retained."
       },
-      "owner": "paolino; ticket owner not yet commissioned",
-      "state": "planned",
-      "summary": "Concrete next executable task after setup; Haskell interoperability is the first gate. No Scala adoption, migration or implementation lane started.",
+      "owner": "paolino; deferred, no execution owner commissioned",
+      "state": "blocked",
+      "summary": "Deferred by operator ruling outside this milestone. Blocker: a new explicit decision is required before reconsideration. The experiment remains open and unexecuted; no technical disproof or permanent rejection is claimed.",
       "acceptance": "FIRST GATE: inspect the actual Haskell cardano-keri consumer contract, then consume a small Scalus-produced script through a Haskell transaction/serialization harness aligned with that consumer. Match datum, redeemer and parameter encodings and demonstrate positive and negative compiled execution. A Scala-only emulator does not pass. Reuse existing Haskell tooling where possible; measure adapter and duplicated encoder/builder/type burden. Do not invent a full final registry ABI for this spike. Isolate a pinned Scala/Scalus module in Singular with Nix reproduction; compile a representative validator/policy path to actual Plutus V3/UPLC; test positive and negative request/NFT coupling with an actual MPF proof compatibility probe. Measure cold and incremental edit-compile-test turnaround, script size and execution budget. Distinguish source execution, compiled UPLC, emulator and real-ledger observations. Use frozen semantics/vectors; report bounded MPF blockers and effort estimates instead of rewriting a library. Return reproducible evidence and proceed/change/stop recommendation, without production adoption or benchmarking superiority claims. Judge end-to-end delivery effort, Haskell integration and future common-code reuse alongside Scala turnaround; stop or recommend Haskell if duplication is substantial or consumer requirements fail.",
-      "next": "Project owner commissions the standalone spike under a fixed bounded contract.",
+      "next": "Await explicit reconsideration; do not commission or schedule it. Contract design #15 proceeds as the next planned work without this dependency.",
       "dependencies": [],
       "evidence": []
     },
@@ -76,11 +80,9 @@
       "owner": "paolino; future epic owner not commissioned",
       "state": "planned",
       "summary": "Planned scope; no implementation or acceptance claimed by founding setup.",
-      "acceptance": "Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions.",
-      "next": "Commission the owning epic after its prerequisites are settled.",
-      "dependencies": [
-        "scalus-feasibility"
-      ],
+      "acceptance": "Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof/audit evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
+      "next": "Contract design #15 is the next planned work, subject to separate commissioning. No implementation language is selected. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.",
+      "dependencies": [],
       "evidence": []
     },
     {
@@ -109,10 +111,8 @@
       "state": "planned",
       "summary": "Planned scope; no implementation or acceptance claimed by founding setup.",
       "acceptance": "Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.",
-      "next": "Commission the owning epic after its prerequisites are settled.",
-      "dependencies": [
-        "scalus-feasibility"
-      ],
+      "next": "Contract design #15 is the next planned work, subject to separate commissioning. No implementation language is selected.",
+      "dependencies": [],
       "evidence": []
     },
     {
@@ -145,7 +145,6 @@
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
-        "scalus-feasibility",
         "permanent-over"
       ],
       "evidence": []
@@ -171,12 +170,11 @@
       "owner": "paolino; future epic owner not commissioned",
       "state": "planned",
       "summary": "Planned scope; no implementation or acceptance claimed by founding setup.",
-      "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name.",
-      "next": "Commission the owning epic after its prerequisites are settled.",
+      "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
+      "next": "Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.",
       "dependencies": [
         "consumer-contract",
-        "registry-bootstrap",
-        "scalus-feasibility"
+        "registry-bootstrap"
       ],
       "evidence": []
     },
@@ -293,8 +291,8 @@
       "owner": "paolino; future epic owner not commissioned",
       "state": "planned",
       "summary": "Planned scope; no implementation or acceptance claimed by founding setup.",
-      "acceptance": "Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output.",
-      "next": "Commission the owning epic after its prerequisites are settled.",
+      "acceptance": "Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
+      "next": "Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.",
       "dependencies": [
         "recover-control"
       ],
@@ -383,8 +381,8 @@
       "owner": "paolino; future epic owner not commissioned",
       "state": "planned",
       "summary": "Planned scope; no implementation or acceptance claimed by founding setup.",
-      "acceptance": "Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup.",
-      "next": "Commission the owning epic after its prerequisites are settled.",
+      "acceptance": "Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
+      "next": "Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.",
       "dependencies": [
         "consumer-conformance",
         "permanent-over",

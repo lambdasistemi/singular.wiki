@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-09T15:35:55.401Z**. Team: **PAUSED**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-09T15:53:50.615Z**. Team: **PAUSED**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract so that my application can rely on its uniqueness and lifecycle rules. Planning is founded; execution awaits commissioning. The naming lifecycle is a concrete on-chain test application, not evidence of consumer readiness by itself. Off-chain product scope remains open. The Scalus spike is the next bounded experiment. Shared MPFS code factoring is a possible later milestone only.
+As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract so that my application can rely on its uniqueness and lifecycle rules. Planning is founded; execution awaits commissioning. The naming lifecycle is a concrete on-chain test application, not evidence of consumer readiness by itself. Off-chain product scope remains open. Contract design is the next planned work; no execution or implementation language is selected. The Scalus experiment is deferred outside this milestone. Shared MPFS code factoring is a possible later milestone only.
 
 ```mermaid
 flowchart LR
@@ -10,7 +10,7 @@ flowchart LR
   N[Naming contract test application] -->|bounded lifecycle cases| S
   H[Test-only transaction fixtures] -->|compiled on-chain positive and negative checks| S
   S -->|reproducible artifacts and measured evidence| A[Independent consumer acceptance]
-```
+``` Each epic delivers its own runnable, versioned release: executable contracts/scenarios, on-chain claims/maintenance, recovery/permanent retirement, then independently accepted consumer conformance. Each successor extends the prior accepted artifact; packaging and release checks belong to every epic.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -29,24 +29,25 @@ gantt
     tickInterval 1day
     todayMarker off
     section Consumer integration stories
-    consumer-contract Agree the consumer boundary [planned] :consumer-contract, 2025-01-02, 1d
-    registry-bootstrap Initialize one canonical registry [planned] :registry-bootstrap, 2025-01-02, 1d
-    consumer-conformance Use Singular from cardano-keri [planned] :consumer-conformance, 2025-01-08, 1d
+    consumer-contract Agree the consumer boundary [planned] :consumer-contract, 2025-01-01, 1d
+    registry-bootstrap Initialize one canonical registry [planned] :registry-bootstrap, 2025-01-01, 1d
+    consumer-conformance Use Singular from cardano-keri [planned] :consumer-conformance, 2025-01-07, 1d
     section Naming contract demonstration stories
-    claim-name Claim an absent name [planned] :claim-name, 2025-01-03, 1d
-    withdraw-insert Withdraw an unfulfilled claim [planned] :withdraw-insert, 2025-01-03, 1d
-    maintain-address Set replace or clear a payment destination [planned] :maintain-address, 2025-01-04, 1d
-    recover-control Recover after losing the everyday key [planned] :recover-control, 2025-01-05, 1d
-    retire-name Retire personally or with a fixed quorum [planned] :retire-name, 2025-01-06, 1d
-    permanent-over Distinguish pending retirement from permanent Over [planned] :permanent-over, 2025-01-07, 1d
+    claim-name Claim an absent name [planned] :claim-name, 2025-01-02, 1d
+    withdraw-insert Withdraw an unfulfilled claim [planned] :withdraw-insert, 2025-01-02, 1d
+    maintain-address Set replace or clear a payment destination [planned] :maintain-address, 2025-01-03, 1d
+    recover-control Recover after losing the everyday key [planned] :recover-control, 2025-01-04, 1d
+    retire-name Retire personally or with a fixed quorum [planned] :retire-name, 2025-01-05, 1d
+    permanent-over Distinguish pending retirement from permanent Over [planned] :permanent-over, 2025-01-06, 1d
     section Assurance and reproducibility stories
-    scalus-feasibility Test Haskell interoperability before Scalus adoption [planned] :scalus-feasibility, 2025-01-01, 1d
     generic-proof Coordinate foundational proof work [planned] :generic-proof, 2025-01-01, 1d
-    reproducible-onchain Reproduce and independently accept the on-chain artifact [planned] :reproducible-onchain, 2025-01-09, 1d
+    reproducible-onchain Reproduce and independently accept the on-chain artifact [planned] :reproducible-onchain, 2025-01-08, 1d
     scope-custody Maintain honest acceptance boundaries [standing] :milestone, scope-custody, 2025-01-01, 0d
     section Open product decisions
     offchain-decision Discuss off-chain product scope [decision] :crit, offchain-decision, 2025-01-01, 1d
     possible-factoring Consider later MPFS common-code factoring [decision] :crit, possible-factoring, 2025-01-01, 1d
+    section Deferred work outside this milestone
+    scalus-feasibility Deferred Scalus experiment outside this milestone [blocked] :crit, scalus-feasibility, 2025-01-01, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -67,11 +68,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
 
-**Acceptance:** Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions.
+**Acceptance:** Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof/audit evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
-**Dependencies:** [scalus-feasibility: Test Haskell interoperability before Scalus adoption](#scalus-feasibility)
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Contract design #15 is the next planned work, subject to separate commissioning. No implementation language is selected. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.
 
 **Evidence:** No completion evidence claimed.
 
@@ -85,9 +86,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Acceptance:** Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.
 
-**Dependencies:** [scalus-feasibility: Test Haskell interoperability before Scalus adoption](#scalus-feasibility)
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Contract design #15 is the next planned work, subject to separate commissioning. No implementation language is selected.
 
 **Evidence:** No completion evidence claimed.
 
@@ -101,7 +102,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
-**Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [scalus-feasibility: Test Haskell interoperability before Scalus adoption](#scalus-feasibility); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
+**Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
 **Next:** Commission the owning epic after its prerequisites are settled.
 
@@ -126,11 +127,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
 
-**Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name.
+**Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
-**Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [scalus-feasibility: Test Haskell interoperability before Scalus adoption](#scalus-feasibility)
+**Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap)
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.
 
 **Evidence:** No completion evidence claimed.
 
@@ -190,11 +191,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
 
-**Acceptance:** Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output.
+**Acceptance:** Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [recover-control: Recover after losing the everyday key](#recover-control)
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.
 
 **Evidence:** No completion evidence claimed.
 
@@ -218,26 +219,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [scalus-feasibility Test Haskell interoperability before Scalus adoption](#scalus-feasibility) | enabler | Ticketed — [#14 Scalus feasibility spike](https://github.com/lambdasistemi/singular/issues/14) | planned | paolino; ticket owner not yet commissioned |
 | [generic-proof Coordinate foundational proof work](#generic-proof) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#10 existing operator-owned foundation](https://github.com/lambdasistemi/singular/issues/10) | planned | paolino, existing operator-owned issue10 |
 | [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino; future epic owner not commissioned |
 | [scope-custody Maintain honest acceptance boundaries](#scope-custody) | operation | Standing obligation | standing | Singular milestone owner |
-
-### scalus-feasibility
-
-**As a Singular on-chain developer, I want a bounded Scala/Scalus feasibility experiment, so that toolchain selection follows measured registry compatibility and turnaround.**
-
-**Tracking:** Ticketed. Standalone first spike; metadata filed, execution not commissioned. [#14 Scalus feasibility spike](https://github.com/lambdasistemi/singular/issues/14).
-
-**Now — planned:** Concrete next executable task after setup; Haskell interoperability is the first gate. No Scala adoption, migration or implementation lane started.
-
-**Acceptance:** FIRST GATE: inspect the actual Haskell cardano-keri consumer contract, then consume a small Scalus-produced script through a Haskell transaction/serialization harness aligned with that consumer. Match datum, redeemer and parameter encodings and demonstrate positive and negative compiled execution. A Scala-only emulator does not pass. Reuse existing Haskell tooling where possible; measure adapter and duplicated encoder/builder/type burden. Do not invent a full final registry ABI for this spike. Isolate a pinned Scala/Scalus module in Singular with Nix reproduction; compile a representative validator/policy path to actual Plutus V3/UPLC; test positive and negative request/NFT coupling with an actual MPF proof compatibility probe. Measure cold and incremental edit-compile-test turnaround, script size and execution budget. Distinguish source execution, compiled UPLC, emulator and real-ledger observations. Use frozen semantics/vectors; report bounded MPF blockers and effort estimates instead of rewriting a library. Return reproducible evidence and proceed/change/stop recommendation, without production adoption or benchmarking superiority claims. Judge end-to-end delivery effort, Haskell integration and future common-code reuse alongside Scala turnaround; stop or recommend Haskell if duplication is substantial or consumer requirements fail.
-
-**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
-
-**Next:** Project owner commissions the standalone spike under a fixed bounded contract.
-
-**Evidence:** No completion evidence claimed.
 
 ### generic-proof
 
@@ -263,11 +247,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
 
-**Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup.
+**Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, independent acceptance and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.
 
 **Evidence:** No completion evidence claimed.
 
@@ -326,10 +310,32 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** No completion evidence claimed.
 
+## Deferred work outside this milestone
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [scalus-feasibility Deferred Scalus experiment outside this milestone](#scalus-feasibility) | enabler | Ticketed — [#14 Scalus feasibility spike](https://github.com/lambdasistemi/singular/issues/14) | blocked | paolino; deferred, no execution owner commissioned |
+
+### scalus-feasibility
+
+**As a Singular on-chain developer, I want a bounded Scala/Scalus feasibility experiment, so that toolchain selection follows measured registry compatibility and turnaround.**
+
+**Tracking:** Ticketed. Open deferred backlog experiment #14, deliberately excluded from this milestone and its critical path. No date or future milestone assigned; bounded Haskell interoperability criteria retained. [#14 Scalus feasibility spike](https://github.com/lambdasistemi/singular/issues/14).
+
+**Now — blocked:** Deferred by operator ruling outside this milestone. Blocker: a new explicit decision is required before reconsideration. The experiment remains open and unexecuted; no technical disproof or permanent rejection is claimed.
+
+**Acceptance:** FIRST GATE: inspect the actual Haskell cardano-keri consumer contract, then consume a small Scalus-produced script through a Haskell transaction/serialization harness aligned with that consumer. Match datum, redeemer and parameter encodings and demonstrate positive and negative compiled execution. A Scala-only emulator does not pass. Reuse existing Haskell tooling where possible; measure adapter and duplicated encoder/builder/type burden. Do not invent a full final registry ABI for this spike. Isolate a pinned Scala/Scalus module in Singular with Nix reproduction; compile a representative validator/policy path to actual Plutus V3/UPLC; test positive and negative request/NFT coupling with an actual MPF proof compatibility probe. Measure cold and incremental edit-compile-test turnaround, script size and execution budget. Distinguish source execution, compiled UPLC, emulator and real-ledger observations. Use frozen semantics/vectors; report bounded MPF blockers and effort estimates instead of rewriting a library. Return reproducible evidence and proceed/change/stop recommendation, without production adoption or benchmarking superiority claims. Judge end-to-end delivery effort, Haskell integration and future common-code reuse alongside Scala turnaround; stop or recommend Haskell if duplication is substantial or consumer requirements fail.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Await explicit reconsideration; do not commission or schedule it. Contract design #15 proceeds as the next planned work without this dependency.
+
+**Evidence:** No completion evidence claimed.
+
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `7e136ee0cef647d1d999a16e1f493e23918cb0052574c65cf292ee33e64e4c2e`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b95060d081ed6bfeaf7e582938d36a07498d6bd03ba6ee2d212bbaa09535d104`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
