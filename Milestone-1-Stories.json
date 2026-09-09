@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-09T16:19:18.998Z",
+  "updatedAt": "2026-09-09T16:29:10.382Z",
   "operationalState": "paused",
-  "summary": "As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract. Naming is its bounded test application. Each epic delivers a versioned release extending its predecessor. Planning is recorded; execution is uncommissioned.\n\nThe first release starts with a direct copy from the MPFS on-chain repository: validators in onchain/ and its existing Haskell transaction builders and devnet support in offchain/. Preserve existing locks unchanged; perform only file and provenance checks, with no compilation or test execution during the copy. The separate off-chain service and indexer are excluded. Existing relative build paths are recorded for later adaptation.\n\nThe next increments deliver a naming-specific simulator in the docs, then concrete registry and cardano-keri contract scenarios. The currently published generic registry simulator allows Delete and does not satisfy this release. Naming forbids Delete and reuse; generic behavior remains separate. Later epic releases implement claims and maintenance on the ledger, recovery and retirement, then independently accepted consumer conformance. Scalus remains deferred outside this milestone; common-code factoring is not part of the import.\n\n```mermaid\nflowchart LR\n  B[MPFS validators and Haskell devnet support] -->|copy source and existing locks| I[Imported baseline]\n  I -->|extend with naming journeys| S[Naming simulator in docs]\n  S -->|bind consumer scenarios| C[First contract and simulator release]\n  C -->|implement claims and maintenance| L[Ledger release]\n  L -->|add recovery and retirement| R[Lifecycle release]\n  R -->|verify consumer requirements| A[Consumer conformance release]\n```",
+  "summary": "As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract. Naming is its bounded test application. Each epic delivers a versioned release extending its predecessor. Planning is recorded; execution is uncommissioned.\n\nThe second epic starts with source-copy ticket #19 from the MPFS on-chain repository: validators in onchain/ and its existing Haskell transaction builders and devnet support in offchain/. Preserve existing locks unchanged; perform only file and provenance checks, with no compilation or test execution during the copy. The separate off-chain service and indexer are excluded. Existing relative build paths are recorded for later adaptation.\n\nThe first epic starts with #20 and delivers a naming-specific simulator in the docs, then concrete registry and cardano-keri contract scenarios. Its release in #25 supplies the model and contracts used by the second epic; it does not contain or depend on the copied MPFS source. The currently published generic registry simulator allows Delete and does not satisfy this release. Naming forbids Delete and reuse; generic behavior remains separate. Later epic releases implement claims and maintenance on the ledger, recovery and retirement, then independently accepted consumer conformance. Scalus remains deferred outside this milestone; common-code factoring is not part of the import.\n\n```mermaid\nflowchart LR\n  S[Naming simulator and executable models] -->|freeze contracts and verify scenarios| C[First simulator and contract release]\n  C -->|start second epic with source and lock copy| I[MPFS validators and Haskell transaction support]\n  I -->|adapt and test claims and maintenance| L[Ledger release]\n  L -->|add recovery and retirement| R[Lifecycle release]\n  R -->|verify consumer requirements| A[Consumer conformance release]\n```",
   "groups": [
     {
       "id": "consumer",
@@ -55,7 +55,7 @@
       "state": "blocked",
       "summary": "Deferred by operator ruling outside this milestone. Blocker: a new explicit decision is required before reconsideration. The experiment remains open and unexecuted; no technical disproof or permanent rejection is claimed.",
       "acceptance": "FIRST GATE: inspect the actual Haskell cardano-keri consumer contract, then consume a small Scalus-produced script through a Haskell transaction/serialization harness aligned with that consumer. Match datum, redeemer and parameter encodings and demonstrate positive and negative compiled execution. A Scala-only emulator does not pass. Reuse existing Haskell tooling where possible; measure adapter and duplicated encoder/builder/type burden. Do not invent a full final registry ABI for this spike. Isolate a pinned Scala/Scalus module in Singular with Nix reproduction; compile a representative validator/policy path to actual Plutus V3/UPLC; test positive and negative request/NFT coupling with an actual MPF proof compatibility probe. Measure cold and incremental edit-compile-test turnaround, script size and execution budget. Distinguish source execution, compiled UPLC, emulator and real-ledger observations. Use frozen semantics/vectors; report bounded MPF blockers and effort estimates instead of rewriting a library. Return reproducible evidence and proceed/change/stop recommendation, without production adoption or benchmarking superiority claims. Judge end-to-end delivery effort, Haskell integration and future common-code reuse alongside Scala turnaround; stop or recommend Haskell if duplication is substantial or consumer requirements fail.",
-      "next": "Await explicit reconsideration; the first epic starts with source import #19 without this dependency.",
+      "next": "Await explicit reconsideration; the first epic starts with simulator ticket #20 without this dependency.",
       "dependencies": [],
       "evidence": []
     },
@@ -191,7 +191,8 @@
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
-        "m1-simulation-release"
+        "m1-simulation-release",
+        "mpfs-source-baseline"
       ],
       "evidence": []
     },
@@ -434,7 +435,7 @@
       "state": "decision",
       "summary": "Operator settled the minimal support scope; implementation remains planned.",
       "acceptance": "Reuse the Haskell support in cardano-mpfs-onchain. The separate service and indexer are excluded. No production SDK, wallet integration or resolver service is adopted. Copy source and locks first without compilation; later transaction and devnet execution belongs to the relevant ledger slices.",
-      "next": "Apply this boundary in the source import and later ledger releases.",
+      "next": "Apply this boundary in source import #19 at the start of #16 and later ledger work.",
       "dependencies": [],
       "evidence": []
     },
@@ -482,7 +483,7 @@
     },
     {
       "id": "mpfs-source-baseline",
-      "group": "simulation",
+      "group": "assurance",
       "title": "Obtain the copied source baseline",
       "persona": "a Singular developer or reviewer",
       "want": "the existing MPFS validators and Haskell transaction/devnet support in two directories",
@@ -492,22 +493,24 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#15",
-            "url": "https://github.com/lambdasistemi/singular/issues/15"
+            "label": "#16",
+            "url": "https://github.com/lambdasistemi/singular/issues/16"
           },
           {
             "label": "#19",
             "url": "https://github.com/lambdasistemi/singular/issues/19"
           }
         ],
-        "note": "Ordered child of the first epic; planned only."
+        "note": "First child of #16, after the accepted #15 release; no import belongs to #15."
       },
       "owner": "paolino; execution owner not commissioned",
       "state": "planned",
       "summary": "Planned; no implementation, compilation or acceptance claimed.",
       "acceptance": "Copy one frozen committed source revision from cardano-mpfs-onchain, preserving licenses, existing locks and file provenance. Exclude the separate service and indexer. No compilation, test execution, factoring, path repair or dependency updates. Record inherited relative paths for later adaptation.",
-      "next": "Commission #19 after its prerequisites are accepted.",
-      "dependencies": [],
+      "next": "Commission #19 at the start of #16 after #15 is accepted.",
+      "dependencies": [
+        "m1-simulation-release"
+      ],
       "evidence": []
     },
     {
@@ -537,9 +540,7 @@
       "summary": "Planned; no implementation, compilation or acceptance claimed.",
       "acceptance": "Show pending versus registered state, claim uniqueness at fold and duplicate refusal. Enforce naming Delete/reuse refusal in transitions. Distinguish the generic simulator. Publish a candidate-bound docs preview.",
       "next": "Commission #20 after its prerequisites are accepted.",
-      "dependencies": [
-        "mpfs-source-baseline"
-      ],
+      "dependencies": [],
       "evidence": []
     },
     {
@@ -643,7 +644,7 @@
       "group": "simulation",
       "title": "Obtain the verified simulator and contract release",
       "persona": "a Singular developer or reviewer",
-      "want": "one retrievable first release containing the baseline and playable naming and consumer scenarios",
+      "want": "one retrievable first release containing playable naming and consumer scenarios with frozen model/contracts",
       "benefit": "the first release has an observable, reproducible result",
       "kind": "product",
       "tracking": {
