@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-09T16:35:25.196Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-09T17:00:43.871Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract. Naming is its bounded test application. Each epic delivers a versioned release extending its predecessor. Execution is commissioned for the first model/contract/simulator epic. Its owner has started; the ledger epics remain planned.
 
@@ -16,6 +16,8 @@ flowchart LR
   L -->|add recovery and retirement| R[Lifecycle release]
   R -->|verify consumer requirements| A[Consumer conformance release]
 ```
+
+Documentation-link maintenance is tracked separately in issue #26 and PR #28, outside the milestone epic sequence.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -38,7 +40,7 @@ gantt
     registry-bootstrap Initialize one canonical registry [planned] :registry-bootstrap, 2025-01-05, 1d
     consumer-conformance Use Singular from cardano-keri [planned] :consumer-conformance, 2025-01-13, 1d
     section First release simulation stories
-    sim-claim Play a naming claim in the docs [planned] :sim-claim, 2025-01-01, 1d
+    sim-claim Play a naming claim in the docs [in-progress] :active, sim-claim, 2025-01-01, 1d
     sim-maintenance Play address maintenance and pending withdrawal [planned] :sim-maintenance, 2025-01-02, 1d
     sim-recovery Play recovery with the next key [planned] :sim-recovery, 2025-01-03, 1d
     sim-retirement Play permanent naming retirement [planned] :sim-retirement, 2025-01-04, 1d
@@ -124,7 +126,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [sim-claim Play a naming claim in the docs](#sim-claim) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#20](https://github.com/lambdasistemi/singular/issues/20) | planned | paolino; epic owner active, ticket startup in progress |
+| [sim-claim Play a naming claim in the docs](#sim-claim) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#20](https://github.com/lambdasistemi/singular/issues/20), [PR #27](https://github.com/lambdasistemi/singular/pull/27) | in-progress | paolino; ticket owner active |
 | [sim-maintenance Play address maintenance and pending withdrawal](#sim-maintenance) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#21](https://github.com/lambdasistemi/singular/issues/21) | planned | paolino; execution owner not commissioned |
 | [sim-recovery Play recovery with the next key](#sim-recovery) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#22](https://github.com/lambdasistemi/singular/issues/22) | planned | paolino; execution owner not commissioned |
 | [sim-retirement Play permanent naming retirement](#sim-retirement) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#23](https://github.com/lambdasistemi/singular/issues/23) | planned | paolino; execution owner not commissioned |
@@ -134,15 +136,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a Singular developer or reviewer, I want to submit and fold a naming claim, so that the first release has an observable, reproducible result.**
 
-**Tracking:** Ticketed. Ordered child of the first epic; planned only. [#15](https://github.com/lambdasistemi/singular/issues/15), [#20](https://github.com/lambdasistemi/singular/issues/20).
+**Tracking:** Ticketed. Ordered child of the first epic; planned only. [#15](https://github.com/lambdasistemi/singular/issues/15), [#20](https://github.com/lambdasistemi/singular/issues/20), [PR #27](https://github.com/lambdasistemi/singular/pull/27).
 
-**Now — planned:** Planned; no implementation, compilation or acceptance claimed.
+**Now — in-progress:** Draft PR #27 is open for the naming model and simulator slice; no acceptance or release is claimed.
 
 **Acceptance:** Show pending versus registered state, claim uniqueness at fold and duplicate refusal. Enforce naming Delete/reuse refusal in transitions. Distinguish the generic simulator. Publish a candidate-bound docs preview.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Start the ticket owner for #20; establish the naming Lean slice before its matching simulator.
+**Next:** Complete the claim model, matching simulator and independent verification in PR #27.
 
 **Evidence:** No completion evidence claimed.
 
@@ -455,6 +457,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e56b70a384d58df64c22534eb07333d055ff85fb72c10eba8c719a82c2540c55`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4acd0238e4d3e380476a062b53741deadd6df483f701dd9ed991a35f07e9edfe`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

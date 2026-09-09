@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-09T16:35:25.196Z",
+  "updatedAt": "2026-09-09T17:00:43.871Z",
   "operationalState": "running",
-  "summary": "As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract. Naming is its bounded test application. Each epic delivers a versioned release extending its predecessor. Execution is commissioned for the first model/contract/simulator epic. Its owner has started; the ledger epics remain planned.\n\nThe second epic starts with source-copy ticket #19 from the MPFS on-chain repository: validators in onchain/ and its existing Haskell transaction builders and devnet support in offchain/. Preserve existing locks unchanged; perform only file and provenance checks, with no compilation or test execution during the copy. The separate off-chain service and indexer are excluded. Existing relative build paths are recorded for later adaptation.\n\nThe first epic starts with #20 and delivers a naming-specific simulator in the docs, then concrete registry and cardano-keri contract scenarios. Its release in #25 supplies the model and contracts used by the second epic; it does not contain or depend on the copied MPFS source. The currently published generic registry simulator allows Delete and does not satisfy this release. Naming forbids Delete and reuse; generic behavior remains separate. Later epic releases implement claims and maintenance on the ledger, recovery and retirement, then independently accepted consumer conformance. Scalus remains deferred outside this milestone; common-code factoring is not part of the import.\n\n```mermaid\nflowchart LR\n  S[Naming simulator and executable models] -->|freeze contracts and verify scenarios| C[First simulator and contract release]\n  C -->|start second epic with source and lock copy| I[MPFS validators and Haskell transaction support]\n  I -->|adapt and test claims and maintenance| L[Ledger release]\n  L -->|add recovery and retirement| R[Lifecycle release]\n  R -->|verify consumer requirements| A[Consumer conformance release]\n```",
+  "summary": "As a cardano-keri integrator, I want a reproducible, verified Singular on-chain registry and consumer contract. Naming is its bounded test application. Each epic delivers a versioned release extending its predecessor. Execution is commissioned for the first model/contract/simulator epic. Its owner has started; the ledger epics remain planned.\n\nThe second epic starts with source-copy ticket #19 from the MPFS on-chain repository: validators in onchain/ and its existing Haskell transaction builders and devnet support in offchain/. Preserve existing locks unchanged; perform only file and provenance checks, with no compilation or test execution during the copy. The separate off-chain service and indexer are excluded. Existing relative build paths are recorded for later adaptation.\n\nThe first epic starts with #20 and delivers a naming-specific simulator in the docs, then concrete registry and cardano-keri contract scenarios. Its release in #25 supplies the model and contracts used by the second epic; it does not contain or depend on the copied MPFS source. The currently published generic registry simulator allows Delete and does not satisfy this release. Naming forbids Delete and reuse; generic behavior remains separate. Later epic releases implement claims and maintenance on the ledger, recovery and retirement, then independently accepted consumer conformance. Scalus remains deferred outside this milestone; common-code factoring is not part of the import.\n\n```mermaid\nflowchart LR\n  S[Naming simulator and executable models] -->|freeze contracts and verify scenarios| C[First simulator and contract release]\n  C -->|start second epic with source and lock copy| I[MPFS validators and Haskell transaction support]\n  I -->|adapt and test claims and maintenance| L[Ledger release]\n  L -->|add recovery and retirement| R[Lifecycle release]\n  R -->|verify consumer requirements| A[Consumer conformance release]\n```\n\nDocumentation-link maintenance is tracked separately in issue #26 and PR #28, outside the milestone epic sequence.",
   "groups": [
     {
       "id": "consumer",
@@ -531,15 +531,19 @@
           {
             "label": "#20",
             "url": "https://github.com/lambdasistemi/singular/issues/20"
+          },
+          {
+            "label": "PR #27",
+            "url": "https://github.com/lambdasistemi/singular/pull/27"
           }
         ],
         "note": "Ordered child of the first epic; planned only."
       },
-      "owner": "paolino; epic owner active, ticket startup in progress",
-      "state": "planned",
-      "summary": "Planned; no implementation, compilation or acceptance claimed.",
+      "owner": "paolino; ticket owner active",
+      "state": "in-progress",
+      "summary": "Draft PR #27 is open for the naming model and simulator slice; no acceptance or release is claimed.",
       "acceptance": "Show pending versus registered state, claim uniqueness at fold and duplicate refusal. Enforce naming Delete/reuse refusal in transitions. Distinguish the generic simulator. Publish a candidate-bound docs preview.",
-      "next": "Start the ticket owner for #20; establish the naming Lean slice before its matching simulator.",
+      "next": "Complete the claim model, matching simulator and independent verification in PR #27.",
       "dependencies": [],
       "evidence": []
     },
