@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-10T12:02:59.573Z",
+  "updatedAt": "2026-09-10T13:06:43.824Z",
   "operationalState": "running",
-  "summary": "The naming-claim simulator is merged and published: users can submit and fold a claim, observe pending versus registered state, and see duplicate or naming Delete attempts refused. The full first release is still incomplete: only #20 of its six children is closed. Maintenance, recovery, retirement and consumer scenarios are being integrated in PR #32; packaging and serialization checks remain open. The two-hour delivery deadline was missed. No versioned first-epic release has been published.\n\nEpic #16 now runs in parallel by operator authorization. Its MPFS source and unchanged locks were copied into onchain/ and offchain/ as a local accepted checkpoint. A separate adaptation commit has passed file-preservation checks; its Aiken blueprint and on-chain flake checks passed. Haskell and devnet verification are in progress. The copied source is not yet merged or released. Final ledger compatibility still depends on the accepted first-epic contracts.\n\nMechanical work uses GLM and Muse. Owners review executable gates directly; separate auditor seats are canceled. Scalus remains deferred outside M1, common-code factoring is excluded, and off-chain support is limited to transaction construction and devnet testing from the on-chain repository. There is no indexer or separate off-chain service.\n\nThe README and documentation link repairs are complete in PR #28, with issues #26 and #29 closed. These repairs were delivered separately from the epic. Cancellation authority and exact refund ownership for an unfulfilled claim still require an operator decision.",
+  "summary": "The naming-claim simulator is merged and published. Users can submit and fold a claim, observe pending versus registered state, and see duplicate or naming Delete attempts refused. Only #20 of the first epic's six children is closed. The two-hour deadline was missed; the complete versioned release remains unfinished.\n\nThe unaccepted lifecycle and consumer model at b39d322 now passes 38 lifecycle proof identities and 38 Lean-derived replay cases, alongside the separate generic, naming and wire inventories. It includes maintenance, committed-key recovery, both retirement routes, refusal cases, canonical initialization and byte-level datum checks. The matching browser and downloadable package are being integrated; earlier limited passes do not establish complete release acceptance.\n\nEpic #16 runs in parallel. The MPFS source and unchanged locks were copied into onchain/ and offchain/ as an accepted local custody checkpoint. Separately recorded adaptations have passed Aiken and Haskell build checks and the real generated-vector comparison. The first repaired devnet recipe failed during Cabal dependency solving because LMDB was missing from pkg-config; its node never started. The development shell is being repaired. No ledger success, merged baseline or released on-chain artifact is claimed.\n\nGLM and Muse handle mechanical work; owners review gates directly and separate auditor seats are canceled. Scalus remains deferred, common-code factoring is excluded, and off-chain support is limited to transaction construction and devnet testing. There is no indexer or separate off-chain service. The independent README/docs link repair is complete in PR #28, with #26 and #29 closed. Claim-cancellation authority and exact refund conditions still require an operator decision.",
   "groups": [
     {
       "id": "consumer",
@@ -87,9 +87,9 @@
       },
       "owner": "Epic #15 owner and implementation contributors",
       "state": "in-progress",
-      "summary": "Source-bound consumer contract and four-field datum are defined. Complete serialization, inline-datum rejection and substitution scenarios are being implemented; no ledger interoperability is claimed.",
+      "summary": "The source-bound four-field datum, exact serialized fixture bytes, inline-only decoding, zero-or-one destination and policy/script substitution checks pass in the unaccepted b39d322 model/headless candidate. Final browser, archive and release acceptance remain open.",
       "acceptance": "Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof and gate evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Complete and run the consumer boundary gates, then integrate the frozen model and docs.",
+      "next": "Verify the complete matching browser and extracted package; settle claim cancellation before full release acceptance.",
       "dependencies": [
         "sim-retirement"
       ],
@@ -97,6 +97,10 @@
         {
           "label": "Unaccepted integration candidate PR #32",
           "url": "https://github.com/lambdasistemi/singular/pull/32"
+        },
+        {
+          "label": "Unaccepted model/headless checkpoint b39d322",
+          "url": "https://github.com/lambdasistemi/singular/commit/b39d322918681a9682e9d19edaf287990bcb9cdf"
         }
       ]
     },
@@ -128,9 +132,9 @@
       },
       "owner": "Epic #15 owner and implementation contributors",
       "state": "in-progress",
-      "summary": "The candidate models canonical-seed initialization and refuses an alternative valid seed. Full consumer identity/substitution coverage remains under implementation.",
+      "summary": "The unaccepted model consumes the canonical seed once and refuses replay, an alternative valid seed, a rival registry and substituted policy/script identities. The 38-row model replay passes; packaged/browser acceptance is pending.",
       "acceptance": "Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.",
-      "next": "Complete source-bound registry/script/policy scenarios and verify the final packaged entry point.",
+      "next": "Verify these same scenarios through the integrated browser and extracted package, then bind the accepted release to epic #16.",
       "dependencies": [
         "sim-retirement"
       ],
@@ -138,6 +142,10 @@
         {
           "label": "Unaccepted integration candidate PR #32",
           "url": "https://github.com/lambdasistemi/singular/pull/32"
+        },
+        {
+          "label": "Unaccepted model/headless checkpoint b39d322",
+          "url": "https://github.com/lambdasistemi/singular/commit/b39d322918681a9682e9d19edaf287990bcb9cdf"
         }
       ]
     },
@@ -387,7 +395,7 @@
       },
       "owner": "paolino, existing operator-owned issue10",
       "state": "planned",
-      "summary": "Existing operator-owned issue #10 is closed. The integrated candidate checks 41 generic declarations separately from 17 naming and 20 lifecycle declarations; this does not settle the remaining consumer obligations.",
+      "summary": "Operator-owned issue #10 remains closed and separate. The current unaccepted candidate checks 41 generic, 17 naming, 38 lifecycle and 4 wire theorem identities under the standard axiom policy; this does not establish ledger conformance.",
       "acceptance": "Refresh issue10 metadata and coordinate new model/theorem scope explicitly; issue closure and merged statements do not establish accepted proof. No duplicate proof lane is commissioned.",
       "next": "Preserve the accepted generic foundation and keep new statement inventories distinct.",
       "dependencies": [],
@@ -523,9 +531,9 @@
       },
       "owner": "Epic #16 owner with GLM and Muse mechanical contributors",
       "state": "in-progress",
-      "summary": "Exact source and unchanged locks accepted as a local custody checkpoint. A separate adaptation commit passed its mechanical gate. Aiken blueprint and on-chain flake checks passed; Haskell and devnet checks continue. No merged or released artifact yet.",
+      "summary": "Exact source and unchanged locks are accepted locally; separate adaptations pass Aiken and Haskell build checks and generated-vector comparison. The devnet recipe failed before node startup on missing LMDB in pkg-config. No merged or released baseline yet.",
       "acceptance": "Copy one frozen committed source revision from cardano-mpfs-onchain, preserving licenses, existing locks and file provenance. Exclude the separate service and indexer. No compilation, test execution, factoring, path repair or dependency updates. Record inherited relative paths for later adaptation.",
-      "next": "Complete functional build and devnet evidence, enforce vector freshness in isolated CI, then submit the functional PR with the preserved import commit.",
+      "next": "Repair the pinned development shell, run the actual devnet scenario, and enforce validated commands in isolated CI before the functional PR.",
       "dependencies": [],
       "evidence": [
         {
@@ -605,7 +613,7 @@
       },
       "owner": "Epic #15 owner and implementation contributors",
       "state": "in-progress",
-      "summary": "Destination maintenance is implemented in the unaccepted candidate. Pending-claim withdrawal remains incomplete because the operator has not settled its authorizer and refund recipient.",
+      "summary": "Maintenance and its refusal cases pass in the unaccepted model/headless candidate. Browser integration continues. Pending-claim withdrawal still needs the operator ruling on authorizer, refund recipient/value and fee treatment.",
       "acceptance": "Set, replace and clear the optional destination without changing control or registry membership. Model exact authorized withdrawal and settled refund rules; reject unauthorized actions.",
       "next": "Continue independent integration; implement withdrawal only after its missing product rule is answered.",
       "dependencies": [
@@ -615,6 +623,10 @@
         {
           "label": "Unaccepted integration candidate PR #32",
           "url": "https://github.com/lambdasistemi/singular/pull/32"
+        },
+        {
+          "label": "Unaccepted model/headless checkpoint b39d322",
+          "url": "https://github.com/lambdasistemi/singular/commit/b39d322918681a9682e9d19edaf287990bcb9cdf"
         }
       ]
     },
@@ -642,7 +654,7 @@
       },
       "owner": "Epic #15 owner and implementation contributors",
       "state": "in-progress",
-      "summary": "Implemented in the unaccepted candidate. Eighteen lifecycle rows are derived from Lean and replayed through Node and the browser; packaged checks and final acceptance remain open.",
+      "summary": "Committed-key recovery, new-controller maintenance and required refusal inputs are implemented in b39d322. The complete lifecycle model replay passes 38 cases; matching browser and package acceptance remain pending.",
       "acceptance": "Require the revealed committed next address and its payment key, preserve the NFT and install a fresh commitment. Reject wrong keys and replay.",
       "next": "Integrate the complete packaged gates and verify the final preview and release artifact.",
       "dependencies": [
@@ -652,6 +664,10 @@
         {
           "label": "Unaccepted integration candidate PR #32",
           "url": "https://github.com/lambdasistemi/singular/pull/32"
+        },
+        {
+          "label": "Unaccepted model/headless checkpoint b39d322",
+          "url": "https://github.com/lambdasistemi/singular/commit/b39d322918681a9682e9d19edaf287990bcb9cdf"
         }
       ]
     },
@@ -679,7 +695,7 @@
       },
       "owner": "Epic #15 owner and implementation contributors",
       "state": "in-progress",
-      "summary": "Implemented in the unaccepted candidate. Eighteen lifecycle rows are derived from Lean and replayed through Node and the browser; packaged checks and final acceptance remain open.",
+      "summary": "Both retirement routes, pending-to-Over, fixed-quorum restrictions, withdrawal/custody/replay refusal and non-reuse are implemented in b39d322. Model replay passes; complete public browser controls and package verification are in progress.",
       "acceptance": "Show irreversible pending retirement and completed Over. Reject withdrawal, insufficient quorum, quorum redirection and name reuse.",
       "next": "Integrate the complete packaged gates and verify the final preview and release artifact.",
       "dependencies": [
@@ -689,6 +705,10 @@
         {
           "label": "Unaccepted integration candidate PR #32",
           "url": "https://github.com/lambdasistemi/singular/pull/32"
+        },
+        {
+          "label": "Unaccepted model/headless checkpoint b39d322",
+          "url": "https://github.com/lambdasistemi/singular/commit/b39d322918681a9682e9d19edaf287990bcb9cdf"
         }
       ]
     },
@@ -716,7 +736,7 @@
       },
       "owner": "Epic #15 owner and implementation contributors",
       "state": "in-progress",
-      "summary": "Release planning PR #30 exists but is held for complete epic content. Extracted-archive reproduction passed for a limited package slice; the integrated archive remains unfinished and current PR #32 CI fails archive safety.",
+      "summary": "Release planning PR #30 is held for complete content. PR #32 contains the expanded model; its generated page awaits the matching UI integration. Limited extracted-archive checks passed earlier, but the complete final archive and published release remain unverified.",
       "acceptance": "Publish the actual naming-specific simulator in docs, with frozen model/contracts, gate evidence, replay instructions, identities and resolved operator play findings. A browser model is not ledger implementation acceptance.",
       "next": "Finish all six child outcomes, pass integrated checks and artifact reproduction, then publish and verify the versioned release.",
       "dependencies": [
@@ -729,6 +749,10 @@
         {
           "label": "Unaccepted integration candidate PR #32",
           "url": "https://github.com/lambdasistemi/singular/pull/32"
+        },
+        {
+          "label": "Unaccepted model/headless checkpoint b39d322",
+          "url": "https://github.com/lambdasistemi/singular/commit/b39d322918681a9682e9d19edaf287990bcb9cdf"
         }
       ]
     }
