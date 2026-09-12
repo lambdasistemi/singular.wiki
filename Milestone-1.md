@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T06:56:15.496Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T06:57:52.331Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
@@ -38,7 +38,7 @@ gantt
     sim-retirement Play permanent naming retirement [delivered] :done, sim-retirement, 2025-01-04, 1d
     m1-simulation-release Obtain the verified simulator and contract release [delivered] :done, m1-simulation-release, 2025-01-06, 1d
     section On-chain naming application stories
-    claim-name Claim an absent name [blocked] :crit, claim-name, 2025-01-07, 1d
+    claim-name Claim an absent name [in-progress] :active, claim-name, 2025-01-07, 1d
     withdraw-insert Withdraw an unfulfilled claim [in-progress] :active, withdraw-insert, 2025-01-07, 1d
     maintain-address Set replace or clear a payment destination [in-progress] :active, maintain-address, 2025-01-08, 1d
     recover-control Recover after losing the everyday key [in-progress] :active, recover-control, 2025-01-09, 1d
@@ -113,7 +113,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Integrate accepted validator repair56e0fcd once while preserving #70 changes and all rows, execute CG20 with the unchanged ACCEPT expectation and exact blueprint receipt, then complete family verification and #71. Stake-hook and Fork absence obligations stay open.
+**Next:** Owner18 acknowledged the56e0fcd artifact handoff06:55:15 and directed #70 to integrate once and execute CG20 with its unchanged ACCEPT expectation and an actual receipt. Complete family verification and #71; stake-hook and Fork absence obligations remain open.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -227,7 +227,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [claim-name Claim an absent name](#claim-name) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | blocked | Epic #17 owner |
+| [claim-name Claim an absent name](#claim-name) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
 | [withdraw-insert Withdraw an unfulfilled claim](#withdraw-insert) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
 | [maintain-address Set replace or clear a payment destination](#maintain-address) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
 | [recover-control Recover after losing the everyday key](#recover-control) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17), [#62](https://github.com/lambdasistemi/singular/issues/62), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
@@ -241,7 +241,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — blocked:** The validator prerequisite #79 is landed. The real representative/Insert/fold journey into Active remains to be delivered under #77; no substitute token or seeded terminal state counts.
+**Now — in-progress:** Validator prerequisite #79 is landed. Epic17 has rebased #77 onto repaired main and is running its baseline gate before the real representative/Insert/fold implementation. Active remains undelivered; no substitute token or seeded terminal state counts.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b443ec00b3aac9b7036c3a1a00fd5612767509f462106d2f508b6e7a9cfabed8`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4aa8874adf7b12a6a613ef5915ebf32e9b2d9b320f9a0b377f73e8886f3d2f3e`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

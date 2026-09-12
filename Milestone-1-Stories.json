@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T06:56:15.496Z",
+  "updatedAt": "2026-09-12T06:57:52.331Z",
   "operationalState": "running",
   "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.\n\nThe current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).\n\nPR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.\n\nCanonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.",
   "groups": [
@@ -207,7 +207,7 @@
       "state": "in-progress",
       "summary": "Foundation and canonical rows have landed; generic rows are active. Empty folds, surplus actions, mutable owner/hook, refund routing, stake-hook registration and Fork absence interoperability retain explicit unresolved obligations. PR #82 has merged reproducible Fork diagnostic commands; it changes no row coverage and does not repair the absence failure.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "Integrate accepted validator repair56e0fcd once while preserving #70 changes and all rows, execute CG20 with the unchanged ACCEPT expectation and exact blueprint receipt, then complete family verification and #71. Stake-hook and Fork absence obligations stay open.",
+      "next": "Owner18 acknowledged the56e0fcd artifact handoff06:55:15 and directed #70 to integrate once and execute CG20 with its unchanged ACCEPT expectation and an actual receipt. Complete family verification and #71; stake-hook and Fork absence obligations remain open.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -263,8 +263,8 @@
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
       "owner": "Epic #17 owner",
-      "state": "blocked",
-      "summary": "The validator prerequisite #79 is landed. The real representative/Insert/fold journey into Active remains to be delivered under #77; no substitute token or seeded terminal state counts.",
+      "state": "in-progress",
+      "summary": "Validator prerequisite #79 is landed. Epic17 has rebased #77 onto repaired main and is running its baseline gate before the real representative/Insert/fold implementation. Active remains undelivered; no substitute token or seeded terminal state counts.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
       "next": "Epic17 advances #77 on the accepted repair, then connects retirement completion under #74.",
       "dependencies": [
