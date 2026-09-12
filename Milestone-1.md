@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T17:54:19.145Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T18:14:10.633Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 is active and incomplete. The published simulation and bootstrap are bounded deliveries. The local naming repair passed 17 connected-evidence obligations and discriminating artifact controls, but final acceptance now includes an additional release-source defect: the assembled archive contains local untracked build output. The old packaging run was deliberately stopped and recorded incomplete; its evidence is preserved.
+M1 is active and incomplete. Users can try the published simulation and bootstrap; the complete on-chain consumer and naming journeys still need acceptance. A new local repair candidate addresses the representative-policy evidence and release contents, with fresh owner verification still owed. Fork absence processing, consumer value routing, and implementation coverage remain in progress.
 
-A fourth implementation worker is now repairing the required Fork absence path from retained evidence, alongside naming acceptance repair, real clause-level coverage and compiled refinement. Consumer value routing must follow the operation-specific contract, including checkpoint funding, applicable refunds and fold tips. All final producer/consumer schema and script identities must agree.
+The stakeholder approved rejecting empty processing attempts, then pointed out that a malicious SPO can still feed its own requests while starving other users. Rejecting an empty batch does not establish protection against starvation. The requester story now explicitly asks whether another willing processor can complete a waiting request from the current registry state, within its processing period. Actual transaction inclusion remains a separate assumption.
 
-The empty-fold contract conflict awaits an operator ruling. Canonical rival-service enforcement and surplus-action correspondence need executable evidence. Complete retirement, consumer conformance, required two-layer and compiled coverage, strict publication activation and joiner onboarding remain unfinished.
+Complete retirement, consumer conformance, reproducible release artifacts, and new-joiner onboarding remain unfinished.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -25,10 +25,12 @@ gantt
     tickInterval 1day
     todayMarker off
     section Consumer integration stories
-    consumer-contract Agree the consumer boundary [decision] :crit, consumer-contract, 2025-01-05, 1d
+    consumer-contract Agree the consumer boundary [in-progress] :active, consumer-contract, 2025-01-05, 1d
     registry-bootstrap Initialize one canonical registry [in-progress] :active, registry-bootstrap, 2025-01-05, 1d
     consumer-conformance Use Singular from cardano-keri [in-progress] :active, consumer-conformance, 2025-01-12, 1d
     joiner-onboarding Run the project as a new joiner [blocked] :crit, joiner-onboarding, 2025-01-13, 1d
+    reject-empty-processing Reject an empty processing attempt [in-progress] :active, reject-empty-processing, 2025-01-06, 1d
+    process-despite-hostile-spo Let a willing processor serve a skipped request [in-progress] :active, process-despite-hostile-spo, 2025-01-06, 1d
     section First release simulation stories
     sim-claim Play a naming claim in the docs [delivered] :done, sim-claim, 2025-01-01, 1d
     sim-maintenance Play address maintenance and pending withdrawal [delivered] :done, sim-maintenance, 2025-01-02, 1d
@@ -63,10 +65,12 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [consumer-contract Agree the consumer boundary](#consumer-contract) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71) | decision | Epic #18 owner; operator decides genuine model conflicts |
+| [consumer-contract Agree the consumer boundary](#consumer-contract) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71) | in-progress | Epic #18 owner, coordinated with epic #17 |
 | [registry-bootstrap Initialize one canonical registry](#registry-bootstrap) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69) | in-progress | Epic #18 owner; Epic #17 owns implementation repair |
 | [consumer-conformance Use Singular from cardano-keri](#consumer-conformance) | outcome | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner |
 | [joiner-onboarding Run the project as a new joiner](#joiner-onboarding) | enabler | Ticketed — [#78](https://github.com/lambdasistemi/singular/issues/78) | blocked | Epic #18 owner |
+| [reject-empty-processing Reject an empty processing attempt](#reject-empty-processing) | outcome | Ticketed — [#17 on-chain implementation](https://github.com/lambdasistemi/singular/issues/17), [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18) | in-progress | Epic #17 implementation; epic #18 consumer verification |
+| [process-despite-hostile-spo Let a willing processor serve a skipped request](#process-despite-hostile-spo) | outcome | Ticketed — [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18), [#80 implementation evidence](https://github.com/lambdasistemi/singular/issues/80), [#87 compiled validation](https://github.com/lambdasistemi/singular/issues/87) | in-progress | Epic #18 evidence assessment; epic #17 any demonstrated implementation repair |
 
 ### consumer-contract
 
@@ -74,13 +78,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71).
 
-**Now — decision:** The accepted Singular model permits an otherwise valid empty fold; the bound cardano-keri model refuses it. This specific contract conflict awaits an operator ruling. Consumer compatibility remains mandatory; unresolved rows are not accepted divergence.
+**Now — in-progress:** Empty processing attempts must be rejected: the stakeholder approved this observable behavior. The design and implementation must now agree with the bound consumer contract. The stakeholder also identified a separate starvation attack using nonempty batches; the empty-batch check provides no fairness guarantee.
 
 **Acceptance:** Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof and gate evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [sim-retirement: Play permanent naming retirement](#sim-retirement)
 
-**Next:** Resolve the empty-fold conflict across both contracts while independent implementation and evidence work continues.
+**Next:** Revise the approved empty-batch behavior in Lean first, then implement and verify both refusal and valid nonempty processing. Assess the separate requester takeover story.
 
 **Evidence:** [Accepted v0.2.0 release and downloadable replay package](https://github.com/lambdasistemi/singular/releases/tag/v0.2.0)
 
@@ -106,7 +110,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** PR88 provides bounded execution/reporting with CG11/CG12/CG19 held. CG11 is the explicit empty-fold decision; CG12 needs a concrete-to-model action mapping. CG19 requires operation-specific delegated value routing, including checkpoint funding, refunds and fold tips. A blanket refund-all repair would be incorrect. The local companion 7816305 remains preparation against a superseded schema and must be rederived on the final producer candidate. The required Fork absence repair now has a live implementation worker under epic17; epic18 retains the consumer replay and coverage disposition. Existing accepted inclusion-path Fork evidence does not discharge the failed absent-key journey.
+**Now — in-progress:** PR88 provides bounded execution/reporting with CG11/CG12/CG19 held. CG11 now has approval for empty-batch refusal, with design and implementation changes still owed; CG12 needs a concrete-to-model action mapping. CG19 requires operation-specific delegated value routing, including checkpoint funding, refunds and fold tips. A blanket refund-all repair would be incorrect. The local companion 7816305 remains preparation against a superseded schema and must be rederived on the final producer candidate. The required Fork absence repair now has a live implementation worker under epic17; epic18 retains the consumer replay and coverage disposition. Existing accepted inclusion-path Fork evidence does not discharge the failed absent-key journey.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
@@ -129,6 +133,38 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [lean-acceptance: Match every Lean theorem to executable acceptance](#lean-acceptance)
 
 **Next:** Prepare and verify the runbook after the conformance and lifecycle prerequisites.
+
+**Evidence:** No completion evidence claimed.
+
+### reject-empty-processing
+
+**As an application user, I want empty processing attempts rejected, so that success requires processing at least one request.**
+
+**Tracking:** Ticketed. Approved by the stakeholder on 2026-09-12; tracked through the existing epics and CG11. [#17 on-chain implementation](https://github.com/lambdasistemi/singular/issues/17), [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18).
+
+**Now — in-progress:** Approved behavior, not yet implemented and accepted. An empty batch must fail without changing the registry. This does not stop an attacker from selecting only their own requests.
+
+**Acceptance:** Given a valid registry, when a fold processes no requests, it is refused and the registry remains unchanged. Valid nonempty processing still works, including a legitimate zero token net. Verify the revised Lean statement, both implementation layers, and compiled behavior with discriminating controls.
+
+**Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract)
+
+**Next:** Make the bounded Lean-first revision, then verify the actual transaction boundary without adding a privileged processor.
+
+**Evidence:** No completion evidence claimed.
+
+### process-despite-hostile-spo
+
+**As a requester, I want another willing processor to complete my request even when one SPO keeps skipping it, so that one hostile processor does not gain exclusive control of my request.**
+
+**Tracking:** Ticketed. Stakeholder starvation concern raised on 2026-09-12; assess against the existing permissionless contract without inventing a deadline or ordering rule. [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18), [#80 implementation evidence](https://github.com/lambdasistemi/singular/issues/80), [#87 compiled validation](https://github.com/lambdasistemi/singular/issues/87).
+
+**Now — in-progress:** The existing model permits choosing a nonempty batch while leaving other requests waiting. Empty-batch refusal does not close this attack. Whether a willing processor can subsequently serve the victim from the latest registry state needs an explicit trace and timing assumptions.
+
+**Acceptance:** Given a pending request still eligible for processing, and repeated attacker batches that omit it, when another willing processor constructs a valid transaction against the current registry state and that transaction is included, the request is processed with the specified value routing. Show that updates did not remove the victim or improperly change its eligibility. Separately establish the specified refund/recovery behavior if it expires. A finite test does not prove eventual inclusion or fair scheduling.
+
+**Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract)
+
+**Next:** Trace the adversary batches and subsequent willing processor; report what the validators enforce and what depends on transaction inclusion.
 
 **Evidence:** No completion evidence claimed.
 
@@ -240,13 +276,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — review:** Local candidate617e434 passed17 connected-evidence obligations and discriminating controls. Final acceptance remains incomplete: the foreign-policy refusal cause needs a stronger witness, the final applied representative identity must be retained, and packaging copied ignored local build output into the release. The old packaging run is interrupted/superseded with evidence preserved; these items form one repair batch.
+**Now — review:** The worker submitted local repair candidate fe89e68, reporting a causal foreign-policy control, retained applied representative identity, and release assembly excluding local build output. Fresh owner acceptance has not yet established these results. The earlier interrupted packaging run and its evidence are preserved.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Complete the consolidated repair and fresh acceptance, then deliver a coherent producer identity packet for consumer and connected retirement integration.
+**Next:** Verify the new candidate through the complete connected journey and release checks before accepting or integrating it.
 
 **Evidence:** No completion evidence claimed.
 
@@ -433,9 +469,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Complete the bounded real-code and production-boundary runs with discriminating controls; retain uncovered clauses as debt. Refresh the representative correspondence review page before broad DSL expansion. Integrate compiled coverage and activate strict release enforcement only when required debt is zero.
+**Next:** Complete the bounded implementation checks and retain uncovered clauses as debt. The corrected representative correspondence page is under review in PR89; the approved empty-batch revision will reopen its affected claims. Obtain stakeholder review before broad DSL expansion.
 
-**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84), [Merged PR #86: verified publication-boundary preparation; activation outstanding](https://github.com/lambdasistemi/singular/pull/86)
+**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Corrected correspondence candidate; unaccepted and predates the approved empty-batch revision](https://github.com/lambdasistemi/singular/blob/a5601ac46ab39c4bad68da6fac18dcc7a82345f8/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84), [Merged PR #86: verified publication-boundary preparation; activation outstanding](https://github.com/lambdasistemi/singular/pull/86)
 
 ### compiled-invariants
 
@@ -518,6 +554,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `f0b55536a41783b8ea30356d202a8fd398a75a8cc9e707311291955ccecb6e12`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `41e6caa908f570dbc7f1cfc1033d9517bc20e806b012002f0996a9e043c9f3c9`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
