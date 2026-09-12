@@ -1,10 +1,10 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T20:50:35.680Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T20:58:27.596Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 is active and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Work stops after both are accepted, with no further epic commissioned.
 
-A local naming component has bounded acceptance for a real request becoming Active, its representative-policy check and reproducible packaging. The retirement revision passes focused validator and SDK checks; connected recovery and permanent-retirement journeys remain unfinished. The repaired proof library passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch prevents the insertion during transaction-builder evaluation; final integration and acceptance remain owed.
+A local naming component has bounded acceptance for a real request becoming Active, its representative-policy check and reproducible packaging. The retirement revision passes focused validator and SDK checks; connected recovery and permanent-retirement journeys remain unfinished. The repaired proof library accepts an absent-key insertion on a real ledger and reads it back. Duplicate insertion and patch removal refuse during transaction-builder evaluation. The duplicate-refusal cause needs stronger recorded attribution; final integration and acceptance remain owed.
 
 Consumer verification and new-operator onboarding remain unfinished. The mandatory application-validation hook is approved for implementation, but the bound consumer lacks the compiled program that combines its state transition, evidence and promised payments. Full invariant acceptance remains open despite the repaired coverage checks and bounded compiled-script results.
 
@@ -114,13 +114,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** The mandatory application check is approved. The bound consumer has individual evidence validators, but lacks the compiled program combining the requested state transition, created checkpoint, allocations and rejection rule; its duplicity evidence also lacks a compiled counterpart. Producer invocation checks can proceed when the new encoding is delivered. Legitimate consumer operations, invalid-operation rejection and payment or locking enforcement need the concrete consumer implementation. Requests reporting a removed checkpoint also need authenticated reap receipts and accounted token minting or burning; the model alone does not establish those on-chain boundaries.
+**Now — in-progress:** The mandatory application check is approved. The bounded adapter that connects validated registry operations to checkpoint creation, funds and authentic evidence is now assigned within epic #18. Existing registration-validator sources must be compiled and verified for the legitimate-register, missing-inception and wrong-allocation cases. Checkpoint-removal receipts, dormant revival and dormant conviction have separate missing authenticators or bridges; those requirements remain open and cannot be replaced with invented evidence.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Complete the source-bound consumer adapter with authenticated checkpoint and receipt boundaries, then exercise legitimate and invalid operation/payment cases against the mandatory producer hook. Preserve actual rival-registry ledger evidence and rebind to final producer identities.
+**Next:** Implement the bounded adapter and bind the real registration artifacts, then run the registration-based positive and negatives against the final producer hook. Keep the distinct receipt, dormant-revival and conviction dependencies visible while completing the other coverage and compiled checks.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82), [Merged PR88: bounded consumer execution/reporting; full conformance still open](https://github.com/lambdasistemi/singular/pull/88), [Merged PR89: corrected correspondence dispositions](https://github.com/lambdasistemi/singular/pull/89)
 
@@ -280,13 +280,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — review:** The local naming component has bounded acceptance for turning a real request into an Active name with its expected representative. The repaired proof library also passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch causes insertion to fail during transaction-builder evaluation. The second unpatched failure occurs during insertion setup and is not a separate occupied-key refusal result. Final combined-candidate acceptance remains open.
+**Now — review:** The local naming component has bounded acceptance for turning a real request into an Active name with its expected representative. The repaired proof library accepts the absent-key insertion on a real ledger and reads it back. Duplicate insertion and patch removal both refuse during transaction-builder evaluation, before submission. The duplicate test currently checks only a broad evaluation-error label; precise attribution and final combined-candidate acceptance remain open.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Review the exact proof-library candidate and patch-removal evidence, integrate it serially with the producer revision, and preserve the real claim and duplicate-refusal journeys.
+**Next:** Retain and discriminate the duplicate evaluation failure, integrate the proof-library candidate serially with the producer revision, and preserve the real claim and duplicate-refusal journeys.
 
 **Evidence:** No completion evidence claimed.
 
@@ -558,6 +558,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `f72915a71a40cb5c960b9336369f8cecc984f1e2a58c0d3ab80025a74d9b5cca`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `a612e00dfaf9e8b9d70f834e8762581dccb7e4a0e25d433b921989f22749c9cd`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
