@@ -1,14 +1,14 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-10T18:35:49.977Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T05:38:43.281Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-Epic #15 is delivered as v0.2.0 at commit 13231f58833b8feb57f4b0f9b1117bfcfba0c07d. All six children and the epic are closed. Reviewers can play claim, maintenance, pending-claim cancellation, recovery and both permanent-retirement routes, download one archive and run its pinned checks without a clone. Milestone-owner verification of the published archive passed: checksums, fresh extraction, 44 lifecycle replay cases, 30 negative controls and exact proof inventories. Live simulator bytes match the archive. The original two-hour deadline was missed.
+M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
-Cancellation is settled and implemented: the refund address is stored in the initial request commitment; cancellation uses the registry refund transport and rejects a destination differing from that stored address. Insert approval alone is insufficient. No extra fee schedule or fifth naming-datum field is introduced. Two packaged prose statements remain stale (unaccepted status and 43 corpus rows); post-publication acceptance supersedes that status, and the executed corpus has 44 rows.
+The current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).
 
-Epic #16 continues from this exact accepted contract. Source import, adapted builds, pinned script identity, a runnable devnet journey, root proofs and attributable negative transactions have landed through #19, #31, #34, #37, #39 and #41. Applied-versus-unapplied script binding is tracked in #43. These bootstrap and cage checks do not establish all naming ledger behavior. M1 and its later on-chain release epics remain open.
+PR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.
 
-GLM and Muse handle mechanical work; owners review gates directly, with no auditor seats. Scalus remains deferred, factoring is excluded, and off-chain work is limited to transaction construction and devnet support; no indexer or separate service.
+Canonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -28,8 +28,9 @@ gantt
     todayMarker off
     section Consumer integration stories
     consumer-contract Agree the consumer boundary [in-progress] :active, consumer-contract, 2025-01-05, 1d
-    registry-bootstrap Initialize one canonical registry [in-progress] :active, registry-bootstrap, 2025-01-05, 1d
-    consumer-conformance Use Singular from cardano-keri [planned] :consumer-conformance, 2025-01-12, 1d
+    registry-bootstrap Initialize one canonical registry [decision] :crit, registry-bootstrap, 2025-01-05, 1d
+    consumer-conformance Use Singular from cardano-keri [in-progress] :active, consumer-conformance, 2025-01-12, 1d
+    joiner-onboarding Run the project as a new joiner [blocked] :crit, joiner-onboarding, 2025-01-13, 1d
     section First release simulation stories
     sim-claim Play a naming claim in the docs [delivered] :done, sim-claim, 2025-01-01, 1d
     sim-maintenance Play address maintenance and pending withdrawal [delivered] :done, sim-maintenance, 2025-01-02, 1d
@@ -37,17 +38,19 @@ gantt
     sim-retirement Play permanent naming retirement [delivered] :done, sim-retirement, 2025-01-04, 1d
     m1-simulation-release Obtain the verified simulator and contract release [delivered] :done, m1-simulation-release, 2025-01-06, 1d
     section On-chain naming application stories
-    claim-name Claim an absent name [planned] :claim-name, 2025-01-07, 1d
-    withdraw-insert Withdraw an unfulfilled claim [planned] :withdraw-insert, 2025-01-07, 1d
-    maintain-address Set replace or clear a payment destination [planned] :maintain-address, 2025-01-08, 1d
-    recover-control Recover after losing the everyday key [planned] :recover-control, 2025-01-09, 1d
-    retire-name Retire personally or with a fixed quorum [planned] :retire-name, 2025-01-10, 1d
-    permanent-over Distinguish pending retirement from permanent Over [planned] :permanent-over, 2025-01-11, 1d
+    claim-name Claim an absent name [blocked] :crit, claim-name, 2025-01-07, 1d
+    withdraw-insert Withdraw an unfulfilled claim [in-progress] :active, withdraw-insert, 2025-01-07, 1d
+    maintain-address Set replace or clear a payment destination [in-progress] :active, maintain-address, 2025-01-08, 1d
+    recover-control Recover after losing the everyday key [in-progress] :active, recover-control, 2025-01-09, 1d
+    retire-name Retire personally or with a fixed quorum [in-progress] :active, retire-name, 2025-01-10, 1d
+    permanent-over Distinguish pending retirement from permanent Over [blocked] :crit, permanent-over, 2025-01-11, 1d
+    permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable [in-progress] :active, permissionless-fold-repair, 2025-01-02, 1d
     section Assurance and reproducibility stories
     generic-proof Coordinate foundational proof work [delivered] :done, generic-proof, 2025-01-01, 1d
-    reproducible-onchain Reproduce and independently accept the on-chain artifact [planned] :reproducible-onchain, 2025-01-13, 1d
+    reproducible-onchain Reproduce and independently accept the on-chain artifact [in-progress] :active, reproducible-onchain, 2025-01-13, 1d
     scope-custody Maintain honest acceptance boundaries [standing] :milestone, scope-custody, 2025-01-01, 0d
     mpfs-source-baseline Obtain the copied source baseline [landed] :done, mpfs-source-baseline, 2025-01-01, 1d
+    lean-acceptance Match every Lean theorem to executable acceptance [in-progress] :active, lean-acceptance, 2025-01-02, 1d
     section Open product decisions
     offchain-decision Bound transaction and devnet support [standing] :milestone, offchain-decision, 2025-01-01, 0d
     possible-factoring Consider later MPFS common-code factoring [decision] :crit, possible-factoring, 2025-01-01, 1d
@@ -61,23 +64,24 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [consumer-contract Agree the consumer boundary](#consumer-contract) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24) | in-progress | Epic #15 owner and implementation contributors |
-| [registry-bootstrap Initialize one canonical registry](#registry-bootstrap) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24) | in-progress | Epic #15 owner and implementation contributors |
-| [consumer-conformance Use Singular from cardano-keri](#consumer-conformance) | outcome | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino; future epic owner not commissioned |
+| [consumer-contract Agree the consumer boundary](#consumer-contract) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71) | in-progress | Epic #18 owner; operator decides genuine model conflicts |
+| [registry-bootstrap Initialize one canonical registry](#registry-bootstrap) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69) | decision | Epic #18 owner; operator decides enforcement boundary |
+| [consumer-conformance Use Singular from cardano-keri](#consumer-conformance) | outcome | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner |
+| [joiner-onboarding Run the project as a new joiner](#joiner-onboarding) | enabler | Ticketed — [#78](https://github.com/lambdasistemi/singular/issues/78) | blocked | Epic #18 owner |
 
 ### consumer-contract
 
 **As a cardano-keri maintainer, I want an exact Singular on-chain interface and required transaction shapes, so that consumer readiness has an executable shared contract.**
 
-**Tracking:** Ticketed. Design portion delivered; the broader ledger obligation remains open. [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71).
 
-**Now — in-progress:** The design/contract portion is accepted in v0.2.0, with actual model, wire and rejection-case replay. Concrete ledger implementation and consumer conformance remain with #16/#18.
+**Now — in-progress:** The v0.2.0 design is accepted. Canonical initialization enforcement and consumer requirements expose unresolved model/boundary questions; neither copied code nor a passing partial row decides them.
 
 **Acceptance:** Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof and gate evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [sim-retirement: Play permanent naming retirement](#sim-retirement)
 
-**Next:** Implement and verify the ledger boundary against exact accepted v0.2.0.
+**Next:** Resolve the explicit user stories while independent implementation continues.
 
 **Evidence:** [Accepted v0.2.0 release and downloadable replay package](https://github.com/lambdasistemi/singular/releases/tag/v0.2.0)
 
@@ -85,15 +89,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As an application operator, I want one canonical registry for my application, so that uniqueness has a concrete ledger boundary.**
 
-**Tracking:** Ticketed. Design portion delivered; the broader ledger obligation remains open. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69).
 
-**Now — in-progress:** The design/contract portion is accepted in v0.2.0, with actual model, wire and rejection-case replay. Concrete ledger implementation and consumer conformance remain with #16/#18.
+**Now — decision:** Canonical consumer authentication and a rival-registry control are implemented. The official application validator currently also serves a rival registry. Whether canonical rejection must be enforced there is an explicit user decision.
 
 **Acceptance:** Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.
 
 **Dependencies:** [sim-retirement: Play permanent naming retirement](#sim-retirement)
 
-**Next:** Implement and verify the ledger boundary against exact accepted v0.2.0.
+**Next:** Apply the user ruling to the Lean boundary and implementation together; retain the existing rival-registry evidence.
 
 **Evidence:** [Accepted v0.2.0 release and downloadable replay package](https://github.com/lambdasistemi/singular/releases/tag/v0.2.0)
 
@@ -101,15 +105,31 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a cardano-keri maintainer, I want implemented on-chain policies and contracts matching the agreed consumer boundary, so that my application can rely on Singular.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
+**Now — in-progress:** Foundation and canonical rows have landed; generic rows are active. Empty folds, surplus actions, mutable owner/hook, refund routing, stake-hook registration and Fork absence interoperability retain explicit unresolved obligations.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Finish #70 against the repaired candidate, then #71; retain all unmet requirements and reconcile model conflicts before conformance acceptance.
+
+**Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75)
+
+### joiner-onboarding
+
+**As a new project contributor, I want to obtain the release and follow a working node and wallet runbook, so that joining requires reproducible commands and functioning journeys.**
+
+**Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#78](https://github.com/lambdasistemi/singular/issues/78).
+
+**Now — blocked:** Blocker: connected lifecycle and consumer acceptance remain unfinished. External-node mode and onboarding are planned; no preprod deployment is claimed.
+
+**Acceptance:** A joiner obtains the exact artifact and follows documented transaction, wallet and node instructions through the real required journey; any public-network use follows explicit operational scope.
+
+**Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [lean-acceptance: Match every Lean theorem to executable acceptance](#lean-acceptance)
+
+**Next:** Prepare and verify the runbook after the conformance and lifecycle prerequisites.
 
 **Evidence:** No completion evidence claimed.
 
@@ -207,26 +227,27 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [claim-name Claim an absent name](#claim-name) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16) | planned | Epic #16 owner |
-| [withdraw-insert Withdraw an unfulfilled claim](#withdraw-insert) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16) | planned | paolino; future epic owner not commissioned |
-| [maintain-address Set replace or clear a payment destination](#maintain-address) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16) | planned | Epic #16 owner |
-| [recover-control Recover after losing the everyday key](#recover-control) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17) | planned | paolino; future epic owner not commissioned |
-| [retire-name Retire personally or with a fixed quorum](#retire-name) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17) | planned | paolino; future epic owner not commissioned |
-| [permanent-over Distinguish pending retirement from permanent Over](#permanent-over) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino; future epic owner not commissioned |
+| [claim-name Claim an absent name](#claim-name) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | blocked | Epic #17 owner |
+| [withdraw-insert Withdraw an unfulfilled claim](#withdraw-insert) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
+| [maintain-address Set replace or clear a payment destination](#maintain-address) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
+| [recover-control Recover after losing the everyday key](#recover-control) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17), [#62](https://github.com/lambdasistemi/singular/issues/62), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
+| [retire-name Retire personally or with a fixed quorum](#retire-name) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#66](https://github.com/lambdasistemi/singular/issues/66), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
+| [permanent-over Distinguish pending retirement from permanent Over](#permanent-over) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79), [#71](https://github.com/lambdasistemi/singular/issues/71) | blocked | Epic #17 owner with epic #18 consumer checks |
+| [permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable](#permissionless-fold-repair) | enabler | Ticketed — [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
 
 ### claim-name
 
 **As a naming test user, I want to claim alice when Insert folds and the name is absent, so that the registry grants one unique representative.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#16](https://github.com/lambdasistemi/singular/issues/16).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — planned:** The executable design is released in v0.2.0 and the MPFS foundation is merged. Full naming ledger behavior remains in the active epic #16 scope.
+**Now — blocked:** The earlier bootstrap release does not establish a real representative minted and folded into Active. #77 supplies that connected journey after the imported-validator repair #79.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Use the adapted MPFS baseline and accepted first-epic contract to implement and verify this ledger behavior.
+**Next:** Land #79 and execute #77 using legitimate initialization, certification and Insert/fold.
 
 **Evidence:** No completion evidence claimed.
 
@@ -234,15 +255,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a naming test user, I want an authorized withdrawal of an unfulfilled Insert, so that the settled refund contract is enforced.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — planned:** The cancellation rule and executable model/browser journey are delivered in v0.2.0; ledger enforcement remains for #16.
+**Now — in-progress:** The cancellation design and model are released. #79 repairs the imported request validator so only Insert can retract; retirement requests remain irrevocable.
 
 **Acceptance:** Settle refund recipients, values and fees before implementation; observe authorized withdrawal and rejection of unauthorized withdrawal. Completion-only retirement requests remain non-withdrawable.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release)
 
-**Next:** Implement the stored-refund equality and separate approval checks on the ledger.
+**Next:** Verify the committed repair with Insert acceptance, Update/Delete refusal and the connected lifecycle.
 
 **Evidence:** [Accepted v0.2.0 release and downloadable replay package](https://github.com/lambdasistemi/singular/releases/tag/v0.2.0)
 
@@ -250,15 +271,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a current controller, I want zero or one payment destination in the application checkpoint, so that payment association stays separate from control.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#16](https://github.com/lambdasistemi/singular/issues/16).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — planned:** The executable design is released in v0.2.0 and the MPFS foundation is merged. Full naming ledger behavior remains in the active epic #16 scope.
+**Now — in-progress:** Maintenance components were shipped in the bootstrap release. Their end-to-end use still needs the real representative and registry Active journey; fixture execution alone does not close this outcome.
 
 **Acceptance:** Set, replace and clear require current-controller authorization; NFT and recovery fields are preserved; registry is not mutated. A test harness authenticates checkpoint/NFT/registry bindings. No resolver service or wallet product is promised.
 
 **Dependencies:** [claim-name: Claim an absent name](#claim-name)
 
-**Next:** Use the adapted MPFS baseline and accepted first-epic contract to implement and verify this ledger behavior.
+**Next:** Replay maintenance from #77 actual Active state with the fixed Lean correspondence.
 
 **Evidence:** No completion evidence claimed.
 
@@ -266,47 +287,63 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a naming test user, I want to reveal the next committed control address and authorize with its payment key, so that I rotate control without the old controller signature.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17), [#62](https://github.com/lambdasistemi/singular/issues/62), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
+**Now — in-progress:** Recovery implementation landed in PR #65. Full lifecycle acceptance remains open until its starting state is produced by the real #77 claim journey and required coverage is established.
 
 **Acceptance:** Settle hash and canonical encoding; reveal committed key-controlled address, verify its payment-key authorization, preserve representative NFT and install a fresh next commitment. Wrong key, replay and unauthorized changes fail. Public master xpub plus index is not adopted.
 
 **Dependencies:** [maintain-address: Set replace or clear a payment destination](#maintain-address)
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Compose recovery with actual claim and subsequent retirement; preserve wrong-key and replay refusals.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Merged PR #65](https://github.com/lambdasistemi/singular/pull/65)
 
 ### retire-name
 
 **As a current controller or fixed retirement quorum, I want permanent retirement authorized by either route, so that a name can cease permanently without takeover power.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#17](https://github.com/lambdasistemi/singular/issues/17).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#17](https://github.com/lambdasistemi/singular/issues/17), [#66](https://github.com/lambdasistemi/singular/issues/66), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
+**Now — in-progress:** Retirement initiation landed in PR #73, but its custody/registry correspondence needs repair. #74 is held until a legitimate Active state and permissionless fold can produce permanent Over.
 
 **Acceptance:** Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [recover-control: Recover after losing the everyday key](#recover-control)
 
-**Next:** Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.
+**Next:** Complete the authorized controller and quorum journeys through the real request and registry fold, without substitute tokens or seeded terminal states.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Merged PR #73](https://github.com/lambdasistemi/singular/pull/73)
 
 ### permanent-over
 
 **As a naming test observer, I want authenticated absent active pending and Over states, so that retired names never resolve or become registrable again.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79), [#71](https://github.com/lambdasistemi/singular/issues/71).
 
-**Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
+**Now — blocked:** Blocker: the connected registry Active-to-Over retirement path is not delivered. Burning a fixture token or seeding Over does not establish permanent retirement.
 
 **Acceptance:** Executable on-chain scenarios reject retirement withdrawal, release, reuse, replay and forbidden redirection; distinguish pending custody from completed Over. Naming excludes Delete without removing generic consumer-required behavior. The protocol verifies authorization, not death or inactivity, and cannot stop payment to a separately saved raw address.
 
 **Dependencies:** [retire-name: Retire personally or with a fixed quorum](#retire-name)
 
-**Next:** Commission the owning epic after its prerequisites are settled.
+**Next:** Finish #79, #77 and #74; verify withdrawal, reuse and resolution refusals from that same journey.
+
+**Evidence:** No completion evidence claimed.
+
+### permissionless-fold-repair
+
+**As a registry participant, I want to fold valid requests without an extra owner signature, so that the implementation honors the five Lean fold conditions.**
+
+**Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#79](https://github.com/lambdasistemi/singular/issues/79).
+
+**Now — in-progress:** Repair candidate committed at 7caabcacdea2998deb90af0fc3157aa3b26ff316; fresh acceptance checks remain pending. Permissionlessness is settled by accepted Lean.
+
+**Acceptance:** Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.
+
+**Dependencies:** [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
+
+**Next:** Complete committed-candidate checks and feed CG20 plus the connected lifecycle.
 
 **Evidence:** No completion evidence claimed.
 
@@ -315,9 +352,10 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [generic-proof Coordinate foundational proof work](#generic-proof) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#10 existing operator-owned foundation](https://github.com/lambdasistemi/singular/issues/10), [#24](https://github.com/lambdasistemi/singular/issues/24) | delivered | paolino, existing operator-owned issue10 |
-| [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino; future epic owner not commissioned |
+| [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81) | in-progress | Epic #18 owner with epic #17 artifact producer |
 | [scope-custody Maintain honest acceptance boundaries](#scope-custody) | operation | Standing obligation | standing | Singular milestone owner |
-| [mpfs-source-baseline Obtain the copied source baseline](#mpfs-source-baseline) | enabler | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43) | landed | Epic #16 owner with GLM and Muse mechanical contributors |
+| [mpfs-source-baseline Obtain the copied source baseline](#mpfs-source-baseline) | enabler | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43), [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #16 retired; epic #17 owns local conformance repairs |
+| [lean-acceptance Match every Lean theorem to executable acceptance](#lean-acceptance) | enabler | Ticketed — [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner |
 
 ### generic-proof
 
@@ -339,49 +377,65 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As an on-chain integrator, I want installable scripts policies contract material and test fixtures, so that I can reproduce the consumer and naming checks.**
 
-**Tracking:** Ticketed. Mapped to scoped epics; detailed implementation tickets belong to future epic owners. [#18](https://github.com/lambdasistemi/singular/issues/18).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81).
 
-**Now — planned:** Planned scope; no implementation or acceptance claimed by founding setup.
+**Now — in-progress:** v0.3.0 bootstrap artifacts and partial conformance components exist. The full integrated M1 release remains unaccepted while connected journeys, consumer decisions and theorem-coverage debt remain.
 
 **Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Commission the owning epic after its prerequisites are settled. Decompose this epic vertically around its runnable release, with each child adding observable behavior rather than a library-only layer.
+**Next:** Publish and replay the integrated artifact only with exact script identities, required checks and strict zero-debt completion.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Published bootstrap v0.3.0](https://github.com/lambdasistemi/singular/releases/tag/v0.3.0), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
 ### scope-custody
 
 **As an integrator reviewing progress, I want published stories and evidence to remain reconciled, so that a planning status cannot be mistaken for delivery.**
 
-**Tracking:** Standing obligation. Milestone governance obligation, not an implementation ticket.
+**Tracking:** Standing obligation. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey.
 
-**Now — standing:** Epic #15 is accepted and released. Epic #16 continues under the frozen v0.2.0 contract, with direct owner gate review and no auditors.
+**Now — standing:** Epics #15 and #16 are closed; epics #17 and #18 actively repair and verify against fixed Lean. Constitution 1.0.0 and code-the-design apply retroactively. No completion from a green incremental ratchet or closed child tickets.
 
 **Acceptance:** Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Keep story evidence current and verify the full milestone outcome before closure.
+**Next:** Keep every open outcome and user decision visible; require two distinct implementation layers per invariant and strict zero debt for completion.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Merged PR #76](https://github.com/lambdasistemi/singular/pull/76), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
 ### mpfs-source-baseline
 
 **As a Singular developer or reviewer, I want the existing MPFS validators and Haskell transaction/devnet support in two directories, so that the first release has an observable, reproducible result.**
 
-**Tracking:** Ticketed. First child of #16; independent source and build work explicitly authorized in parallel with #15. Final compatibility still consumes accepted #15 contracts. [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — landed:** Source import and separately recorded functional adaptations are merged. Real devnet tests pass; follow-on slices add identity checks, a runnable journey, proofs and negative transactions. This is the MPFS foundation, not a completed naming ledger release.
+**Now — landed:** Copied sources, locks and recorded adaptations shipped in v0.3.0. The copy remains the provenance baseline; explicit local patches repair semantic mismatches without changing Lean or refreshing dependencies.
 
 **Acceptance:** Copy one frozen committed source revision from cardano-mpfs-onchain, preserving licenses, existing locks and file provenance. Exclude the separate service and indexer. No compilation, test execution, factoring, path repair or dependency updates. Record inherited relative paths for later adaptation.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Implement remaining naming behavior against accepted v0.2.0 and bind applied script identities in #43.
+**Next:** Preserve baseline-plus-patch reconstruction and generated script identity through #79.
 
-**Evidence:** [Merged adaptation PR #33](https://github.com/lambdasistemi/singular/pull/33), [Merged negative-transaction PR #42](https://github.com/lambdasistemi/singular/pull/42)
+**Evidence:** [Published bootstrap v0.3.0](https://github.com/lambdasistemi/singular/releases/tag/v0.3.0)
+
+### lean-acceptance
+
+**As a human reviewer, I want to read the same domain claims in Lean and Given/When/Then acceptance, so that implementation cannot silently substitute a different design.**
+
+**Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80).
+
+**Now — in-progress:** Inventory and ratchet landed in PR #83; baseline has 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. No coverage credited.
+
+**Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.
+
+**Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
+
+**Next:** Correct the representative fold story, obtain human review, fix resource cleanup and implement actual mappings and release wiring.
+
+**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
 ## Open product decisions
 
@@ -448,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `477c8ec33783fb5bef6da79b693304b33e25fe159e721eb07a6eae010eb4d90b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5336841422b96c3515dbc46be15c510331fbe7e71865b16e00e584ff4e0b6904`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
