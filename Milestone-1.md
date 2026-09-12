@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T20:13:10.479Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T20:15:08.396Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, its representative policy check and reproducible packaging. Full connected retirement, consumer verification and joiner onboarding remain unfinished.
 
 SPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.
 
-The retirement revision passes focused validator checks and is being connected to SDK and recovery journeys. The proof-library repair passes focused absent-name checks; real-ledger acceptance is still owed. The mandatory application-validation hook is approved for implementation; payment enforcement remains unaccepted. Registry-isolation evidence is being corrected to use a genuinely different valid registry. Coverage acceptance remains open after a frozen test suite failed to parse.
+The retirement revision passes focused validator checks and is being connected to SDK and recovery journeys. The proof-library repair passes focused absent-name checks; real-ledger acceptance is still owed. The mandatory application-validation hook is approved for implementation; payment enforcement remains unaccepted. A corrected finite script test now reproduces the registry-association gap; real-ledger evidence and repair acceptance remain owed. Coverage acceptance remains open after a frozen test suite failed to parse.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -94,7 +94,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69).
 
-**Now — in-progress:** The retirement application must establish that the supplied registry belongs to this name. Review found that the latest constructed rival tests used a foreign script or a duplicate of the original token. Those results do not settle isolation from another valid registry with its own authentic token.
+**Now — in-progress:** The retirement application must establish that the supplied registry belongs to this name. A corrected finite application-script test accepts retirement with a different registry token when that registry copies the expected representative policy. Bootstrap, state-spending and full ledger validity remain separate obligations; the binding repair is in progress.
 
 **Acceptance:** Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.
 
@@ -479,7 +479,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** The composed script candidate now reports passing finite checks after correcting asset-map ordering. Its synthetic inputs remain limited evidence. The rival-registry result was withheld because its constructed registries and Fold operation did not match the required valid-rival retirement scenario.
+**Now — in-progress:** The composed script candidate reports passing finite checks after correcting asset-map ordering. The corrected retirement test now reproduces the copied-policy rival association gap at the application-program level. These constructed contexts still assume bootstrap, state-spending and full ledger validity; full invariant acceptance remains open.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
@@ -554,6 +554,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `3b7f80c6f5ef76dc60322bfbab6038bf22854516cfc6fffbd6c4935831b6ba73`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `50c905006120cfa15633915767989292a71ecda8bc4163b52a93f2405f2a2aab`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
