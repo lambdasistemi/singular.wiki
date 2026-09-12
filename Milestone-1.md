@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T18:38:43.098Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T18:58:22.221Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 is active and incomplete. The published simulation and bootstrap are bounded deliveries; the complete on-chain naming and cardano-keri journeys still need acceptance. The new local release repair removes accidental build output and supplies a required runtime tool. A paired assembly check now shows the same packaged file contents with and without stray local build files. Some acceptance checks failed to launch correctly, so final artifact acceptance remains open.
+M1 is active and incomplete. A local naming component now has bounded acceptance for a real request becoming Active, the representative policy check and the repaired release package. It is available for the next consumer and compiled checks; the full connected release is still unfinished.
 
-Empty processing attempts must be rejected, as approved. That change must also preserve controller and quorum retirement without requiring an unrelated request. A skipped consumer request can remain in the inbox after its processing window closes; the requester takeover story therefore includes processing in time and the specified later exits. Rejecting an empty batch is not protection against starvation or a guarantee of inclusion.
+Empty processing must be rejected, as approved. The next revision combines that rule with operation-specific payments and preserves legitimate controller and quorum retirement. The separate requester story remains unverified: a willing processor must act before the processing window closes, with the applicable refund or recovery path tested afterward. Nonempty attacker batches can still skip a victim; no fairness or guaranteed inclusion is claimed.
 
-New implementation tests exist, but their reported repayment of ten complete guarantees was rejected: the coverage tool ignores missing clauses. An actual clause-deletion control reproduced the false credit. The tool and correspondence are being repaired while compiled migration and protocol-query evidence advances. Fork absence, exact consumer value routing, final retirement, complete verification and joiner onboarding remain unfinished.
+Partial implementation checks are useful, but complete-guarantee credit remains under review. The first missing-clause reporting defect is corrected; review found further gaps in coverage by each test layer and in exact serialization, queue-state and lifecycle claims. Compiled checks now include bounded Sweep execution using production-applied script bytes. Fork absence, final value routing, connected retirement, full verification and joiner onboarding remain open.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -110,7 +110,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** PR88 provides bounded execution/reporting with CG11/CG12/CG19 held. CG11 now has approval for empty-batch refusal, with design and implementation changes still owed; CG12 needs a concrete-to-model action mapping. CG19 requires operation-specific delegated value routing, including checkpoint funding, refunds and fold tips. A blanket refund-all repair would be incorrect. The local companion 7816305 remains preparation against a superseded schema and must be rederived on the final producer candidate. The required Fork absence repair now has a live implementation worker under epic17; epic18 retains the consumer replay and coverage disposition. Existing accepted inclusion-path Fork evidence does not discharge the failed absent-key journey.
+**Now — in-progress:** Bounded reporting retains CG11, CG12 and CG19 as holds. Empty refusal is approved; surplus actions still need faithful representation; value routing must follow each operation. The accepted ddfc4e9 component now supplies the five-field state and actual script identities for reconciliation without waiting for a public tag. The later value and empty-processing revision will change affected identities again. Fork absence repair and final consumer checks remain open.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
@@ -158,7 +158,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Stakeholder starvation concern raised on 2026-09-12; assess against the existing permissionless contract without inventing a deadline or ordering rule. [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18), [#80 implementation evidence](https://github.com/lambdasistemi/singular/issues/80), [#87 compiled validation](https://github.com/lambdasistemi/singular/issues/87).
 
-**Now — in-progress:** The consumer contract and current validators have processing, retraction and rejection periods. A waiting request may still exist but become ineligible for ordinary processing when its processing period ends, even if the attacker uses different keys. The trace must distinguish request retention, eligibility and actual block inclusion; an empty-batch check does not supply fairness.
+**Now — in-progress:** The takeover and recovery trace is assigned but has not executed. Processing, retraction and rejection have distinct time windows; retaining a request does not keep it eligible indefinitely. A successful takeover requires a valid current-state transaction included while processing is still allowed. Empty-batch refusal supplies no fairness guarantee.
 
 **Acceptance:** Given a pending request still eligible for processing, and repeated attacker batches that omit it, when another willing processor constructs a valid transaction against the current registry state and that transaction is included, the request is processed with the specified value routing. Show that updates did not remove the victim or improperly change its eligibility. Separately establish the specified refund/recovery behavior if it expires. A finite test does not prove eventual inclusion or fair scheduling.
 
@@ -276,13 +276,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — review:** Local candidate ddfc4e9 adds the runtime dependency needed by the release assembler after fe89e68 supplied the representative-policy evidence, applied identity and source filtering. Fresh acceptance uses an isolated candidate checkout. The representative-policy checks and their control passed there; the complete gate and package acceptance remain incomplete.
+**Now — review:** The local ddfc4e9 component has passed bounded acceptance: a real request is consumed, the registry root changes, the name becomes Active and the representative is minted under the expected applied policy. A foreign-policy substitution is refused and the check has an effective negative control. Final consumer, lifecycle and compiled validation remain open.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Complete the missing or invalid acceptance checks on the fixed candidate, then integrate the accepted component with the remaining consumer and retirement work.
+**Next:** Use the accepted component in consumer and compiled checks, then preserve this journey through the approved value and empty-processing revision.
 
 **Evidence:** No completion evidence claimed.
 
@@ -415,13 +415,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. The new packaging repair is unticketed within epic17 acceptance; epic17 owns the two assembly/checking files temporarily and integrates the fix. [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
-**Now — in-progress:** A paired production assembly at ddfc4e9 produced identical packaged file contents despite ignored local build artifacts. The assembler runtime dependency was repaired. Final acceptance is still open: some checker and gate invocations failed to launch, and these failures cannot count as successful refusal tests.
+**Now — in-progress:** The ddfc4e9 local package now passes checks using declared source inputs, identical packaged contents despite stray build files, rejection of corrupted inner files and manifests, and execution without caller-provided tools. This establishes bounded package correctness; the final integrated on-chain release and joiner journey are still owed.
 
 **Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration. M1 acceptance and integrated release additionally require #87 compiled Aiken invariant validation with no unresolved required debt.
 
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof); [compiled-invariants: Validate the released Aiken programs against Lean invariants](#compiled-invariants)
 
-**Next:** Finish the actual artifact checks with valid positive and corruption controls, preserve their candidate identity, then verify the downloadable release and onboarding path.
+**Next:** Preserve the accepted packaging checks while integrating the remaining consumer and lifecycle changes, then verify the final obtainable artifact.
 
 **Evidence:** [Published bootstrap v0.3.0](https://github.com/lambdasistemi/singular/releases/tag/v0.3.0), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
@@ -463,15 +463,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
-**Now — in-progress:** The new local execution slice supplies real partial processing/retraction checks and wire tests. Its claimed 192-to-182 reductions are not accepted: the gate credits whole declarations despite missing clauses, and the claimed reverse implication repeats necessity rather than testing sufficiency. An actual CLI control deleting all but the first processing/retraction clause leaves the same totals, proving the reporting defect. All 192 identities remain accounted for; individual coverage is under repair and review.
+**Now — in-progress:** The first missing-clause reporting defect now has a successful repair control. Complete-guarantee credit is still unaccepted: review found that complementary partial test layers can hide each other’s gaps, and several wire claims omit exact bytes, queue state or lifecycle behavior. All 192 identities remain accounted for; actual partial passes stay visible.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Keep real partial evidence, repair clause and direction accounting, and verify each wire statement separately before accepting any whole-guarantee repayment. Finish the representative reading for stakeholder review; no broad new DSL expansion yet.
+**Next:** Require every clause in each required implementation layer, repair the concrete false-positive controls and accept each complete guarantee individually. Keep the representative format review separate from implementation acceptance.
 
-**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Corrected historical correspondence under review; pre-dates the approved nonempty revision](https://github.com/lambdasistemi/singular/blob/2e7db373ec6fb58dc5ae24dbb8723eef37660220/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84), [Merged PR #86: verified publication-boundary preparation; activation outstanding](https://github.com/lambdasistemi/singular/pull/86)
+**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Corrected historical correspondence under review; pre-dates the approved nonempty revision](https://github.com/lambdasistemi/singular/blob/365332ef6fc14fe5b97d8bc8cd1b3f51f268e399/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84), [Merged PR #86: verified publication-boundary preparation; activation outstanding](https://github.com/lambdasistemi/singular/pull/86)
 
 ### compiled-invariants
 
@@ -479,13 +479,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** The existing worker resumed its unblocked work and supplied bounded migration checks and actual live protocol queries. Finite execution remains tested evidence rather than a universal proof. The snapshot Sweep check is using the existing production parameter-application tool with frozen inputs; final-candidate Sweep, the composed script span and full refinement remain owed.
+**Now — in-progress:** Bounded Sweep checks now execute production-applied request bytes and distinguish permitted cleanup, unauthorized cleanup, a still-processable request and malformed input. These are finite historical-snapshot checks. The current naming component is now available; final ledger, migration and composed-script validation remain unfinished.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Continue unblocked refinement. Obtain production-applied representative bytes and hash from the accepted producer tuple, then complete the composed multi-script span, remaining purposes, live protocol binding and final-candidate reruns.
+**Next:** Consume the exact accepted component inputs, complete the remaining composed-script and ledger checks, and rebind affected obligations to the later final consumer revision.
 
 **Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45), [Source-only crypto support candidate, compatibility unverified](https://github.com/input-output-hk/PlutusCoreBlaster/blob/ed3126b6a2f5cc32bd151fdefb26e66dcf514888/PlutusCore/UPLC/BuiltinFunctions/Evaluate.lean)
 
@@ -554,6 +554,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `d6e8d3d39d12cfd9441c454d9a2484c0132f8e0d2784c9470da4d9f44941344d`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `1da970246a14ce9fc357eba05af26ece0d2b2cd4421c92d715c8b62a64085bee`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
