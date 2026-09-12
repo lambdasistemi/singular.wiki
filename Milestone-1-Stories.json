@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T20:15:08.396Z",
+  "updatedAt": "2026-09-12T20:19:39.342Z",
   "operationalState": "running",
-  "summary": "M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, its representative policy check and reproducible packaging. Full connected retirement, consumer verification and joiner onboarding remain unfinished.\n\nSPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nThe retirement revision passes focused validator checks and is being connected to SDK and recovery journeys. The proof-library repair passes focused absent-name checks; real-ledger acceptance is still owed. The mandatory application-validation hook is approved for implementation; payment enforcement remains unaccepted. A corrected finite script test now reproduces the registry-association gap; real-ledger evidence and repair acceptance remain owed. Coverage acceptance remains open after a frozen test suite failed to parse.",
+  "summary": "M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, its representative policy check and reproducible packaging. Full connected retirement, consumer verification and joiner onboarding remain unfinished.\n\nSPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nThe retirement revision passes focused validator checks and is being connected to SDK and recovery journeys. The proof-library repair passes focused absent-name checks; real-ledger acceptance is still owed. The mandatory application-validation hook is approved for implementation; payment enforcement remains unaccepted. A corrected finite script test now reproduces the registry-association gap; real-ledger evidence and repair acceptance remain owed. The coverage test suite now runs after a parser repair, and paired checks confirm the alias correction. Acceptance of the full required invariants remains open.",
   "groups": [
     {
       "id": "consumer",
@@ -1004,9 +1004,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The candidate adds real fixed-reference and reconstruction assertions with targeted negative controls. Aggregate acceptance is still open: the frozen coverage test module has a syntax error, so the latest paired alias check could not execute. No numeric debt repayment is accepted.",
+      "summary": "The frozen coverage suite now runs after two syntax errors were repaired. Independent paired checks confirm that duplicated execution evidence cannot supply missing clauses, while genuinely independent coverage still counts. Targeted wire-reference controls also exist. These bounded repairs do not establish the full required invariants or repay the reported coverage debt.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.",
-      "next": "Repair and run the full frozen coverage test entry point, verify the paired alias controls and exact wire assertions, then accept only guarantees supported in both required implementation layers.",
+      "next": "Complete source review of every required clause and both implementation layers, retaining exact positive and negative evidence and the true completion verdict.",
       "dependencies": [
         "generic-proof"
       ],
