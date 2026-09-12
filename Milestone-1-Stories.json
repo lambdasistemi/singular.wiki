@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T17:00:55.601Z",
+  "updatedAt": "2026-09-12T17:34:35.960Z",
   "operationalState": "running",
-  "summary": "M1 is active and incomplete. The old registry-owner termination defect has now been reproduced on a real ledger: the owner-signed End consumed the registry state and burned its tokens, while the unsigned control was refused on the same input. The provisional ownerless repair has bounded positive and discriminating refusal evidence at both evaluator and ledger layers. These results do not establish universal implementation equivalence or accept the final integrated artifact.\n\nThe foreign-policy representative repair is committed locally at 617e434 and awaits parent acceptance and final connected lifecycle integration. The repair now anchors the expected representative policy in the registry State, so the earlier four-field schema and script identities are superseded for final integration. Consumer serialization and compiled evidence must bind the resulting final candidate.\n\nThe classification and consumer companion remain bounded local preparation. Full theorem/story correspondence, distinct implementation layers, multi-script refinement, strict publication activation and joiner onboarding remain unfinished. Published v0.2.0 simulation and v0.3.0 bootstrap remain bounded deliveries. No full M1 release or preprod deployment is accepted.",
+  "summary": "M1 is active and incomplete. The local foreign-policy representative repair has passed 17 connected-evidence obligations and discriminating artifact controls on candidate 617e434. Full acceptance still needs the remaining gate results and proof of the foreign-policy refusal cause; no accepted or merged repair is claimed. The final five-field State and script identities must be shared by the producer, consumer and compiled verification.\n\nActual implementation coverage is now being extended for permissionless fold, Insert-only withdrawal and schema-independent wire obligations. Full theorem clauses, both implementation layers and compiled multi-script refinement remain unfinished. Historical owner-privilege ledger counterexamples and bounded provisional repair controls remain useful evidence, not final acceptance.\n\nOne explicit contract decision remains: Singular permits an otherwise valid empty fold, while the bound consumer requires refusal. Canonical service and surplus-action correspondence still need executable evidence. Value routing follows the actual operation-specific consumer model: registration and revival lock checkpoint funds, applicable operations refund their recorded owners, and the fold pays its tips. Consumer compatibility is required; these rows cannot be waived to finish the milestone. Strict publication activation and joiner onboarding remain open.",
   "groups": [
     {
       "id": "consumer",
@@ -94,10 +94,10 @@
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
       "owner": "Epic #18 owner; operator decides genuine model conflicts",
-      "state": "in-progress",
-      "summary": "The v0.2.0 design is accepted. Canonical initialization enforcement and consumer requirements expose unresolved model/boundary questions; neither copied code nor a passing partial row decides them.",
+      "state": "decision",
+      "summary": "The accepted Singular model permits an otherwise valid empty fold; the bound cardano-keri model refuses it. This specific contract conflict awaits an operator ruling. Consumer compatibility remains mandatory; unresolved rows are not accepted divergence.",
       "acceptance": "Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof and gate evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Resolve the explicit user stories while independent implementation continues.",
+      "next": "Resolve the empty-fold conflict across both contracts while independent implementation and evidence work continues.",
       "dependencies": [
         "sim-retirement"
       ],
@@ -138,11 +138,11 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #18 owner; operator decides enforcement boundary",
-      "state": "decision",
-      "summary": "Canonical consumer authentication and a rival-registry control are implemented. The official application validator currently also serves a rival registry. Whether canonical rejection must be enforced there is an explicit user decision.",
+      "owner": "Epic #18 owner; Epic #17 owns implementation repair",
+      "state": "in-progress",
+      "summary": "Existing consumer authentication controls are partial evidence. Same-token forgery and an official application serving an otherwise valid rival registry are distinct claims. The current artifact has parameterless state and application validators; earlier reasoning based on a seed validator parameter was withdrawn. The actual service boundary remains unestablished.",
       "acceptance": "Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.",
-      "next": "Apply the user ruling to the Lean boundary and implementation together; retain the existing rival-registry evidence.",
+      "next": "Bind the current validator call path and execute the rival-service control before claiming canonical enforcement or escalating a remaining design ambiguity.",
       "dependencies": [
         "sim-retirement"
       ],
@@ -205,9 +205,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "PR88 is merged for bounded execution/reporting; the actual devnet run preserves exactly CG11/CG12/CG19 as held, with no unexpected divergences. The consumer-only companion is now owner-reviewed preparation at local commit 7816305, with zero product-source edits, matching ownerless blueprint identities and positive/refusal controls. It is unmerged and grants no final conformance credit. The producer has since selected a State field anchoring the expected representative policy; the previous four-field preparation and its identities are superseded for final integration.",
+      "summary": "PR88 provides bounded execution/reporting with CG11/CG12/CG19 held. CG11 is the explicit empty-fold decision; CG12 needs a concrete-to-model action mapping. CG19 requires operation-specific delegated value routing, including checkpoint funding, refunds and fold tips. A blanket refund-all repair would be incorrect. The local companion 7816305 remains preparation against a superseded schema and must be rederived on the final producer candidate.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "Obtain the final producer field order, codecs, script identities, parameter counts and candidate; reconcile the companion and rerun affected CS/CG checks, then complete resolution and held consumer clauses.",
+      "next": "Complete the action/value mappings, implement the required concrete refinements, reconcile the final five-field schema and rerun affected serialization, transaction, resolution and limit checks.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -268,9 +268,9 @@
       },
       "owner": "Epic #17 owner",
       "state": "review",
-      "summary": "The foreign-policy representative repair is committed locally at 617e434. The worker submitted it for acceptance at 14:26 UTC. Owner context exhaustion delayed the acceptance step; supervision was recovered at 16:59 UTC. The parent must execute the frozen connected-evidence gate, fault controls and remaining gate/amendment checks before integration. The new State policy field supersedes the earlier schema and identities. No accepted or merged repair is claimed.",
+      "summary": "Local candidate 617e434 passed 17 connected-evidence obligations using the actual accepted ledger transaction and discriminating artifact controls. The frozen gate exposed an executable-path defect addressed by a versioned amendment. Full acceptance still needs remaining gates and causal evidence for the foreign-policy refusal. The State now anchors the expected representative policy; final integration remains open.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Complete parent acceptance on the committed repair, provide the definitive schema and script identities, reconcile the consumer companion, and verify the integrated connected lifecycle.",
+      "next": "Complete terminal acceptance and one consolidated repair, then publish the exact accepted schema and applied script identities for coherent consumer and lifecycle integration.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -1000,9 +1000,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The local classification candidate c63e94b passed the owner consistency review: 83 rows, no open classification rows, 18 unresolved items and all 192 = 109 + 83 identities preserved. All three prior source/signature/definition-literal counterexamples now reject through the actual CLI; faithful clause rendering preserves literals in place. This remains unmerged inventory preparation. Baseline mapping debt 192 and implementation-layer debt 192 are unchanged, and strict publication activation remains open.",
+      "summary": "Local classification candidate c63e94b passed bounded consistency review with 83 rows, no open classification rows, 18 unresolved items and all 192 = 109 + 83 identities preserved. A new implementation slice is exercising permissionless fold, Insert-only withdrawal and schema-independent wire obligations. Its evidence must name exactly which theorem clauses it covers; partial behaviors cannot discharge whole declarations. Baseline mapping debt 192 and implementation-layer debt 192 remain unchanged until evidence is accepted.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.",
-      "next": "Integrate the bounded classification candidate without deleting identities or claiming execution credit; resolve remaining applicability and establish faithful stories, two actual implementation layers and compiled evidence before activating strict release enforcement.",
+      "next": "Complete the bounded real-code and production-boundary runs with discriminating controls; retain uncovered clauses as debt. Refresh the representative correspondence review page before broad DSL expansion. Integrate compiled coverage and activate strict release enforcement only when required debt is zero.",
       "dependencies": [
         "generic-proof"
       ],
@@ -1121,7 +1121,7 @@
       "state": "in-progress",
       "summary": "The owner verified historical I-1 ledger counterexamples at c90e746: owner-signed End accepted on two registries, state addresses emptied and tokens burned; an unsigned End refused on the same UTxO used by its signed control. Provisional f3 results have bounded TESTED status with discrimination at both evaluator and ledger layers. The successor continues full refinement and the required multi-script span; release parameter binding, actual live-protocol queries and final-candidate reruns remain open. No universal or full M1 conformance is claimed.",
       "acceptance": "Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.",
-      "next": "Complete both directions and every clause of refinement using the required composed scripts; verify remaining purposes, parameters and live protocol, then rebind to the final producer schema and candidate.",
+      "next": "Continue unblocked refinement. Obtain production-applied representative bytes and hash from the accepted producer tuple, then complete the composed multi-script span, remaining purposes, live protocol binding and final-candidate reruns.",
       "dependencies": [
         "generic-proof",
         "mpfs-source-baseline"
