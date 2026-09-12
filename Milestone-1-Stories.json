@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T05:38:43.281Z",
+  "updatedAt": "2026-09-12T06:00:24.473Z",
   "operationalState": "running",
   "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.\n\nThe current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).\n\nPR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.\n\nCanonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.",
   "groups": [
@@ -983,9 +983,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "Inventory and ratchet landed in PR #83; baseline has 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. No coverage credited.",
+      "summary": "Inventory and ratchet landed in PR #83; baseline retains 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. Corrected fold_iff reading candidate062017c is remotely available for human review; its concrete +1 Insert matches the retained model corpus. No implementation coverage is credited.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.",
-      "next": "Correct the representative fold story, obtain human review, fix resource cleanup and implement actual mappings and release wiring.",
+      "next": "Await the requested human correspondence review while fixing resource cleanup and wiring strict completion; then implement and validate the full theorem/test mappings.",
       "dependencies": [
         "generic-proof"
       ],
@@ -993,6 +993,14 @@
         {
           "label": "Merged PR #83",
           "url": "https://github.com/lambdasistemi/singular/pull/83"
+        },
+        {
+          "label": "Unaccepted correspondence candidate062017c for human review",
+          "url": "https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md"
+        },
+        {
+          "label": "Accepted Lean declaration underlying the candidate reading",
+          "url": "https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66"
         }
       ]
     },
@@ -1016,9 +1024,9 @@
       },
       "owner": "Epic #17 owner",
       "state": "in-progress",
-      "summary": "Repair candidate committed at 7caabcacdea2998deb90af0fc3157aa3b26ff316; fresh acceptance checks remain pending. Permissionlessness is settled by accepted Lean.",
+      "summary": "Candidate7caabcac has 19 green worker gate legs, but owner verification found four inherited Aiken tests still asserting the removed restriction. Their repair and permanent check wiring are required before acceptance; the frozen Lean design remains unchanged.",
       "acceptance": "Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.",
-      "next": "Complete committed-candidate checks and feed CG20 plus the connected lifecycle.",
+      "next": "Finish the corrected Aiken tests and enforce their execution alongside the immutable original gate, verify the final candidate and feed CG20 plus the connected lifecycle.",
       "dependencies": [
         "mpfs-source-baseline"
       ],
