@@ -1,14 +1,14 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T09:42:33.556Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T09:55:10.403Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
-The registry has no owner whatsoever. A new retained reproduction against the old implementation ran 1417 Aiken checks: exactly four intended refusal tests failed and 1413 passed, demonstrating inherited End/migration/Sweep/Burning behavior. The ownerless repair has reported an Aiken GREEN result, but final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate.
+The registry has no owner whatsoever. A new retained reproduction against the old implementation ran 1417 Aiken checks: exactly four intended refusal tests failed and 1413 passed, demonstrating inherited End/migration/Sweep/Burning behavior. The committed ownerless antecedent f3a68b1 passed an independent clean-checkout Aiken run:1411 checks,zero errors. Final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate.
 
-PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema. The receipt-overwrite repair now has a fresh clean-candidate ledger run: CG11/CG12/CG19 retain accepted outcomes with held verdicts after separate refusal controls. The run exits1 with exactly those three holds and no reported divergent rows. CG13 is resolved-by-ruling. CI adjudication still needs repair: isolated controls show it accepts exit127 and an unknown CL01 verdict. This evidence uses the earlier schema and must rerun on definitive artifacts.
+PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema. The receipt-overwrite repair now has a fresh clean-candidate ledger run: CG11/CG12/CG19 retain accepted outcomes with held verdicts after separate refusal controls. The run exits1 with exactly those three holds and no reported divergent rows. CG13 is resolved-by-ruling. The CI adjudication repair f47ec79 independently accepts the genuine retained run and rejects the original exit127 and unknownCL01 counterexamples for their intended reasons. This evidence uses the earlier schema and must rerun on definitive artifacts.
 
-The revised #77 supplementary gate also returned GREEN on entirely fabricated, format-correct receipts while using real Nix-built validator artifacts. That unchanged v2 has been rejected and retained. Acceptance must execute the fresh runner and assert actual transaction/state/asset facts; matching receipt fields is insufficient. PR86 publication controls also failed to exercise the actual publisher and allowed a caller-optional guard; repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.
+The revised #77 supplementary gate also returned GREEN on entirely fabricated, format-correct receipts while using real Nix-built validator artifacts. That unchanged v2 has been rejected and retained. Acceptance must execute the fresh runner and assert actual transaction/state/asset facts; matching receipt fields is insufficient. PR86 now has a continuous positive through real assembly, checks and recorded upload; mutation and closure adjudication repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.
 
 The recorded baseline still has 192 mapping and 192 implementation-layer debts on separate axes. The operator now also requires #87: Blaster validation of every applicable M1 invariant against the actual compiled Aiken release programs. This is a mandatory M1 blocker, not yet executed or established, and supplements the existing acceptance layers. Unsupported or unknown evaluation cannot waive it.
 
@@ -118,7 +118,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Finish exact expected-debt CI adjudication and retain the fresh1d98d51 receipts showing CG11/CG12/CG19 were not overwritten by controls. Preserve their unresolved contract debt and CG13 resolved-by-ruling history. Re-execute affected CS/CG on definitive ownerless artifacts, then continue #71.
+**Next:** Finish70b bounded delivery with the verified receipt/CI repairs. Then prepare the consumer codec and state-parameter companion against fixed provisional f3a68b1 in the existing worker slot. Epic17 integrates the exact consumer delta with its finalized repair/journey; affected checks rerun on one coherent candidate. HeldCG11/CG12/CG19contract debt remains,CG13is resolved-by-ruling.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -524,6 +524,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b6c7e3a352be74664d8ad1454cbbcb0f4a7662eae5919e9f71828f3b614c22bc`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `2a040e1c1aa61e146b5b51e285de3ff0c7f9adfae620494936e185ace2cb63ec`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
