@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T18:38:43.098Z",
+  "updatedAt": "2026-09-12T18:58:22.221Z",
   "operationalState": "running",
-  "summary": "M1 is active and incomplete. The published simulation and bootstrap are bounded deliveries; the complete on-chain naming and cardano-keri journeys still need acceptance. The new local release repair removes accidental build output and supplies a required runtime tool. A paired assembly check now shows the same packaged file contents with and without stray local build files. Some acceptance checks failed to launch correctly, so final artifact acceptance remains open.\n\nEmpty processing attempts must be rejected, as approved. That change must also preserve controller and quorum retirement without requiring an unrelated request. A skipped consumer request can remain in the inbox after its processing window closes; the requester takeover story therefore includes processing in time and the specified later exits. Rejecting an empty batch is not protection against starvation or a guarantee of inclusion.\n\nNew implementation tests exist, but their reported repayment of ten complete guarantees was rejected: the coverage tool ignores missing clauses. An actual clause-deletion control reproduced the false credit. The tool and correspondence are being repaired while compiled migration and protocol-query evidence advances. Fork absence, exact consumer value routing, final retirement, complete verification and joiner onboarding remain unfinished.",
+  "summary": "M1 is active and incomplete. A local naming component now has bounded acceptance for a real request becoming Active, the representative policy check and the repaired release package. It is available for the next consumer and compiled checks; the full connected release is still unfinished.\n\nEmpty processing must be rejected, as approved. The next revision combines that rule with operation-specific payments and preserves legitimate controller and quorum retirement. The separate requester story remains unverified: a willing processor must act before the processing window closes, with the applicable refund or recovery path tested afterward. Nonempty attacker batches can still skip a victim; no fairness or guaranteed inclusion is claimed.\n\nPartial implementation checks are useful, but complete-guarantee credit remains under review. The first missing-clause reporting defect is corrected; review found further gaps in coverage by each test layer and in exact serialization, queue-state and lifecycle claims. Compiled checks now include bounded Sweep execution using production-applied script bytes. Fork absence, final value routing, connected retirement, full verification and joiner onboarding remain open.",
   "groups": [
     {
       "id": "consumer",
@@ -205,7 +205,7 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "PR88 provides bounded execution/reporting with CG11/CG12/CG19 held. CG11 now has approval for empty-batch refusal, with design and implementation changes still owed; CG12 needs a concrete-to-model action mapping. CG19 requires operation-specific delegated value routing, including checkpoint funding, refunds and fold tips. A blanket refund-all repair would be incorrect. The local companion 7816305 remains preparation against a superseded schema and must be rederived on the final producer candidate. The required Fork absence repair now has a live implementation worker under epic17; epic18 retains the consumer replay and coverage disposition. Existing accepted inclusion-path Fork evidence does not discharge the failed absent-key journey.",
+      "summary": "Bounded reporting retains CG11, CG12 and CG19 as holds. Empty refusal is approved; surplus actions still need faithful representation; value routing must follow each operation. The accepted ddfc4e9 component now supplies the five-field state and actual script identities for reconciliation without waiting for a public tag. The later value and empty-processing revision will change affected identities again. Fork absence repair and final consumer checks remain open.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
       "next": "Complete the Fork producer repair, action/value mappings and concrete refinements, then reconcile the final schema and rerun affected serialization, transaction, resolution and limit checks.",
       "dependencies": [
@@ -268,9 +268,9 @@
       },
       "owner": "Epic #17 owner",
       "state": "review",
-      "summary": "Local candidate ddfc4e9 adds the runtime dependency needed by the release assembler after fe89e68 supplied the representative-policy evidence, applied identity and source filtering. Fresh acceptance uses an isolated candidate checkout. The representative-policy checks and their control passed there; the complete gate and package acceptance remain incomplete.",
+      "summary": "The local ddfc4e9 component has passed bounded acceptance: a real request is consumed, the registry root changes, the name becomes Active and the representative is minted under the expected applied policy. A foreign-policy substitution is refused and the check has an effective negative control. Final consumer, lifecycle and compiled validation remain open.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Complete the missing or invalid acceptance checks on the fixed candidate, then integrate the accepted component with the remaining consumer and retirement work.",
+      "next": "Use the accepted component in consumer and compiled checks, then preserve this journey through the approved value and empty-processing revision.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -602,9 +602,9 @@
       },
       "owner": "Epic #18 owner with epic #17 artifact producer",
       "state": "in-progress",
-      "summary": "A paired production assembly at ddfc4e9 produced identical packaged file contents despite ignored local build artifacts. The assembler runtime dependency was repaired. Final acceptance is still open: some checker and gate invocations failed to launch, and these failures cannot count as successful refusal tests.",
+      "summary": "The ddfc4e9 local package now passes checks using declared source inputs, identical packaged contents despite stray build files, rejection of corrupted inner files and manifests, and execution without caller-provided tools. This establishes bounded package correctness; the final integrated on-chain release and joiner journey are still owed.",
       "acceptance": "Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration. M1 acceptance and integrated release additionally require #87 compiled Aiken invariant validation with no unresolved required debt.",
-      "next": "Finish the actual artifact checks with valid positive and corruption controls, preserve their candidate identity, then verify the downloadable release and onboarding path.",
+      "next": "Preserve the accepted packaging checks while integrating the remaining consumer and lifecycle changes, then verify the final obtainable artifact.",
       "dependencies": [
         "consumer-conformance",
         "permanent-over",
@@ -1000,9 +1000,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The new local execution slice supplies real partial processing/retraction checks and wire tests. Its claimed 192-to-182 reductions are not accepted: the gate credits whole declarations despite missing clauses, and the claimed reverse implication repeats necessity rather than testing sufficiency. An actual CLI control deleting all but the first processing/retraction clause leaves the same totals, proving the reporting defect. All 192 identities remain accounted for; individual coverage is under repair and review.",
+      "summary": "The first missing-clause reporting defect now has a successful repair control. Complete-guarantee credit is still unaccepted: review found that complementary partial test layers can hide each other’s gaps, and several wire claims omit exact bytes, queue state or lifecycle behavior. All 192 identities remain accounted for; actual partial passes stay visible.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.",
-      "next": "Keep real partial evidence, repair clause and direction accounting, and verify each wire statement separately before accepting any whole-guarantee repayment. Finish the representative reading for stakeholder review; no broad new DSL expansion yet.",
+      "next": "Require every clause in each required implementation layer, repair the concrete false-positive controls and accept each complete guarantee individually. Keep the representative format review separate from implementation acceptance.",
       "dependencies": [
         "generic-proof"
       ],
@@ -1013,7 +1013,7 @@
         },
         {
           "label": "Corrected historical correspondence under review; pre-dates the approved nonempty revision",
-          "url": "https://github.com/lambdasistemi/singular/blob/2e7db373ec6fb58dc5ae24dbb8723eef37660220/conformance/coverage/correspondence/fold_iff.md"
+          "url": "https://github.com/lambdasistemi/singular/blob/365332ef6fc14fe5b97d8bc8cd1b3f51f268e399/conformance/coverage/correspondence/fold_iff.md"
         },
         {
           "label": "Accepted Lean declaration underlying the candidate reading",
@@ -1119,9 +1119,9 @@
       },
       "owner": "Epic #18 owner; epic #17 supplies repaired artifacts; milestone owner reviews gates",
       "state": "in-progress",
-      "summary": "The existing worker resumed its unblocked work and supplied bounded migration checks and actual live protocol queries. Finite execution remains tested evidence rather than a universal proof. The snapshot Sweep check is using the existing production parameter-application tool with frozen inputs; final-candidate Sweep, the composed script span and full refinement remain owed.",
+      "summary": "Bounded Sweep checks now execute production-applied request bytes and distinguish permitted cleanup, unauthorized cleanup, a still-processable request and malformed input. These are finite historical-snapshot checks. The current naming component is now available; final ledger, migration and composed-script validation remain unfinished.",
       "acceptance": "Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.",
-      "next": "Continue unblocked refinement. Obtain production-applied representative bytes and hash from the accepted producer tuple, then complete the composed multi-script span, remaining purposes, live protocol binding and final-candidate reruns.",
+      "next": "Consume the exact accepted component inputs, complete the remaining composed-script and ledger checks, and rebind affected obligations to the later final consumer revision.",
       "dependencies": [
         "generic-proof",
         "mpfs-source-baseline"
@@ -1201,7 +1201,7 @@
       },
       "owner": "Epic #18 evidence assessment; epic #17 any demonstrated implementation repair",
       "state": "in-progress",
-      "summary": "The consumer contract and current validators have processing, retraction and rejection periods. A waiting request may still exist but become ineligible for ordinary processing when its processing period ends, even if the attacker uses different keys. The trace must distinguish request retention, eligibility and actual block inclusion; an empty-batch check does not supply fairness.",
+      "summary": "The takeover and recovery trace is assigned but has not executed. Processing, retraction and rejection have distinct time windows; retaining a request does not keep it eligible indefinitely. A successful takeover requires a valid current-state transaction included while processing is still allowed. Empty-batch refusal supplies no fairness guarantee.",
       "acceptance": "Given a pending request still eligible for processing, and repeated attacker batches that omit it, when another willing processor constructs a valid transaction against the current registry state and that transaction is included, the request is processed with the specified value routing. Show that updates did not remove the victim or improperly change its eligibility. Separately establish the specified refund/recovery behavior if it expires. A finite test does not prove eventual inclusion or fair scheduling.",
       "next": "Exercise takeover before the processing boundary, the specified later exit for each applicable operation, exact time-boundary controls and competing requests for the same key. Keep actual inclusion as an explicit assumption.",
       "dependencies": [
