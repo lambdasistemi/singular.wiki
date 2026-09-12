@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T06:34:56.362Z",
+  "updatedAt": "2026-09-12T06:40:55.795Z",
   "operationalState": "running",
   "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.\n\nThe current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).\n\nPR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.\n\nCanonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.",
   "groups": [
@@ -207,7 +207,7 @@
       "state": "in-progress",
       "summary": "Foundation and canonical rows have landed; generic rows are active. Empty folds, surplus actions, mutable owner/hook, refund routing, stake-hook registration and Fork absence interoperability retain explicit unresolved obligations. PR #82 has merged reproducible Fork diagnostic commands; it changes no row coverage and does not repair the absence failure.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "Finish #70 receipt-API reintegration under the Opus owner after repeated mechanical edit defects, verify compiler exit and full family runs, then continue #71. Preserve every row and held/divergent outcome; consume #79 when accepted.",
+      "next": "Run #70 families after its restored compiler exit0, verified06:36:48 following the Opus owner bounded diagnosis. Then #71; preserve every row, held/divergent status and Fork diagnostic. Consume #85 after acceptance.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -987,7 +987,7 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "Inventory and ratchet landed in PR #83; baseline retains 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. Corrected fold_iff reading candidate062017c is remotely available for human review; its concrete +1 Insert matches the retained model corpus. No implementation coverage is credited. Draft PR #84 now contains the readable page, BDD cleanup and completion reporting; CI, including the devnet conformance job, is green. Owner acceptance remains pending, including candidate-bound passing and failing BDD cleanup evidence. Its reporting check is not release enforcement.",
+      "summary": "Inventory/ratchet foundation remains landed with192 mapping and192 implementation-layer debt. PR84 new candidate0aba3ae adds cleanup transcripts and changes marker allocation, but acceptance is held: optional drill raw output was discarded, remaining-node cleanup is reported without failure propagation, and the directory-proof field is mislabeled. Root NOTE021 routes the bounded correction; no implementation coverage credited.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.",
       "next": "Capture passing and deliberately failing BDD cleanup transcripts against the candidate before PR84 merge. Resume preserved strict-release implementation immediately afterward; prepare and verify it now, activate at integrated acceptance. Broad DSL rollout still awaits human review.",
       "dependencies": [
@@ -1032,13 +1032,18 @@
       },
       "owner": "Epic #17 owner",
       "state": "in-progress",
-      "summary": "Revised candidate7d4c25c passed the independent 19-leg gate and a forced Aiken execution with1413 checks and0 errors. An injected failing test made the enforced suite exit1. All three semantic mutants were rejected for their intended behavior at06:33:58. The owner is preparing the PR; current-head CI and guarded merge remain. Accepted Lean remains unchanged.",
+      "summary": "PR #85 is open. Original candidate7d4c25c passed the independent19-leg gate, executed1413 Aiken checks and rejected all3 semantic mutants. Its first push conflicted with newer consumer docs; integration candidatebf9f42d preserves both sides and is now mergeable with fresh CI running. No merge or full conformance claim.",
       "acceptance": "Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.",
       "next": "Finish the corrected Aiken tests and enforce their execution alongside the immutable original gate, verify the final candidate and feed CG20 plus the connected lifecycle.",
       "dependencies": [
         "mpfs-source-baseline"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #85, current integration and checks pending",
+          "url": "https://github.com/lambdasistemi/singular/pull/85"
+        }
+      ]
     },
     {
       "id": "joiner-onboarding",

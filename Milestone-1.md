@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T06:34:56.362Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T06:40:55.795Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
@@ -113,7 +113,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Finish #70 receipt-API reintegration under the Opus owner after repeated mechanical edit defects, verify compiler exit and full family runs, then continue #71. Preserve every row and held/divergent outcome; consume #79 when accepted.
+**Next:** Run #70 families after its restored compiler exit0, verified06:36:48 following the Opus owner bounded diagnosis. Then #71; preserve every row, held/divergent status and Fork diagnostic. Consume #85 after acceptance.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -337,7 +337,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** Revised candidate7d4c25c passed the independent 19-leg gate and a forced Aiken execution with1413 checks and0 errors. An injected failing test made the enforced suite exit1. All three semantic mutants were rejected for their intended behavior at06:33:58. The owner is preparing the PR; current-head CI and guarded merge remain. Accepted Lean remains unchanged.
+**Now — in-progress:** PR #85 is open. Original candidate7d4c25c passed the independent19-leg gate, executed1413 Aiken checks and rejected all3 semantic mutants. Its first push conflicted with newer consumer docs; integration candidatebf9f42d preserves both sides and is now mergeable with fresh CI running. No merge or full conformance claim.
 
 **Acceptance:** Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.
 
@@ -345,7 +345,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Next:** Finish the corrected Aiken tests and enforce their execution alongside the immutable original gate, verify the final candidate and feed CG20 plus the connected lifecycle.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [PR #85, current integration and checks pending](https://github.com/lambdasistemi/singular/pull/85)
 
 ## Assurance and reproducibility stories
 
@@ -427,7 +427,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** Inventory and ratchet landed in PR #83; baseline retains 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. Corrected fold_iff reading candidate062017c is remotely available for human review; its concrete +1 Insert matches the retained model corpus. No implementation coverage is credited. Draft PR #84 now contains the readable page, BDD cleanup and completion reporting; CI, including the devnet conformance job, is green. Owner acceptance remains pending, including candidate-bound passing and failing BDD cleanup evidence. Its reporting check is not release enforcement.
+**Now — in-progress:** Inventory/ratchet foundation remains landed with192 mapping and192 implementation-layer debt. PR84 new candidate0aba3ae adds cleanup transcripts and changes marker allocation, but acceptance is held: optional drill raw output was discarded, remaining-node cleanup is reported without failure propagation, and the directory-proof field is mislabeled. Root NOTE021 routes the bounded correction; no implementation coverage credited.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0f2d6e52ebc83c327e80d7e6b63ee1323c138e421d8951fd2b7088b9431bb2ef`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `6f27cdf38af9d522d522d084a4af28a5784c8f876b27eca3ac0489102b6fba72`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
