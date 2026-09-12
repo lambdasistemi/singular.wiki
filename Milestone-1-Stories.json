@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T20:19:39.342Z",
+  "updatedAt": "2026-09-12T20:43:04.102Z",
   "operationalState": "running",
-  "summary": "M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, its representative policy check and reproducible packaging. Full connected retirement, consumer verification and joiner onboarding remain unfinished.\n\nSPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nThe retirement revision passes focused validator checks and is being connected to SDK and recovery journeys. The proof-library repair passes focused absent-name checks; real-ledger acceptance is still owed. The mandatory application-validation hook is approved for implementation; payment enforcement remains unaccepted. A corrected finite script test now reproduces the registry-association gap; real-ledger evidence and repair acceptance remain owed. The coverage test suite now runs after a parser repair, and paired checks confirm the alias correction. Acceptance of the full required invariants remains open.",
+  "summary": "M1 is active and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Work stops after both are accepted, with no further epic commissioned.\n\nA local naming component has bounded acceptance for a real request becoming Active, its representative-policy check and reproducible packaging. The retirement revision passes focused validator and SDK checks; connected recovery and permanent-retirement journeys remain unfinished. The repaired proof library passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch prevents the insertion during transaction-builder evaluation; final integration and acceptance remain owed.\n\nConsumer verification and new-operator onboarding remain unfinished. The mandatory application-validation hook is approved for implementation, but the bound consumer lacks the compiled program that combines its state transition, evidence and promised payments. Full invariant acceptance remains open despite the repaired coverage checks and bounded compiled-script results.\n\nSPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nEpic #17 now uses Grok and epic #18 uses GPT Sol in place of their Claude owners. The four existing implementers and their work are preserved. Supervision follows concrete results, blockers and acceptance; this wiki is reconciled at those material transitions.",
   "groups": [
     {
       "id": "consumer",
@@ -25,7 +25,7 @@
     },
     {
       "id": "decisions",
-      "title": "Open product decisions"
+      "title": "Delivery scope"
     },
     {
       "id": "deferred",
@@ -205,9 +205,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The accepted component supplies a coherent state and script identities for consumer checks. Current routing checks destinations but only aggregate amounts, and does not establish the recipient of batch tips. A registry-bound application validator is now approved and must run for every nonempty batch, authenticate consumer operations and enforce their payments or locked funds. Implementation and ledger acceptance remain open.",
+      "summary": "The mandatory application check is approved. The bound consumer has individual evidence validators, but lacks the compiled program combining the requested state transition, created checkpoint, allocations and rejection rule; its duplicity evidence also lacks a compiled counterpart. Producer invocation checks can proceed when the new encoding is delivered. Legitimate consumer operations, invalid-operation rejection and payment or locking enforcement need the concrete consumer implementation.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "Implement the mandatory application check, exercise a valid consumer operation and invalid-operation, omitted-hook and wrong-allocation controls, then complete the corrected registry witness and final producer rebind.",
+      "next": "Build the mandatory invocation path and concrete consumer validator/adapter, exercise legitimate and invalid operation/payment cases, and complete the actual rival-registry ledger witness and final producer rebind.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -272,9 +272,9 @@
       },
       "owner": "Epic #17 owner",
       "state": "review",
-      "summary": "The local ddfc4e9 component has passed bounded acceptance: a real request is consumed, the registry root changes, the name becomes Active and the representative is minted under the expected applied policy. A foreign-policy substitution is refused and the check has an effective negative control. Final consumer, lifecycle and compiled validation remain open.",
+      "summary": "The local naming component has bounded acceptance for turning a real request into an Active name with its expected representative. The repaired proof library also passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch causes insertion to fail during transaction-builder evaluation. The second unpatched failure occurs during insertion setup and is not a separate occupied-key refusal result. Final combined-candidate acceptance remains open.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Complete the real-ledger absent-name, occupied-name and patch-removal checks, then preserve the claim journey through the combined producer revision.",
+      "next": "Review the exact proof-library candidate and patch-removal evidence, integrate it serially with the producer revision, and preserve the real claim and duplicate-refusal journeys.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -454,7 +454,7 @@
       },
       "owner": "Epic #17 owner",
       "state": "in-progress",
-      "summary": "The revised validator uses the original public identity to recognize the representative token and authorizes retirement separately through the current controller or fixed quorum. Focused validator checks pass. SDK support and sequential claim, recovery and retirement evidence are still owed; the user must be able to obtain the public creation material without the old signing key.",
+      "summary": "The revised validator recognizes the representative using the original public identity, with current controller or fixed-quorum authorization separate. Its SDK mirror and focused tests now pass. Sequential claim, recovery and retirement acceptance is still owed, including obtaining public creation material without the old signing key.",
       "acceptance": "Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
       "next": "Complete claim, recovery and retirement through both the current controller and fixed quorum, without the old signing key. Verify wrong-registry and forged-identity refusals, then nonempty permanent completion.",
       "dependencies": [
@@ -658,22 +658,22 @@
     },
     {
       "id": "possible-factoring",
-      "group": "decisions",
-      "title": "Consider later MPFS common-code factoring",
-      "persona": "the product owner",
-      "want": "a future decision on shared code",
-      "benefit": "this milestone stays independent of extraction work",
+      "group": "deferred",
+      "title": "Reuse common MPFS code in a possible later milestone",
+      "persona": "a maintainer",
+      "want": "shared MPFS code that can be maintained in one place",
+      "benefit": "future applications can reuse fixes consistently",
       "kind": "operation",
       "tracking": {
-        "kind": "decision",
+        "kind": "standing",
         "tickets": [],
-        "note": "Future candidate, not a founded milestone."
+        "note": "Deferred possible future work; no active delivery or pending M1 decision."
       },
       "owner": "Operator through Singular project owner",
-      "state": "decision",
-      "summary": "Possible future milestone only; no extraction authority.",
-      "acceptance": "A possible second milestone may factor MPFS common code only after explicit scope approval; it is not founded, active, rejected forever or an this milestone prerequisite.",
-      "next": "Revisit after this milestone scope and evidence mature.",
+      "state": "standing",
+      "summary": "A possible later milestone only, outside M1. No extraction work or next epic is commissioned.",
+      "acceptance": "Any future extraction requires separately approved scope and compatibility evidence. It is not a prerequisite for M1.",
+      "next": "Remain deferred when epics #17 and #18 finish; stop without starting extraction.",
       "dependencies": [],
       "evidence": []
     },
@@ -692,9 +692,9 @@
       },
       "owner": "Singular milestone owner",
       "state": "standing",
-      "summary": "Accepted Lean behavior and vocabulary govern reused and merged code. The registry has no owner role; legitimate application/name controllers, request refunds and funding signatures remain distinct. Local ownerless repair and prepared consumer schema changes exist, but final integrated lifecycle and compiled acceptance are unfinished.",
+      "summary": "Accepted Lean behavior and vocabulary govern reused and merged code. Full connected lifecycle and compiled acceptance remain unfinished. Grok owns epic #17 and GPT Sol owns epic #18; the four implementation workers continue unchanged. Work stops after both epics are accepted. No further M1 epic remains, and deferred work is not commissioned.",
       "acceptance": "Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.",
-      "next": "Preserve the semantic freeze and require the connected positive and refusal journeys on one coherent candidate. M1 supplies no registry termination, migration or deposit-recovery operation.",
+      "next": "Keep the published stories, evidence and actual delivery state reconciled at material transitions. Require complete outcomes before accepting each epic, then stop after both #17 and #18 are accepted.",
       "dependencies": [],
       "evidence": [
         {

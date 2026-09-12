@@ -1,12 +1,16 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T20:19:39.342Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T20:43:04.102Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, its representative policy check and reproducible packaging. Full connected retirement, consumer verification and joiner onboarding remain unfinished.
+M1 is active and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Work stops after both are accepted, with no further epic commissioned.
+
+A local naming component has bounded acceptance for a real request becoming Active, its representative-policy check and reproducible packaging. The retirement revision passes focused validator and SDK checks; connected recovery and permanent-retirement journeys remain unfinished. The repaired proof library passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch prevents the insertion during transaction-builder evaluation; final integration and acceptance remain owed.
+
+Consumer verification and new-operator onboarding remain unfinished. The mandatory application-validation hook is approved for implementation, but the bound consumer lacks the compiled program that combines its state transition, evidence and promised payments. Full invariant acceptance remains open despite the repaired coverage checks and bounded compiled-script results.
 
 SPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.
 
-The retirement revision passes focused validator checks and is being connected to SDK and recovery journeys. The proof-library repair passes focused absent-name checks; real-ledger acceptance is still owed. The mandatory application-validation hook is approved for implementation; payment enforcement remains unaccepted. A corrected finite script test now reproduces the registry-association gap; real-ledger evidence and repair acceptance remain owed. The coverage test suite now runs after a parser repair, and paired checks confirm the alias correction. Acceptance of the full required invariants remains open.
+Epic #17 now uses Grok and epic #18 uses GPT Sol in place of their Claude owners. The four existing implementers and their work are preserved. Supervision follows concrete results, blockers and acceptance; this wiki is reconciled at those material transitions.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -52,11 +56,11 @@ gantt
     mpfs-source-baseline Obtain the copied source baseline [landed] :done, mpfs-source-baseline, 2025-01-01, 1d
     lean-acceptance Match every Lean theorem to executable acceptance [in-progress] :active, lean-acceptance, 2025-01-02, 1d
     compiled-invariants Validate the released Aiken programs against Lean invariants [in-progress] :active, compiled-invariants, 2025-01-02, 1d
-    section Open product decisions
+    section Delivery scope
     offchain-decision Bound transaction and devnet support [standing] :milestone, offchain-decision, 2025-01-01, 0d
-    possible-factoring Consider later MPFS common-code factoring [decision] :crit, possible-factoring, 2025-01-01, 1d
     section Deferred work outside this milestone
     scalus-feasibility Deferred Scalus experiment outside this milestone [blocked] :crit, scalus-feasibility, 2025-01-01, 1d
+    possible-factoring Reuse common MPFS code in a possible later milestone [standing] :milestone, possible-factoring, 2025-01-01, 0d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -110,13 +114,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** The accepted component supplies a coherent state and script identities for consumer checks. Current routing checks destinations but only aggregate amounts, and does not establish the recipient of batch tips. A registry-bound application validator is now approved and must run for every nonempty batch, authenticate consumer operations and enforce their payments or locked funds. Implementation and ledger acceptance remain open.
+**Now — in-progress:** The mandatory application check is approved. The bound consumer has individual evidence validators, but lacks the compiled program combining the requested state transition, created checkpoint, allocations and rejection rule; its duplicity evidence also lacks a compiled counterpart. Producer invocation checks can proceed when the new encoding is delivered. Legitimate consumer operations, invalid-operation rejection and payment or locking enforcement need the concrete consumer implementation.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Implement the mandatory application check, exercise a valid consumer operation and invalid-operation, omitted-hook and wrong-allocation controls, then complete the corrected registry witness and final producer rebind.
+**Next:** Build the mandatory invocation path and concrete consumer validator/adapter, exercise legitimate and invalid operation/payment cases, and complete the actual rival-registry ledger witness and final producer rebind.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82), [Merged PR88: bounded consumer execution/reporting; full conformance still open](https://github.com/lambdasistemi/singular/pull/88), [Merged PR89: corrected correspondence dispositions](https://github.com/lambdasistemi/singular/pull/89)
 
@@ -276,13 +280,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — review:** The local ddfc4e9 component has passed bounded acceptance: a real request is consumed, the registry root changes, the name becomes Active and the representative is minted under the expected applied policy. A foreign-policy substitution is refused and the check has an effective negative control. Final consumer, lifecycle and compiled validation remain open.
+**Now — review:** The local naming component has bounded acceptance for turning a real request into an Active name with its expected representative. The repaired proof library also passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch causes insertion to fail during transaction-builder evaluation. The second unpatched failure occurs during insertion setup and is not a separate occupied-key refusal result. Final combined-candidate acceptance remains open.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Complete the real-ledger absent-name, occupied-name and patch-removal checks, then preserve the claim journey through the combined producer revision.
+**Next:** Review the exact proof-library candidate and patch-removal evidence, integrate it serially with the producer revision, and preserve the real claim and duplicate-refusal journeys.
 
 **Evidence:** No completion evidence claimed.
 
@@ -340,7 +344,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#17](https://github.com/lambdasistemi/singular/issues/17), [#66](https://github.com/lambdasistemi/singular/issues/66), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** The revised validator uses the original public identity to recognize the representative token and authorizes retirement separately through the current controller or fixed quorum. Focused validator checks pass. SDK support and sequential claim, recovery and retirement evidence are still owed; the user must be able to obtain the public creation material without the old signing key.
+**Now — in-progress:** The revised validator recognizes the representative using the original public identity, with current controller or fixed-quorum authorization separate. Its SDK mirror and focused tests now pass. Sequential claim, recovery and retirement acceptance is still owed, including obtaining public creation material without the old signing key.
 
 **Acceptance:** Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
@@ -431,13 +435,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Standing obligation. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey.
 
-**Now — standing:** Accepted Lean behavior and vocabulary govern reused and merged code. The registry has no owner role; legitimate application/name controllers, request refunds and funding signatures remain distinct. Local ownerless repair and prepared consumer schema changes exist, but final integrated lifecycle and compiled acceptance are unfinished.
+**Now — standing:** Accepted Lean behavior and vocabulary govern reused and merged code. Full connected lifecycle and compiled acceptance remain unfinished. Grok owns epic #17 and GPT Sol owns epic #18; the four implementation workers continue unchanged. Work stops after both epics are accepted. No further M1 epic remains, and deferred work is not commissioned.
 
 **Acceptance:** Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Preserve the semantic freeze and require the connected positive and refusal journeys on one coherent candidate. M1 supplies no registry termination, migration or deposit-recovery operation.
+**Next:** Keep the published stories, evidence and actual delivery state reconciled at material transitions. Require complete outcomes before accepting each epic, then stop after both #17 and #18 are accepted.
 
 **Evidence:** [Merged PR #76](https://github.com/lambdasistemi/singular/pull/76), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
@@ -489,12 +493,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45), [Source-only crypto support candidate, compatibility unverified](https://github.com/input-output-hk/PlutusCoreBlaster/blob/ed3126b6a2f5cc32bd151fdefb26e66dcf514888/PlutusCore/UPLC/BuiltinFunctions/Evaluate.lean)
 
-## Open product decisions
+## Delivery scope
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [offchain-decision Bound transaction and devnet support](#offchain-decision) | operation | Standing obligation — [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31) | standing | Operator through Singular project owner |
-| [possible-factoring Consider later MPFS common-code factoring](#possible-factoring) | operation | Decision | decision | Operator through Singular project owner |
 
 ### offchain-decision
 
@@ -512,27 +515,12 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** No completion evidence claimed.
 
-### possible-factoring
-
-**As the product owner, I want a future decision on shared code, so that this milestone stays independent of extraction work.**
-
-**Tracking:** Decision. Future candidate, not a founded milestone.
-
-**Now — decision:** Possible future milestone only; no extraction authority.
-
-**Acceptance:** A possible second milestone may factor MPFS common code only after explicit scope approval; it is not founded, active, rejected forever or an this milestone prerequisite.
-
-**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
-
-**Next:** Revisit after this milestone scope and evidence mature.
-
-**Evidence:** No completion evidence claimed.
-
 ## Deferred work outside this milestone
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [scalus-feasibility Deferred Scalus experiment outside this milestone](#scalus-feasibility) | enabler | Ticketed — [#14 Scalus feasibility spike](https://github.com/lambdasistemi/singular/issues/14) | blocked | paolino; deferred, no execution owner commissioned |
+| [possible-factoring Reuse common MPFS code in a possible later milestone](#possible-factoring) | operation | Standing obligation | standing | Operator through Singular project owner |
 
 ### scalus-feasibility
 
@@ -550,10 +538,26 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** No completion evidence claimed.
 
+### possible-factoring
+
+**As a maintainer, I want shared MPFS code that can be maintained in one place, so that future applications can reuse fixes consistently.**
+
+**Tracking:** Standing obligation. Deferred possible future work; no active delivery or pending M1 decision.
+
+**Now — standing:** A possible later milestone only, outside M1. No extraction work or next epic is commissioned.
+
+**Acceptance:** Any future extraction requires separately approved scope and compatibility evidence. It is not a prerequisite for M1.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Remain deferred when epics #17 and #18 finish; stop without starting extraction.
+
+**Evidence:** No completion evidence claimed.
+
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `1d30f6edb9a2ac5dfb4843e29869711261d1089cb95f65c256f92ee19697a803`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `9f34db744b179f0c1b0197bab4810f6820aeb5a3f03914da904851b099f24d73`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
