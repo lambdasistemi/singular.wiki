@@ -1,10 +1,10 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T18:58:22.221Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T19:06:57.946Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 is active and incomplete. A local naming component now has bounded acceptance for a real request becoming Active, the representative policy check and the repaired release package. It is available for the next consumer and compiled checks; the full connected release is still unfinished.
 
-Empty processing must be rejected, as approved. The next revision combines that rule with operation-specific payments and preserves legitimate controller and quorum retirement. The separate requester story remains unverified: a willing processor must act before the processing window closes, with the applicable refund or recovery path tested afterward. Nonempty attacker batches can still skip a victim; no fairness or guaranteed inclusion is claimed.
+Empty processing must be rejected, as approved. The next revision combines that rule with operation-specific payments and preserves legitimate controller and quorum retirement. Review found that the retirement path does not identify which valid registry belongs to the name; the dependent implementation is held while that association is repaired. The separate requester story remains unverified: a willing processor must act before the processing window closes, with the applicable refund or recovery path tested afterward. Nonempty attacker batches can still skip a victim; no fairness or guaranteed inclusion is claimed.
 
 Partial implementation checks are useful, but complete-guarantee credit remains under review. The first missing-clause reporting defect is corrected; review found further gaps in coverage by each test layer and in exact serialization, queue-state and lifecycle claims. Compiled checks now include bounded Sweep execution using production-applied script bytes. Fork absence, final value routing, connected retirement, full verification and joiner onboarding remain open.
 
@@ -94,13 +94,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69).
 
-**Now — in-progress:** Existing consumer authentication controls are partial evidence. Same-token forgery and an official application serving an otherwise valid rival registry are distinct claims. The current artifact has parameterless state and application validators; earlier reasoning based on a seed validator parameter was withdrawn. The actual service boundary remains unestablished.
+**Now — in-progress:** Review found a concrete association gap: the retirement application can select a valid registry without establishing that it belongs to this name. A valid rival registry is distinct from a forged token. The current spent-state path needs an executable control, and the proposed reference-state path is held until the association is represented faithfully.
 
 **Acceptance:** Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.
 
 **Dependencies:** [sim-retirement: Play permanent naming retirement](#sim-retirement)
 
-**Next:** Bind the current validator call path and execute the rival-service control before claiming canonical enforcement or escalating a remaining design ambiguity.
+**Next:** Execute the official retirement path with an otherwise valid rival registry, establish the existing model association and verify the repaired boundary.
 
 **Evidence:** [Accepted v0.2.0 release and downloadable replay package](https://github.com/lambdasistemi/singular/releases/tag/v0.2.0)
 
@@ -142,7 +142,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Approved by the stakeholder on 2026-09-12; tracked through the existing epics and CG11. [#17 on-chain implementation](https://github.com/lambdasistemi/singular/issues/17), [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** The stakeholder approved refusal of an empty processing batch. The planned repair preserves valid nonempty zero-net processing and existing witness refusal precedence. It also preserves retirement initiation: the current empty-update shortcut must be replaced without adding filler requests or weakening representative-policy authenticity.
+**Now — in-progress:** The approved Lean revision has started. Its dependent on-chain integration is held until legitimate retirement no longer needs an empty update and authenticates the correct registry. Valid nonempty zero-net processing and existing witness refusal precedence remain required.
 
 **Acceptance:** Given a valid registry, when a fold processes no requests, it is refused and the registry remains unchanged. Valid nonempty processing still works, including a legitimate zero token net. Verify the revised Lean statement, both implementation layers, and compiled behavior with discriminating controls.
 
@@ -554,6 +554,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `1da970246a14ce9fc357eba05af26ece0d2b2cd4421c92d715c8b62a64085bee`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4bbbff18e5eb11723091cfaeec6d901b94f342af7ee2ff75cf79690743912c38`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
