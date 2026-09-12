@@ -1,10 +1,10 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T17:00:02.498Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T17:00:55.601Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 is active and incomplete. The old registry-owner termination defect has now been reproduced on a real ledger: the owner-signed End consumed the registry state and burned its tokens, while the unsigned control was refused on the same input. The provisional ownerless repair has bounded positive and discriminating refusal evidence at both evaluator and ledger layers. These results do not establish universal implementation equivalence or accept the final integrated artifact.
 
-Registration still needs the foreign-policy representative repair and final connected lifecycle acceptance. The repair now anchors the expected representative policy in the registry State, so the earlier four-field schema and script identities are superseded for final integration. Consumer serialization and compiled evidence must bind the resulting final candidate.
+The foreign-policy representative repair is committed locally at 617e434 and awaits parent acceptance and final connected lifecycle integration. The repair now anchors the expected representative policy in the registry State, so the earlier four-field schema and script identities are superseded for final integration. Consumer serialization and compiled evidence must bind the resulting final candidate.
 
 The classification and consumer companion remain bounded local preparation. Full theorem/story correspondence, distinct implementation layers, multi-script refinement, strict publication activation and joiner onboarding remain unfinished. Published v0.2.0 simulation and v0.3.0 bootstrap remain bounded deliveries. No full M1 release or preprod deployment is accepted.
 
@@ -36,7 +36,7 @@ gantt
     sim-retirement Play permanent naming retirement [delivered] :done, sim-retirement, 2025-01-04, 1d
     m1-simulation-release Obtain the verified simulator and contract release [delivered] :done, m1-simulation-release, 2025-01-06, 1d
     section On-chain naming application stories
-    claim-name Claim an absent name [in-progress] :active, claim-name, 2025-01-07, 1d
+    claim-name Claim an absent name [review] :claim-name, 2025-01-07, 1d
     withdraw-insert Withdraw an unfulfilled claim [in-progress] :active, withdraw-insert, 2025-01-07, 1d
     maintain-address Set replace or clear a payment destination [in-progress] :active, maintain-address, 2025-01-08, 1d
     recover-control Recover after losing the everyday key [in-progress] :active, recover-control, 2025-01-09, 1d
@@ -226,7 +226,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [claim-name Claim an absent name](#claim-name) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
+| [claim-name Claim an absent name](#claim-name) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | review | Epic #17 owner |
 | [withdraw-insert Withdraw an unfulfilled claim](#withdraw-insert) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
 | [maintain-address Set replace or clear a payment destination](#maintain-address) | product | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
 | [recover-control Recover after losing the everyday key](#recover-control) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17), [#62](https://github.com/lambdasistemi/singular/issues/62), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
@@ -240,13 +240,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** A local candidate has a connected verifier with 17 candidate-bound obligations established and five fault modes rejected according to the owner review. A separate real-ledger adversarial case accepted a representative from the wrong policy. The accepted Lean identity includes policy, so the owner has commissioned a conformance repair. The retired worker left a clean committed candidate; its successor must finish the repair and remaining connected checks. This story remains unaccepted.
+**Now — review:** The foreign-policy representative repair is committed locally at 617e434. The worker submitted it for acceptance at 14:26 UTC. Owner context exhaustion delayed the acceptance step; supervision was recovered at 16:59 UTC. The parent must execute the frozen connected-evidence gate, fault controls and remaining gate/amendment checks before integration. The new State policy field supersedes the earlier schema and identities. No accepted or merged repair is claimed.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Repair policy binding in fold and retirement, exercise the exact foreign-policy refusal with an honest control, complete connected recovery/retirement and the per-check census, then run the frozen acceptance gates and coherent integration.
+**Next:** Complete parent acceptance on the committed repair, provide the definitive schema and script identities, reconcile the consumer companion, and verify the integrated connected lifecycle.
 
 **Evidence:** No completion evidence claimed.
 
@@ -518,6 +518,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `55f7a99c62accf3f87fce024be9fc10245ec485796665e117f88c42f7492508a`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `f8768ab46c447eb513dff49f77aea11f22de211c4a92ea35cccf84602c451e88`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
