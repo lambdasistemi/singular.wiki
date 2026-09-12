@@ -1,10 +1,10 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T06:57:52.331Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T07:16:49.742Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
-The current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).
+The #79 permissionless Modify and Insert-only retraction repair has landed. The current critical path is #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).
 
 PR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.
 
@@ -113,7 +113,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Owner18 acknowledged the56e0fcd artifact handoff06:55:15 and directed #70 to integrate once and execute CG20 with its unchanged ACCEPT expectation and an actual receipt. Complete family verification and #71; stake-hook and Fork absence obligations remain open.
+**Next:** Complete compilation and execute CG20 against the repaired blueprint, then family verification and #71. The latest full-run log ended at compilation and gives no fresh CG20 result. The owner has required an old-owner/new-owner End pair to test owner transfer; permissionless Modify alone cannot distinguish whether transfer occurred. CG13 remains held on the consumer-model question.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -241,13 +241,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** Validator prerequisite #79 is landed. Epic17 has rebased #77 onto repaired main and is running its baseline gate before the real representative/Insert/fold implementation. Active remains undelivered; no substitute token or seeded terminal state counts.
+**Now — in-progress:** Validator prerequisite #79 is landed. The #77 worker has started on repaired main and is editing the application validator. Its baseline gate is RED for the missing journey. Acceptance must assert the actual submitted transaction, applied representative policy, signer set and chain-read Active state; printed labels do not establish these facts.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Epic17 advances #77 on the accepted repair, then connects retirement completion under #74.
+**Next:** Complete the real claim transaction and its properties and ledger stories. The owner has required fault controls that retain successful narration while supplying a wrong policy, owner-signed fold or disconnected Active observation.
 
 **Evidence:** No completion evidence claimed.
 
@@ -427,13 +427,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** Inventory/ratchet foundation remains landed with192 mapping and192 implementation-layer debt. PR84 new candidate0aba3ae adds cleanup transcripts and changes marker allocation, but acceptance is held: optional drill raw output was discarded, remaining-node cleanup is reported without failure propagation, and the directory-proof field is mislabeled. Root NOTE021 routes the bounded correction; no implementation coverage credited.
+**Now — in-progress:** Inventory/ratchet foundation remains landed with 192 mapping and 192 implementation-layer debts at baseline. PR84 remains unmerged. The owner has specified the missing cleanup failure assertion and source-bound raw evidence; the optional drill whose raw output was discarded remains described, not captured. No implementation coverage is credited by these adapter repairs.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Capture passing and deliberately failing BDD cleanup transcripts against the candidate before PR84 merge. Resume preserved strict-release implementation immediately afterward; prepare and verify it now, activate at integrated acceptance. Broad DSL rollout still awaits human review.
+**Next:** Verify the bounded cleanup repair with positive, failing-story and synthetic checker-path controls, then finish the preserved strict publication gate. Broad DSL rollout awaits human review of the published example.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Draft PR #84, unaccepted incremental slice](https://github.com/lambdasistemi/singular/pull/84)
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4aa8874adf7b12a6a613ef5915ebf32e9b2d9b320f9a0b377f73e8886f3d2f3e`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `438ebad2ee628fa6d853edb33d0d7c6c970b07b0715b4eabfee368cc16b00bb9`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
