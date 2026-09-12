@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T20:48:29.149Z",
+  "updatedAt": "2026-09-12T20:50:35.680Z",
   "operationalState": "running",
   "summary": "M1 is active and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Work stops after both are accepted, with no further epic commissioned.\n\nA local naming component has bounded acceptance for a real request becoming Active, its representative-policy check and reproducible packaging. The retirement revision passes focused validator and SDK checks; connected recovery and permanent-retirement journeys remain unfinished. The repaired proof library passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch prevents the insertion during transaction-builder evaluation; final integration and acceptance remain owed.\n\nConsumer verification and new-operator onboarding remain unfinished. The mandatory application-validation hook is approved for implementation, but the bound consumer lacks the compiled program that combines its state transition, evidence and promised payments. Full invariant acceptance remains open despite the repaired coverage checks and bounded compiled-script results.\n\nSPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nEpic #17 now uses Grok and epic #18 uses GPT Sol in place of their Claude owners. The four existing implementers and their work are preserved. Supervision follows concrete results, blockers and acceptance; this wiki is reconciled at those material transitions.",
   "groups": [
@@ -1004,7 +1004,7 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The frozen coverage suite now runs after two syntax errors were repaired. Independent paired checks confirm that duplicated execution evidence cannot supply missing clauses, while genuinely independent coverage still counts. Targeted wire-reference controls also exist. These bounded repairs do not establish the full required invariants or repay the reported coverage debt.",
+      "summary": "The repaired coverage suite runs, and independent paired checks confirm duplicated evidence cannot supply missing clauses. The payment-destination refusal now has reviewed controls across generated and fixed-vector execution. Full coverage still lacks isolated address/commitment observations, absent-datum refusal, and the lifecycle cancellation case with a different refund address. These bounded results do not establish the full required invariants or repay the reported coverage debt.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.",
       "next": "Complete source review of every required clause and both implementation layers, retaining exact positive and negative evidence and the true completion verdict.",
       "dependencies": [
