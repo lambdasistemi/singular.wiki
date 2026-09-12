@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T06:40:55.795Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T06:56:15.496Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
@@ -44,7 +44,7 @@ gantt
     recover-control Recover after losing the everyday key [in-progress] :active, recover-control, 2025-01-09, 1d
     retire-name Retire personally or with a fixed quorum [in-progress] :active, retire-name, 2025-01-10, 1d
     permanent-over Distinguish pending retirement from permanent Over [blocked] :crit, permanent-over, 2025-01-11, 1d
-    permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable [in-progress] :active, permissionless-fold-repair, 2025-01-02, 1d
+    permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable [landed] :done, permissionless-fold-repair, 2025-01-02, 1d
     section Assurance and reproducibility stories
     generic-proof Coordinate foundational proof work [delivered] :done, generic-proof, 2025-01-01, 1d
     reproducible-onchain Reproduce and independently accept the on-chain artifact [in-progress] :active, reproducible-onchain, 2025-01-13, 1d
@@ -113,7 +113,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Run #70 families after its restored compiler exit0, verified06:36:48 following the Opus owner bounded diagnosis. Then #71; preserve every row, held/divergent status and Fork diagnostic. Consume #85 after acceptance.
+**Next:** Integrate accepted validator repair56e0fcd once while preserving #70 changes and all rows, execute CG20 with the unchanged ACCEPT expectation and exact blueprint receipt, then complete family verification and #71. Stake-hook and Fork absence obligations stay open.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -233,7 +233,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [recover-control Recover after losing the everyday key](#recover-control) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17), [#62](https://github.com/lambdasistemi/singular/issues/62), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
 | [retire-name Retire personally or with a fixed quorum](#retire-name) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#66](https://github.com/lambdasistemi/singular/issues/66), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
 | [permanent-over Distinguish pending retirement from permanent Over](#permanent-over) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79), [#71](https://github.com/lambdasistemi/singular/issues/71) | blocked | Epic #17 owner with epic #18 consumer checks |
-| [permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable](#permissionless-fold-repair) | enabler | Ticketed — [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
+| [permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable](#permissionless-fold-repair) | enabler | Ticketed — [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #17 owner |
 
 ### claim-name
 
@@ -241,13 +241,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — blocked:** The earlier bootstrap release does not establish a real representative minted and folded into Active. #77 supplies that connected journey after the imported-validator repair #79.
+**Now — blocked:** The validator prerequisite #79 is landed. The real representative/Insert/fold journey into Active remains to be delivered under #77; no substitute token or seeded terminal state counts.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Land #79 and execute #77 using legitimate initialization, certification and Insert/fold.
+**Next:** Epic17 advances #77 on the accepted repair, then connects retirement completion under #74.
 
 **Evidence:** No completion evidence claimed.
 
@@ -337,15 +337,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** PR #85 is open. Original candidate7d4c25c passed the independent19-leg gate, executed1413 Aiken checks and rejected all3 semantic mutants. Its first push conflicted with newer consumer docs; integration candidatebf9f42d preserves both sides and is now mergeable with fresh CI running. No merge or full conformance claim.
+**Now — landed:** Landed in PR #85 as56e0fcdbd09cb3326a63e490f6c7ed2511cdc9ef; #79 closed. The integrated candidate passed the independent19-leg gate, executed1413 Aiken checks and full CI; all3 semantic mutants of the repaired behavior were rejected. Valid Modify no longer needs the owner; retraction is Insert-only. Accepted Lean is unchanged.
 
 **Acceptance:** Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.
 
 **Dependencies:** [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Finish the corrected Aiken tests and enforce their execution alongside the immutable original gate, verify the final candidate and feed CG20 plus the connected lifecycle.
+**Next:** Preserve these checks; epic17 advances #77 to a legitimate Active state, and epic18 consumes the merged blueprint to execute CG20 with its unchanged ACCEPT expectation. Full lifecycle and conformance remain open.
 
-**Evidence:** [PR #85, current integration and checks pending](https://github.com/lambdasistemi/singular/pull/85)
+**Evidence:** [Merged PR #85, validator repair](https://github.com/lambdasistemi/singular/pull/85)
 
 ## Assurance and reproducibility stories
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `6f27cdf38af9d522d522d084a4af28a5784c8f876b27eca3ac0489102b6fba72`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b443ec00b3aac9b7036c3a1a00fd5612767509f462106d2f508b6e7a9cfabed8`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
