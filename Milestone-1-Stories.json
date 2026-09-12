@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T06:01:12.398Z",
+  "updatedAt": "2026-09-12T06:16:41.138Z",
   "operationalState": "running",
   "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.\n\nThe current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).\n\nPR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.\n\nCanonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.",
   "groups": [
@@ -596,7 +596,7 @@
       "state": "in-progress",
       "summary": "v0.3.0 bootstrap artifacts and partial conformance components exist. The full integrated M1 release remains unaccepted while connected journeys, consumer decisions and theorem-coverage debt remain.",
       "acceptance": "Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Publish and replay the integrated artifact only with exact script identities, required checks and strict zero-debt completion.",
+      "next": "Release the bounded epic17 artifact only after its own complete acceptance, disclosing remaining project debt; then release integrated consumer conformance with strict zero-debt publication enforcement. Verify commands from a fresh extraction.",
       "dependencies": [
         "consumer-conformance",
         "permanent-over",
@@ -989,7 +989,7 @@
       "state": "in-progress",
       "summary": "Inventory and ratchet landed in PR #83; baseline retains 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. Corrected fold_iff reading candidate062017c is remotely available for human review; its concrete +1 Insert matches the retained model corpus. No implementation coverage is credited.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.",
-      "next": "Await the requested human correspondence review while fixing resource cleanup and wiring strict completion; then implement and validate the full theorem/test mappings.",
+      "next": "Finish failure-safe BDD cleanup and root checks; prepare and verify strict publication blocking now, activating it at the integrated consumer release. #80 remains open until enforcement and required coverage are complete. Broad DSL rollout awaits the representative human review.",
       "dependencies": [
         "generic-proof"
       ],
@@ -1028,7 +1028,7 @@
       },
       "owner": "Epic #17 owner",
       "state": "in-progress",
-      "summary": "Candidate7caabcac has 19 green worker gate legs, but owner verification found four inherited Aiken tests still asserting the removed restriction. Their repair and permanent check wiring are required before acceptance; the frozen Lean design remains unchanged.",
+      "summary": "Candidate7caabca passed the original 19-leg gate independently in a clean detached worktree. Four inherited Aiken tests still asserted the removed restriction and lacked enforced execution. Their correction and permanent check wiring remain required; the resulting candidate needs fresh checks. Accepted Lean is unchanged.",
       "acceptance": "Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.",
       "next": "Finish the corrected Aiken tests and enforce their execution alongside the immutable original gate, verify the final candidate and feed CG20 plus the connected lifecycle.",
       "dependencies": [
