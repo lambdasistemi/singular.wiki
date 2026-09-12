@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T10:38:45.988Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T10:55:17.219Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete and active. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
@@ -14,7 +14,7 @@ The recorded baseline remains 192 mapping debts and 192 implementation-layer deb
 
 Open consumer-contract decisions and human review of Lean/Given/When/Then correspondence remain. Opus owners supervise GLM/Muse mechanical work with direct gate review and no auditors. No preprod deployment is claimed; Scalus, factoring, an indexer and a separate off-chain service remain outside M1.
 
-The retired coverage execution slot is now allocated to a fresh mechanical classification run for the83 unresolved declarations. It preserves all192 identities and all109 public contracts, requires source-bound rationale and owner review, and grants no implementation or compiled coverage. This work proceeds independently of the pending broad DSL/readability decision.
+Classification still preserves all 192 identities and 109 public contracts. The first candidate split 17 theorem clauses incorrectly; that structural defect is repaired. Independent checks of the repaired candidate found two remaining source-binding gaps: a replacement recorded theorem and a changed Lean refusal literal both evade consistency rejection. Repair and owner review remain required; no classification, implementation or compiled debt has been discharged.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -248,7 +248,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** The earlier client-only journey was rejected because it omitted the registry state input and enforced occupied-key refusal off chain. The worker now reports registration execution with raw transaction bodies, outcomes and ledger listings retained. Final connected-verifier acceptance is still outstanding: actual state input, root, applied identity, representative asset and refusal attribution must be checked on the coherent ownerless candidate.
+**Now — in-progress:** The earlier client-only journey was rejected because it omitted the registry state input and enforced occupied-key refusal off chain. At 10:47 UTC the worker reported the consolidated ledger runner exiting zero for Alice/Bob folds, adversarial and ownerless refusals, and supported fold/request/retraction cases, with 85 evidence files retained. The connected verifier is being built. Final acceptance still requires checking actual state inputs, roots, applied identities, representative assets and refusal attribution on the coherent ownerless candidate.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
@@ -435,13 +435,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
-**Now — in-progress:** The inventory and cleanup/correspondence foundations are landed. PR86 now also delivers independently verified publication-boundary preparation: a continuous actual assembly/check/upload-recording path and attributed refusal/mutation controls. Its synthetic sufficient fixture grants no project coverage. The release gate is not activated yet; #80 remains open, including integration of mandatory #87 compiled-invariant debt. Baseline debt remains 192 mapping and 192 implementation-layer obligations. A fresh classification worker has acknowledged its brief to account for the83 unresolved declarations without deleting symbols or shifting debt. Classification rationale is subject to owner review; real implementation and compiled evidence remain separately required.
+**Now — in-progress:** Inventory, cleanup/correspondence and publication-boundary preparation are landed; strict publication activation remains open. Classification preserves 192 = 109 + 83. A 17-row clause-splitting defect was repaired, but independent fresh-process controls against that repair found missing source binding: replacing a recorded theorem with True, or changing a Lean refusal literal, yields no consistency finding. Both still return INCOMPLETE because eight rows remain open; neither counterexample establishes completion. Baseline mapping debt 192 and implementation-layer debt 192 remain unchanged. No classification acceptance or compiled coverage is granted.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Complete the source-bound classification inventory and its missing/duplicate/stale/unjustified controls while the lifecycle, consumer and Blaster workers continue. Preserve all192 identities and all109 public contracts; no automatic helper exemption. Establish actual per-obligation evidence, then activate strict integrated enforcement. Human correspondence review remains pending.
+**Next:** Bind recorded statements, semantic literals and relevant definitions to live Lean content; reject the original counterexamples through the actual CLI. Owner reviews dispositions and eight open rows. Preserve all identities, then establish real implementation and compiled evidence before activating strict release enforcement.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84), [Merged PR #86: verified publication-boundary preparation; activation outstanding](https://github.com/lambdasistemi/singular/pull/86)
 
@@ -526,6 +526,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `278b1a87f8143ea6e459833a08610aaa59a5bd16ecd3646c9538dc5ac0ec3e9b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5a4fc56b1e68c56f928de291153b714d5ac92fab3534af4a5c25a0c20abe7b2a`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
