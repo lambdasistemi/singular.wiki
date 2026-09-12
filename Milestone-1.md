@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T07:42:54.358Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T07:53:39.113Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
 The #79 permissionless Modify and Insert-only retraction repair has landed. The current critical path is #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).
 
-PR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.
+PR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; PR #84 has now delivered the bounded cleanup adapter, wired finalizer controls and readable correspondence slice. Remaining #80 work includes real properties and boundary stories, full Lean correspondence, and strict release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.
 
 Canonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.
 
@@ -427,15 +427,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** Inventory/ratchet foundation remains landed with 192 mapping and 192 implementation-layer debts at baseline. PR84 remains unmerged. The corrected finalizer now uses the post-teardown observation; the worker reports wired controls passing in both directions. Positive and failing-story devnet transcripts are being regenerated with source-bound evidence. The optional drill whose raw output was discarded remains described, not captured. No implementation coverage is credited by these adapter repairs.
+**Now — in-progress:** PR #84 merged as 5bd7c79 after green CI. The adapter now asserts the post-teardown state, with two wired controls and positive/failing-story transcripts bound to the merged source. The optional SIGKILL drill remains described, not captured. The inventory baseline still has 192 mapping and 192 implementation-layer debts; the adapter slice pays none of them. #80 remains open.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Verify the bounded cleanup repair with positive, failing-story and synthetic checker-path controls, then finish the preserved strict publication gate. Broad DSL rollout awaits human review of the published example.
+**Next:** Restore and complete the saved strict publication gate under the existing release contract, then continue real per-obligation coverage. Broad DSL rollout still awaits human review; the rejected client-only claim run earns no coverage or onboarding credit.
 
-**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Draft PR #84, unaccepted incremental slice](https://github.com/lambdasistemi/singular/pull/84)
+**Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84)
 
 ## Open product decisions
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `3dff3b6e32c210e3dfd75575f2241440af25899a32289d49ebe23a00aa2962a1`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `61fa358dba0e3b6b961e2da9dd0295534cc14430e4f221a5990c1caa0504289a`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
