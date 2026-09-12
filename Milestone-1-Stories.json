@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T19:32:37.960Z",
+  "updatedAt": "2026-09-12T19:51:10.367Z",
   "operationalState": "running",
-  "summary": "M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, the representative policy check and reproducible packaging. Corrected correspondence documentation has landed. The connected release, complete consumer verification and joiner onboarding remain unfinished.\n\nThe stakeholder accepts that SPOs choose which requests to include and relies on existing batch earnings as their incentive. Starvation resistance is not an M1 acceptance requirement. The approved empty-batch rejection remains, along with correct processing, promised payments and existing refund and recovery rules.\n\nCurrent work repairs the association between a name and its authentic registry, preserves legitimate retirement, and checks operation-specific payments. The absent-name proof defect is traced to the pinned library and a narrow local repair is authorized. Coverage review still finds false credit in the accounting of independent executions; no complete-guarantee repayment is accepted from that candidate. Composed compiled checks are executing against the accepted component.",
+  "summary": "M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, the representative policy check and reproducible packaging. Corrected correspondence documentation is merged; full connected retirement, consumer verification and joiner onboarding remain unfinished.\n\nSPO selection remains an accepted operating assumption, with existing batch earnings as incentive. Starvation resistance is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nThe proof-library repair now passes focused absent-name checks after correcting a mismatched test key; the same insertion fails without the patch. Real-ledger acceptance is next. Registry binding is being revised to preserve retirement after key recovery, and consumer payment enforcement is still incomplete. Compiled review has isolated a second test-fixture error in asset ordering. Exact coverage review retains unpaid clauses and rejects credit derived from aliased executions or untested reference cases.",
   "groups": [
     {
       "id": "consumer",
@@ -274,7 +274,7 @@
       "state": "review",
       "summary": "The local ddfc4e9 component has passed bounded acceptance: a real request is consumed, the registry root changes, the name becomes Active and the representative is minted under the expected applied policy. A foreign-policy substitution is refused and the check has an effective negative control. Final consumer, lifecycle and compiled validation remain open.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Preserve the accepted claim journey through the combined revision. Complete the local proof-library repair with a real-ledger absent-name positive and occupied-name refusal.",
+      "next": "Complete the real-ledger absent-name, occupied-name and patch-removal checks, then preserve the claim journey through the combined producer revision.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -454,9 +454,9 @@
       },
       "owner": "Epic #17 owner",
       "state": "in-progress",
-      "summary": "Legitimate controller and quorum initiation must remain available after empty batches are refused. Review found that the current application can read an unrelated valid registry, including one copying the honest policy field. The repair binds the representative to the authentic registry token while retaining the four-field naming datum; actual rival-registry controls and the completed retirement journey remain required.",
+      "summary": "The registry repair must reject an unrelated valid registry while preserving retirement after control-key recovery. Review caught a proposed comparison that used the new controller to recognize an unchanged token. The revised design authenticates the original public identity separately from current controller or fixed-quorum authority; the four-field naming datum and token remain unchanged through recovery. Implementation and sequential journey evidence are still owed.",
       "acceptance": "Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Verify the exact registry association at creation and retirement, preserve both initiation routes without filler requests, and complete permanent Over through a real nonempty fold.",
+      "next": "Complete claim, recovery and retirement through both the current controller and fixed quorum, without the old signing key. Verify wrong-registry and forged-identity refusals, then nonempty permanent completion.",
       "dependencies": [
         "recover-control"
       ],
@@ -1004,9 +1004,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The current repair requires each test family to cover every declared clause and retains missing wire and lifecycle evidence as debt. Independent review reproduced a remaining defect: reordering identical checks changes whether a layer receives credit, and legitimate multiple checks receive a false finding. Candidate debt totals remain unaccepted; all 192 baseline identities remain visible.",
+      "summary": "The local coverage repair now makes layer credit independent of check order and permits several independent checks in one family. A remaining alias case still receives mapping credit; a conflicting owner result was traced to an uncommitted draft rather than the frozen candidate. Exact wire review also found a vacuous fixed-fixture positive and missing real reference assertions. No numeric debt repayment is accepted.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.",
-      "next": "Correct execution identity accounting, preserve exact claims and accept each complete guarantee only after the real evidence supports it. Rebind the inventory honestly after the approved Lean revision.",
+      "next": "Verify the frozen repaired calculator with effective alias controls and test the real codec on each exact theorem reference and composition. Accept only the complete guarantees supported in both required layers.",
       "dependencies": [
         "generic-proof"
       ],
@@ -1123,9 +1123,9 @@
       },
       "owner": "Epic #18 owner; epic #17 supplies repaired artifacts; milestone owner reviews gates",
       "state": "in-progress",
-      "summary": "Historical finite Sweep checks retain their original identities. Composed checks are now executing against the accepted naming component; their current build has exposed a witness mismatch under investigation. Final ledger, migration and complete compiled correspondence remain unfinished.",
+      "summary": "The accepted naming component has a committed partial composed check: state and representative programs pass, while the application case was unresolved. Review traced that case to an incorrectly ordered policy map in the fixture; normalization is being checked against all variants. Historical finite checks retain their original identities. Full ledger and invariant acceptance remain open.",
       "acceptance": "Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.",
-      "next": "Consume the exact accepted component inputs, complete the remaining composed-script and ledger checks, and rebind affected obligations to the later final consumer revision.",
+      "next": "Finish the corrected composed run with actual compiler exits, attributable negative controls and ledger-faithful inputs, then complete the remaining ledger obligations and final producer rebind.",
       "dependencies": [
         "generic-proof",
         "mpfs-source-baseline"

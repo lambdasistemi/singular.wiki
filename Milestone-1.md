@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T19:32:37.960Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T19:51:10.367Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, the representative policy check and reproducible packaging. Corrected correspondence documentation has landed. The connected release, complete consumer verification and joiner onboarding remain unfinished.
+M1 is active and incomplete. A local naming component has bounded acceptance for a real request becoming Active, the representative policy check and reproducible packaging. Corrected correspondence documentation is merged; full connected retirement, consumer verification and joiner onboarding remain unfinished.
 
-The stakeholder accepts that SPOs choose which requests to include and relies on existing batch earnings as their incentive. Starvation resistance is not an M1 acceptance requirement. The approved empty-batch rejection remains, along with correct processing, promised payments and existing refund and recovery rules.
+SPO selection remains an accepted operating assumption, with existing batch earnings as incentive. Starvation resistance is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.
 
-Current work repairs the association between a name and its authentic registry, preserves legitimate retirement, and checks operation-specific payments. The absent-name proof defect is traced to the pinned library and a narrow local repair is authorized. Coverage review still finds false credit in the accounting of independent executions; no complete-guarantee repayment is accepted from that candidate. Composed compiled checks are executing against the accepted component.
+The proof-library repair now passes focused absent-name checks after correcting a mismatched test key; the same insertion fails without the patch. Real-ledger acceptance is next. Registry binding is being revised to preserve retirement after key recovery, and consumer payment enforcement is still incomplete. Compiled review has isolated a second test-fixture error in asset ordering. Exact coverage review retains unpaid clauses and rejects credit derived from aliased executions or untested reference cases.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -282,7 +282,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Preserve the accepted claim journey through the combined revision. Complete the local proof-library repair with a real-ledger absent-name positive and occupied-name refusal.
+**Next:** Complete the real-ledger absent-name, occupied-name and patch-removal checks, then preserve the claim journey through the combined producer revision.
 
 **Evidence:** No completion evidence claimed.
 
@@ -340,13 +340,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#17](https://github.com/lambdasistemi/singular/issues/17), [#66](https://github.com/lambdasistemi/singular/issues/66), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** Legitimate controller and quorum initiation must remain available after empty batches are refused. Review found that the current application can read an unrelated valid registry, including one copying the honest policy field. The repair binds the representative to the authentic registry token while retaining the four-field naming datum; actual rival-registry controls and the completed retirement journey remain required.
+**Now — in-progress:** The registry repair must reject an unrelated valid registry while preserving retirement after control-key recovery. Review caught a proposed comparison that used the new controller to recognize an unchanged token. The revised design authenticates the original public identity separately from current controller or fixed-quorum authority; the four-field naming datum and token remain unchanged through recovery. Implementation and sequential journey evidence are still owed.
 
 **Acceptance:** Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [recover-control: Recover after losing the everyday key](#recover-control)
 
-**Next:** Verify the exact registry association at creation and retirement, preserve both initiation routes without filler requests, and complete permanent Over through a real nonempty fold.
+**Next:** Complete claim, recovery and retirement through both the current controller and fixed quorum, without the old signing key. Verify wrong-registry and forged-identity refusals, then nonempty permanent completion.
 
 **Evidence:** [Merged PR #73](https://github.com/lambdasistemi/singular/pull/73)
 
@@ -463,13 +463,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
-**Now — in-progress:** The current repair requires each test family to cover every declared clause and retains missing wire and lifecycle evidence as debt. Independent review reproduced a remaining defect: reordering identical checks changes whether a layer receives credit, and legitimate multiple checks receive a false finding. Candidate debt totals remain unaccepted; all 192 baseline identities remain visible.
+**Now — in-progress:** The local coverage repair now makes layer credit independent of check order and permits several independent checks in one family. A remaining alias case still receives mapping credit; a conflicting owner result was traced to an uncommitted draft rather than the frozen candidate. Exact wire review also found a vacuous fixed-fixture positive and missing real reference assertions. No numeric debt repayment is accepted.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Correct execution identity accounting, preserve exact claims and accept each complete guarantee only after the real evidence supports it. Rebind the inventory honestly after the approved Lean revision.
+**Next:** Verify the frozen repaired calculator with effective alias controls and test the real codec on each exact theorem reference and composition. Accept only the complete guarantees supported in both required layers.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Merged historical correspondence; predates the approved nonempty revision](https://github.com/lambdasistemi/singular/blob/c8000231afc32510fe9851c6727f3e0fe8961c96/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84), [Merged PR #86: verified publication-boundary preparation; activation outstanding](https://github.com/lambdasistemi/singular/pull/86)
 
@@ -479,13 +479,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** Historical finite Sweep checks retain their original identities. Composed checks are now executing against the accepted naming component; their current build has exposed a witness mismatch under investigation. Final ledger, migration and complete compiled correspondence remain unfinished.
+**Now — in-progress:** The accepted naming component has a committed partial composed check: state and representative programs pass, while the application case was unresolved. Review traced that case to an incorrectly ordered policy map in the fixture; normalization is being checked against all variants. Historical finite checks retain their original identities. Full ledger and invariant acceptance remain open.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Consume the exact accepted component inputs, complete the remaining composed-script and ledger checks, and rebind affected obligations to the later final consumer revision.
+**Next:** Finish the corrected composed run with actual compiler exits, attributable negative controls and ledger-faithful inputs, then complete the remaining ledger obligations and final producer rebind.
 
 **Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45), [Source-only crypto support candidate, compatibility unverified](https://github.com/input-output-hk/PlutusCoreBlaster/blob/ed3126b6a2f5cc32bd151fdefb26e66dcf514888/PlutusCore/UPLC/BuiltinFunctions/Evaluate.lean)
 
@@ -554,6 +554,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4dbdd6937c55583411612d7e9149c947c6d199540592abae6e1ce0cd815ef30f`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `c59fff8ebe1f067b474e2bfe9eabd28fa9bafab6f3a85555e1de93b4a3e779fb`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
