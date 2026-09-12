@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T20:58:27.596Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T21:21:42.123Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 is active and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Work stops after both are accepted, with no further epic commissioned.
 
@@ -114,13 +114,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** The mandatory application check is approved. The bounded adapter that connects validated registry operations to checkpoint creation, funds and authentic evidence is now assigned within epic #18. Existing registration-validator sources must be compiled and verified for the legitimate-register, missing-inception and wrong-allocation cases. Checkpoint-removal receipts, dormant revival and dormant conviction have separate missing authenticators or bridges; those requirements remain open and cannot be replaced with invented evidence.
+**Now — in-progress:** The bounded consumer adapter is assigned within epic #18. A producer-draft mismatch was found: it forced every processed request’s funds into the registry, which would prevent the agreed checkpoint funding and refunds. That draft is not accepted; it must be corrected together with the mandatory application check. Existing registration sources will support the first complete operation tests. Checkpoint-removal receipts, dormant revival and dormant conviction still need separate authenticators or bridges.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Implement the bounded adapter and bind the real registration artifacts, then run the registration-based positive and negatives against the final producer hook. Keep the distinct receipt, dormant-revival and conviction dependencies visible while completing the other coverage and compiled checks.
+**Next:** Correct the producer routing and mandatory hook coherently, then bind the real registration artifacts and run the consumer positive and negative cases. Preserve the remaining receipt, dormant-revival and conviction requirements.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82), [Merged PR88: bounded consumer execution/reporting; full conformance still open](https://github.com/lambdasistemi/singular/pull/88), [Merged PR89: corrected correspondence dispositions](https://github.com/lambdasistemi/singular/pull/89)
 
@@ -435,13 +435,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Standing obligation. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey.
 
-**Now — standing:** Accepted Lean behavior and vocabulary govern reused and merged code. Full connected lifecycle and compiled acceptance remain unfinished. Grok owns epic #17 and GPT Sol owns epic #18; the four implementation workers continue unchanged. Work stops after both epics are accepted. No further M1 epic remains, and deferred work is not commissioned.
+**Now — standing:** Grok owns epic #17 and GPT Sol owns epic #18; existing implementation work continues. A new consumer gate incorrectly accepted two report-only controls with no validator or ledger execution. That gate is rejected as an acceptance basis and must be repaired before it can certify delivery. Full connected lifecycle and compiled acceptance remain unfinished. Work stops after both epics are accepted; deferred work is not commissioned.
 
 **Acceptance:** Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Keep the published stories, evidence and actual delivery state reconciled at material transitions. Require complete outcomes before accepting each epic, then stop after both #17 and #18 are accepted.
+**Next:** Repair the consumer gate to verify actual artifacts, executions and evidence independently of the implementation report, preserving the two executed false-green controls. Keep the wiki reconciled and require complete outcomes before accepting either epic.
 
 **Evidence:** [Merged PR #76](https://github.com/lambdasistemi/singular/pull/76), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
@@ -483,13 +483,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** The composed script candidate reports passing finite checks after correcting asset-map ordering. The corrected retirement test now reproduces the copied-policy rival association gap at the application-program level. These constructed contexts still assume bootstrap, state-spending and full ledger validity; full invariant acceptance remains open.
+**Now — in-progress:** Additional finite compiled checks now exercise historical migration authorization and current mint-arm refusals. A historical sweep ledger control reached the expected new state and preserved the real registry token; root live queries corroborate the successful consumption of the legitimate request and intact collaterals. Exact raw refusal receipts and a census wording correction remain due. Full invariant acceptance on the final producer programs is still open.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Execute the corrected retirement scenario with a distinct authentic cage token, preserve the finite-versus-ledger distinction, and complete all remaining compiled obligations on the final producer identities.
+**Next:** Retain the original submitted-refusal evidence, complete the remaining compiled obligations, and rebind all required checks to the final coherent producer artifacts.
 
 **Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45), [Source-only crypto support candidate, compatibility unverified](https://github.com/input-output-hk/PlutusCoreBlaster/blob/ed3126b6a2f5cc32bd151fdefb26e66dcf514888/PlutusCore/UPLC/BuiltinFunctions/Evaluate.lean)
 
@@ -558,6 +558,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `a612e00dfaf9e8b9d70f834e8762581dccb7e4a0e25d433b921989f22749c9cd`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `6c14faa5fd539e15469c20c3303d84b361cc102dac65fe772e0fe654a697b62b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
