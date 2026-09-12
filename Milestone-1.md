@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T07:16:49.742Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T07:42:54.358Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
@@ -113,7 +113,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Complete compilation and execute CG20 against the repaired blueprint, then family verification and #71. The latest full-run log ended at compilation and gives no fresh CG20 result. The owner has required an old-owner/new-owner End pair to test owner transfer; permissionless Modify alone cannot distinguish whether transfer occurred. CG13 remains held on the consumer-model question.
+**Next:** The consumer owner is replacing an output-filtering build loop with an unfiltered build and concrete compiler diagnostics. Resolve the compiler errors, execute CG20 against the repaired blueprint and complete family verification before #71. CG13 still needs the old-owner/new-owner End control and remains held on the consumer-model question.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -241,13 +241,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#17](https://github.com/lambdasistemi/singular/issues/17), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** Validator prerequisite #79 is landed. The #77 worker has started on repaired main and is editing the application validator. Its baseline gate is RED for the missing journey. Acceptance must assert the actual submitted transaction, applied representative policy, signer set and chain-read Active state; printed labels do not establish these facts.
+**Now — in-progress:** The first #77 devnet run produced application approvals and real representative-policy mints, but it does not satisfy the connected claim journey. Inspection found that its fold omits the registry state input, treats a client-side application UTxO list as the registry root, and enforces occupied-key refusal in the client. These transactions are component evidence only; Active and ledger uniqueness remain undelivered.
 
 **Acceptance:** Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Complete the real claim transaction and its properties and ledger stories. The owner has required fault controls that retain successful narration while supplying a wrong policy, owner-signed fold or disconnected Active observation.
+**Next:** Connect the retained approval and representative components to the actual registry initialization, request and repaired state Modify transaction with authenticated root and entry effects. Require the ledger to reject a duplicate when the client guard is bypassed, plus the successful free-key control. No acceptance or recovery/retirement setup credit from the client-only path.
 
 **Evidence:** No completion evidence claimed.
 
@@ -427,7 +427,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** Inventory/ratchet foundation remains landed with 192 mapping and 192 implementation-layer debts at baseline. PR84 remains unmerged. The owner has specified the missing cleanup failure assertion and source-bound raw evidence; the optional drill whose raw output was discarded remains described, not captured. No implementation coverage is credited by these adapter repairs.
+**Now — in-progress:** Inventory/ratchet foundation remains landed with 192 mapping and 192 implementation-layer debts at baseline. PR84 remains unmerged. The corrected finalizer now uses the post-teardown observation; the worker reports wired controls passing in both directions. Positive and failing-story devnet transcripts are being regenerated with source-bound evidence. The optional drill whose raw output was discarded remains described, not captured. No implementation coverage is credited by these adapter repairs.
 
 **Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `438ebad2ee628fa6d853edb33d0d7c6c970b07b0715b4eabfee368cc16b00bb9`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `3dff3b6e32c210e3dfd75575f2241440af25899a32289d49ebe23a00aa2962a1`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
