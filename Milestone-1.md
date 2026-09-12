@@ -1,16 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T13:10:02.791Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T17:00:02.498Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 is active and incomplete. The milestone owner has resumed supervision. Published v0.2.0 simulation and v0.3.0 bootstrap remain bounded deliveries. The complete connected naming lifecycle, consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
+M1 is active and incomplete. The old registry-owner termination defect has now been reproduced on a real ledger: the owner-signed End consumed the registry state and burned its tokens, while the unsigned control was refused on the same input. The provisional ownerless repair has bounded positive and discriminating refusal evidence at both evaluator and ledger layers. These results do not establish universal implementation equivalence or accept the final integrated artifact.
 
-The registry has no owner role. A local registration candidate now carries a connected verifier and candidate-bound positive evidence. A separate adversarial run exposed acceptance of a representative with the correct name but a foreign policy. The accepted Lean identity includes the policy, so this is an implementation defect requiring repair. Honest-path success does not discharge that refusal obligation.
+Registration still needs the foreign-policy representative repair and final connected lifecycle acceptance. The repair now anchors the expected representative policy in the registry State, so the earlier four-field schema and script identities are superseded for final integration. Consumer serialization and compiled evidence must bind the resulting final candidate.
 
-The consumer-only ownerless-schema companion and classification inventory have passed their owners' bounded preparation reviews and remain local and unmerged. They preserve all 192 declaration identities: 109 public contracts plus 83 additional declarations. Classification consistency has no remaining unclassified rows in the candidate, with 18 unresolved items retained; it does not discharge the baseline 192 mapping debts or 192 implementation-layer debts. Final integration and evidence remain required.
-
-Compiled verification has finite tests that distinguish an owner privilege in the historical artifact and show no such privilege in the corresponding provisional repaired cases. These constructed-context results are bounded tests. The current work builds legitimate prerequisites on an isolated devnet to establish reachability, followed by refinement and multi-script execution. No full compiled invariant is discharged.
-
-PR85 permissionless-fold/retraction repair, PR88 bounded consumer execution/reporting and PR86 publication-boundary preparation are landed. The integrated publication gate remains inactive. Canonical enforcement, held consumer requirements and human review of representative Lean/Given/When/Then correspondence remain open. No preprod deployment or full M1 release is accepted; Scalus, factoring, an indexer and a separate off-chain service remain outside scope.
+The classification and consumer companion remain bounded local preparation. Full theorem/story correspondence, distinct implementation layers, multi-script refinement, strict publication activation and joiner onboarding remain unfinished. Published v0.2.0 simulation and v0.3.0 bootstrap remain bounded deliveries. No full M1 release or preprod deployment is accepted.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -110,13 +106,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** PR88 is merged for bounded execution/reporting; the actual devnet run preserves exactly CG11/CG12/CG19 as held, with no unexpected divergences. The consumer-only companion is now owner-reviewed preparation at local commit 7816305, with zero product-source edits, matching ownerless blueprint identities and positive/refusal controls. It is unmerged and grants no final conformance credit.
+**Now — in-progress:** PR88 is merged for bounded execution/reporting; the actual devnet run preserves exactly CG11/CG12/CG19 as held, with no unexpected divergences. The consumer-only companion is now owner-reviewed preparation at local commit 7816305, with zero product-source edits, matching ownerless blueprint identities and positive/refusal controls. It is unmerged and grants no final conformance credit. The producer has since selected a State field anchoring the expected representative policy; the previous four-field preparation and its identities are superseded for final integration.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Integrate the prepared companion with the repaired validator/SDK candidate under the sole integration owner, rerun affected CS/CG rows, and complete resolution/limits and unresolved consumer-contract clauses.
+**Next:** Obtain the final producer field order, codecs, script identities, parameter counts and candidate; reconcile the companion and rerun affected CS/CG checks, then complete resolution and held consumer clauses.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82), [Merged PR88: bounded consumer execution/reporting; full conformance still open](https://github.com/lambdasistemi/singular/pull/88)
 
@@ -447,13 +443,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** Owner-reviewed finite signer tests distinguish the historical owner-bearing artifact: no signer and a stranger are refused while the former owner succeeds. Corresponding provisional repaired cases give equal outcomes for all three signer choices, with enforced assertions. This is finite constructed-context evidence on provisional bytes, not quantified proof or completed invariant coverage. Reachability work now builds real transactions on its own devnet; TTL/era-horizon diagnosis is ongoing.
+**Now — in-progress:** The owner verified historical I-1 ledger counterexamples at c90e746: owner-signed End accepted on two registries, state addresses emptied and tokens burned; an unsigned End refused on the same UTxO used by its signed control. Provisional f3 results have bounded TESTED status with discrimination at both evaluator and ledger layers. The successor continues full refinement and the required multi-script span; release parameter binding, actual live-protocol queries and final-candidate reruns remain open. No universal or full M1 conformance is claimed.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Finish legitimate prerequisite and ledger-validity evidence, then both-direction refinement and multi-script execution. Keep unknown obligations explicit and rerun relevant evidence against the final integrated artifact.
+**Next:** Complete both directions and every clause of refinement using the required composed scripts; verify remaining purposes, parameters and live protocol, then rebind to the final producer schema and candidate.
 
 **Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45), [Source-only crypto support candidate, compatibility unverified](https://github.com/input-output-hk/PlutusCoreBlaster/blob/ed3126b6a2f5cc32bd151fdefb26e66dcf514888/PlutusCore/UPLC/BuiltinFunctions/Evaluate.lean)
 
@@ -522,6 +518,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0d266e82197536543d5331ea5bb70284fdbe935dda2f34b7e56a6ecbdd2e390a`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `55f7a99c62accf3f87fce024be9fc10245ec485796665e117f88c42f7492508a`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
