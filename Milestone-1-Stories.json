@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T07:53:39.113Z",
+  "updatedAt": "2026-09-12T08:25:31.057Z",
   "operationalState": "running",
-  "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.\n\nThe #79 permissionless Modify and Insert-only retraction repair has landed. The current critical path is #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).\n\nPR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; PR #84 has now delivered the bounded cleanup adapter, wired finalizer controls and readable correspondence slice. Remaining #80 work includes real properties and boundary stories, full Lean correspondence, and strict release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.\n\nCanonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.",
+  "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 bootstrap artifacts are published; active epics #17 and #18 must deliver the connected naming lifecycle and on-chain support for cardano-keri against the accepted Lean design.\n\nThe registry has no owner whatsoever. The copied implementation still retains owner fields and owner-authorized termination, migration and sweep behavior. These are outstanding conformance defects. M1 must implement the existing Lean action set, reject unsupported registry termination/migration, and preserve legitimate name/application control and request refunds. This design provides no registry-deposit recovery operation; no new lifecycle mechanism is being invented to accommodate copied code.\n\nPR #85 repaired permissionless Modify and Insert-only retraction. The consumer CG20 test now demonstrates a successful real-node fold without a registry-owner signature, with its ACCEPT expectation unchanged. That establishes the fold repair, not absence of registry ownership across the whole implementation. Connected registration #77 is being rebuilt after the first runner used client-side substitute registry state; it has compiled and begun devnet execution but has no accepted connected outcome yet. Permanent retirement #74 and consumer families #70/#71 remain unfinished.\n\nPR #84 delivered bounded cleanup and readable correspondence work. #80 remains open: the inventory baseline has 192 mapping-debt and 192 implementation-layer-debt obligations, separate axes, with no implementation credit from those foundation slices. Strict release input binding is being repaired: an explicit external-record bypass is closed, but a tracked symlink still let external bytes change the verdict in a retained synthetic control. Publication must fail on missing conformance evidence.\n\nOpen consumer-model questions and human review of representative Lean/Given/When/Then correspondence remain. New-joiner onboarding #78 follows working connected journeys and acceptance; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditors. Scalus, factoring, an indexer and a separate off-chain service remain outside this milestone.",
   "groups": [
     {
       "id": "consumer",
@@ -205,9 +205,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "Foundation and canonical rows have landed; generic rows are active. Empty folds, surplus actions, mutable owner/hook, refund routing, stake-hook registration and Fork absence interoperability retain explicit unresolved obligations. PR #82 has merged reproducible Fork diagnostic commands; it changes no row coverage and does not repair the absence failure.",
+      "summary": "CG20 passed by real-node execution on clean candidate 748c4a9: a valid fold without a registry-owner signature was accepted. Its expected outcome stayed ACCEPT throughout the repair. Full consumer acceptance remains unfinished. The no-registry-owner ruling supersedes CG13 ownership-transfer expectations and affects CG16/CG17 owner-authorized sweep; historical observations remain defect evidence. CG19 request-refund authority is a distinct domain. The state codec must follow removal of registry-owner fields.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "The consumer owner is replacing an output-filtering build loop with an unfiltered build and concrete compiler diagnostics. Resolve the compiler errors, execute CG20 against the repaired blueprint and complete family verification before #71. CG13 still needs the old-owner/new-owner End control and remains held on the consumer-model question.",
+      "next": "Integrate the ownerless registry repair with epic17, update affected schemas and expectations, and execute remaining supported consumer families before #71. Preserve unresolved model questions, unexecuted rows and all old defect evidence.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -266,7 +266,7 @@
       "state": "in-progress",
       "summary": "The first #77 devnet run produced application approvals and real representative-policy mints, but it does not satisfy the connected claim journey. Inspection found that its fold omits the registry state input, treats a client-side application UTxO list as the registry root, and enforces occupied-key refusal in the client. These transactions are component evidence only; Active and ledger uniqueness remain undelivered.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Connect the retained approval and representative components to the actual registry initialization, request and repaired state Modify transaction with authenticated root and entry effects. Require the ledger to reject a duplicate when the client guard is bypassed, plus the successful free-key control. No acceptance or recovery/retirement setup credit from the client-only path.",
+      "next": "Complete and verify the current connected devnet run: actual registry-state input and continuation, request contribution, authenticated proof, approval burn and representative mint in the same transaction. Require submitted duplicate rejection with client guards bypassed. Reconcile with the ownerless registry schema before acceptance.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -501,7 +501,7 @@
       "state": "blocked",
       "summary": "Blocker: the connected registry Active-to-Over retirement path is not delivered. Burning a fixture token or seeding Over does not establish permanent retirement.",
       "acceptance": "Executable on-chain scenarios reject retirement withdrawal, release, reuse, replay and forbidden redirection; distinguish pending custody from completed Over. Naming excludes Delete without removing generic consumer-required behavior. The protocol verifies authorization, not death or inactivity, and cannot stop payment to a separately saved raw address.",
-      "next": "Finish #79, #77 and #74; verify withdrawal, reuse and resolution refusals from that same journey.",
+      "next": "Finish #77 and #74 against the ownerless registry implementation; verify withdrawal, reuse and resolution refusals from that same connected journey. #79 has already landed.",
       "dependencies": [
         "retire-name"
       ],
@@ -679,9 +679,9 @@
       },
       "owner": "Singular milestone owner",
       "state": "standing",
-      "summary": "Epics #15 and #16 are closed; epics #17 and #18 actively repair and verify against fixed Lean. Constitution 1.0.0 and code-the-design apply retroactively. No completion from a green incremental ratchet or closed child tickets.",
+      "summary": "The accepted Lean behavior and vocabulary govern reused and merged code. The operator explicitly reaffirmed that the registry has no owner whatsoever. Existing owner fields and owner-authorized registry operations are remaining design mismatches; the successful permissionless-fold test is bounded evidence. Application/name controllers and request refunds remain separate authorized domains.",
       "acceptance": "Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.",
-      "next": "Keep every open outcome and user decision visible; require two distinct implementation layers per invariant and strict zero debt for completion.",
+      "next": "Epic17 removes inherited registry-owner authority and unsupported lifecycle paths; epic18 updates consumer expectations, codecs and coverage. Require real-code and ledger-boundary refusal tests plus successful modeled-action controls. Document that M1 supplies no registry termination, migration or deposit-recovery operation; escalate any requested new lifecycle behavior before changing Lean.",
       "dependencies": [],
       "evidence": [
         {
@@ -989,7 +989,7 @@
       "state": "in-progress",
       "summary": "PR #84 merged as 5bd7c79 after green CI. The adapter now asserts the post-teardown state, with two wired controls and positive/failing-story transcripts bound to the merged source. The optional SIGKILL drill remains described, not captured. The inventory baseline still has 192 mapping and 192 implementation-layer debts; the adapter slice pays none of them. #80 remains open.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.",
-      "next": "Restore and complete the saved strict publication gate under the existing release contract, then continue real per-obligation coverage. Broad DSL rollout still awaits human review; the rejected client-only claim run earns no coverage or onboarding credit.",
+      "next": "Finish canonical candidate-input binding and actual publication enforcement. Refusing external --record is verified; the canonical symlink substitution remains an executable RED control to repair. Then pay real per-obligation coverage debt, including reopened ownership-related evidence. Broad DSL rollout still awaits human review.",
       "dependencies": [
         "generic-proof"
       ],
@@ -1015,9 +1015,9 @@
     {
       "id": "permissionless-fold-repair",
       "group": "naming",
-      "title": "Fold without a privileged owner and keep retirement irrevocable",
+      "title": "Fold valid requests and restrict pending retraction",
       "persona": "a registry participant",
-      "want": "to fold valid requests without an extra owner signature",
+      "want": "to fold valid requests without any registry-owner authorization and retract only eligible pending Inserts",
       "benefit": "the implementation honors the five Lean fold conditions",
       "kind": "enabler",
       "tracking": {
@@ -1028,13 +1028,13 @@
             "url": "https://github.com/lambdasistemi/singular/issues/79"
           }
         ],
-        "note": "Required M1 outcome; remains open until the stated acceptance evidence exists."
+        "note": "#79 closed after the bounded Modify/retraction repair; residual registry ownership is separately outstanding under active epics #17 and #18."
       },
       "owner": "Epic #17 owner",
       "state": "landed",
-      "summary": "Landed in PR #85 as56e0fcdbd09cb3326a63e490f6c7ed2511cdc9ef; #79 closed. The integrated candidate passed the independent19-leg gate, executed1413 Aiken checks and full CI; all3 semantic mutants of the repaired behavior were rejected. Valid Modify no longer needs the owner; retraction is Insert-only. Accepted Lean is unchanged.",
+      "summary": "Landed in PR #85 as56e0fcdbd09cb3326a63e490f6c7ed2511cdc9ef; #79 closed. The integrated candidate passed the independent19-leg gate, executed1413 Aiken checks and full CI; all3 semantic mutants of the repaired behavior were rejected. Valid Modify no longer needs the owner; retraction is Insert-only. Accepted Lean is unchanged. CG20 subsequently passed on a real node at clean748c4a9. Registry End/migration/owner fields remain conformance defects outside this bounded repair; its landing does not establish that the whole registry is ownerless.",
       "acceptance": "Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.",
-      "next": "Preserve these checks; epic17 advances #77 to a legitimate Active state, and epic18 consumes the merged blueprint to execute CG20 with its unchanged ACCEPT expectation. Full lifecycle and conformance remain open.",
+      "next": "Preserve the accepted fold/retraction checks while removing residual registry-owner authority and updating affected interfaces. Complete connected naming and consumer conformance against the repaired schema.",
       "dependencies": [
         "mpfs-source-baseline"
       ],

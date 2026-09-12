@@ -1,14 +1,16 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T07:53:39.113Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T08:25:31.057Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
+M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 bootstrap artifacts are published; active epics #17 and #18 must deliver the connected naming lifecycle and on-chain support for cardano-keri against the accepted Lean design.
 
-The #79 permissionless Modify and Insert-only retraction repair has landed. The current critical path is #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).
+The registry has no owner whatsoever. The copied implementation still retains owner fields and owner-authorized termination, migration and sweep behavior. These are outstanding conformance defects. M1 must implement the existing Lean action set, reject unsupported registry termination/migration, and preserve legitimate name/application control and request refunds. This design provides no registry-deposit recovery operation; no new lifecycle mechanism is being invented to accommodate copied code.
 
-PR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; PR #84 has now delivered the bounded cleanup adapter, wired finalizer controls and readable correspondence slice. Remaining #80 work includes real properties and boundary stories, full Lean correspondence, and strict release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.
+PR #85 repaired permissionless Modify and Insert-only retraction. The consumer CG20 test now demonstrates a successful real-node fold without a registry-owner signature, with its ACCEPT expectation unchanged. That establishes the fold repair, not absence of registry ownership across the whole implementation. Connected registration #77 is being rebuilt after the first runner used client-side substitute registry state; it has compiled and begun devnet execution but has no accepted connected outcome yet. Permanent retirement #74 and consumer families #70/#71 remain unfinished.
 
-Canonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.
+PR #84 delivered bounded cleanup and readable correspondence work. #80 remains open: the inventory baseline has 192 mapping-debt and 192 implementation-layer-debt obligations, separate axes, with no implementation credit from those foundation slices. Strict release input binding is being repaired: an explicit external-record bypass is closed, but a tracked symlink still let external bytes change the verdict in a retained synthetic control. Publication must fail on missing conformance evidence.
+
+Open consumer-model questions and human review of representative Lean/Given/When/Then correspondence remain. New-joiner onboarding #78 follows working connected journeys and acceptance; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditors. Scalus, factoring, an indexer and a separate off-chain service remain outside this milestone.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -44,7 +46,7 @@ gantt
     recover-control Recover after losing the everyday key [in-progress] :active, recover-control, 2025-01-09, 1d
     retire-name Retire personally or with a fixed quorum [in-progress] :active, retire-name, 2025-01-10, 1d
     permanent-over Distinguish pending retirement from permanent Over [blocked] :crit, permanent-over, 2025-01-11, 1d
-    permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable [landed] :done, permissionless-fold-repair, 2025-01-02, 1d
+    permissionless-fold-repair Fold valid requests and restrict pending retraction [landed] :done, permissionless-fold-repair, 2025-01-02, 1d
     section Assurance and reproducibility stories
     generic-proof Coordinate foundational proof work [delivered] :done, generic-proof, 2025-01-01, 1d
     reproducible-onchain Reproduce and independently accept the on-chain artifact [in-progress] :active, reproducible-onchain, 2025-01-13, 1d
@@ -107,13 +109,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** Foundation and canonical rows have landed; generic rows are active. Empty folds, surplus actions, mutable owner/hook, refund routing, stake-hook registration and Fork absence interoperability retain explicit unresolved obligations. PR #82 has merged reproducible Fork diagnostic commands; it changes no row coverage and does not repair the absence failure.
+**Now — in-progress:** CG20 passed by real-node execution on clean candidate 748c4a9: a valid fold without a registry-owner signature was accepted. Its expected outcome stayed ACCEPT throughout the repair. Full consumer acceptance remains unfinished. The no-registry-owner ruling supersedes CG13 ownership-transfer expectations and affects CG16/CG17 owner-authorized sweep; historical observations remain defect evidence. CG19 request-refund authority is a distinct domain. The state codec must follow removal of registry-owner fields.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** The consumer owner is replacing an output-filtering build loop with an unfiltered build and concrete compiler diagnostics. Resolve the compiler errors, execute CG20 against the repaired blueprint and complete family verification before #71. CG13 still needs the old-owner/new-owner End control and remains held on the consumer-model question.
+**Next:** Integrate the ownerless registry repair with epic17, update affected schemas and expectations, and execute remaining supported consumer families before #71. Preserve unresolved model questions, unexecuted rows and all old defect evidence.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -233,7 +235,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [recover-control Recover after losing the everyday key](#recover-control) | product | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#17](https://github.com/lambdasistemi/singular/issues/17), [#62](https://github.com/lambdasistemi/singular/issues/62), [#77](https://github.com/lambdasistemi/singular/issues/77), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #17 owner |
 | [retire-name Retire personally or with a fixed quorum](#retire-name) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#66](https://github.com/lambdasistemi/singular/issues/66), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79) | in-progress | Epic #17 owner |
 | [permanent-over Distinguish pending retirement from permanent Over](#permanent-over) | product | Ticketed — [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79), [#71](https://github.com/lambdasistemi/singular/issues/71) | blocked | Epic #17 owner with epic #18 consumer checks |
-| [permissionless-fold-repair Fold without a privileged owner and keep retirement irrevocable](#permissionless-fold-repair) | enabler | Ticketed — [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #17 owner |
+| [permissionless-fold-repair Fold valid requests and restrict pending retraction](#permissionless-fold-repair) | enabler | Ticketed — [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #17 owner |
 
 ### claim-name
 
@@ -247,7 +249,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Connect the retained approval and representative components to the actual registry initialization, request and repaired state Modify transaction with authenticated root and entry effects. Require the ledger to reject a duplicate when the client guard is bypassed, plus the successful free-key control. No acceptance or recovery/retirement setup credit from the client-only path.
+**Next:** Complete and verify the current connected devnet run: actual registry-state input and continuation, request contribution, authenticated proof, approval burn and representative mint in the same transaction. Require submitted duplicate rejection with client guards bypassed. Reconcile with the ownerless registry schema before acceptance.
 
 **Evidence:** No completion evidence claimed.
 
@@ -327,23 +329,23 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [retire-name: Retire personally or with a fixed quorum](#retire-name)
 
-**Next:** Finish #79, #77 and #74; verify withdrawal, reuse and resolution refusals from that same journey.
+**Next:** Finish #77 and #74 against the ownerless registry implementation; verify withdrawal, reuse and resolution refusals from that same connected journey. #79 has already landed.
 
 **Evidence:** No completion evidence claimed.
 
 ### permissionless-fold-repair
 
-**As a registry participant, I want to fold valid requests without an extra owner signature, so that the implementation honors the five Lean fold conditions.**
+**As a registry participant, I want to fold valid requests without any registry-owner authorization and retract only eligible pending Inserts, so that the implementation honors the five Lean fold conditions.**
 
-**Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#79](https://github.com/lambdasistemi/singular/issues/79).
+**Tracking:** Ticketed. #79 closed after the bounded Modify/retraction repair; residual registry ownership is separately outstanding under active epics #17 and #18. [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — landed:** Landed in PR #85 as56e0fcdbd09cb3326a63e490f6c7ed2511cdc9ef; #79 closed. The integrated candidate passed the independent19-leg gate, executed1413 Aiken checks and full CI; all3 semantic mutants of the repaired behavior were rejected. Valid Modify no longer needs the owner; retraction is Insert-only. Accepted Lean is unchanged.
+**Now — landed:** Landed in PR #85 as56e0fcdbd09cb3326a63e490f6c7ed2511cdc9ef; #79 closed. The integrated candidate passed the independent19-leg gate, executed1413 Aiken checks and full CI; all3 semantic mutants of the repaired behavior were rejected. Valid Modify no longer needs the owner; retraction is Insert-only. Accepted Lean is unchanged. CG20 subsequently passed on a real node at clean748c4a9. Registry End/migration/owner fields remain conformance defects outside this bounded repair; its landing does not establish that the whole registry is ownerless.
 
 **Acceptance:** Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.
 
 **Dependencies:** [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Preserve these checks; epic17 advances #77 to a legitimate Active state, and epic18 consumes the merged blueprint to execute CG20 with its unchanged ACCEPT expectation. Full lifecycle and conformance remain open.
+**Next:** Preserve the accepted fold/retraction checks while removing residual registry-owner authority and updating affected interfaces. Complete connected naming and consumer conformance against the repaired schema.
 
 **Evidence:** [Merged PR #85, validator repair](https://github.com/lambdasistemi/singular/pull/85)
 
@@ -395,13 +397,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Standing obligation. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey.
 
-**Now — standing:** Epics #15 and #16 are closed; epics #17 and #18 actively repair and verify against fixed Lean. Constitution 1.0.0 and code-the-design apply retroactively. No completion from a green incremental ratchet or closed child tickets.
+**Now — standing:** The accepted Lean behavior and vocabulary govern reused and merged code. The operator explicitly reaffirmed that the registry has no owner whatsoever. Existing owner fields and owner-authorized registry operations are remaining design mismatches; the successful permissionless-fold test is bounded evidence. Application/name controllers and request refunds remain separate authorized domains.
 
 **Acceptance:** Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Keep every open outcome and user decision visible; require two distinct implementation layers per invariant and strict zero debt for completion.
+**Next:** Epic17 removes inherited registry-owner authority and unsupported lifecycle paths; epic18 updates consumer expectations, codecs and coverage. Require real-code and ledger-boundary refusal tests plus successful modeled-action controls. Document that M1 supplies no registry termination, migration or deposit-recovery operation; escalate any requested new lifecycle behavior before changing Lean.
 
 **Evidence:** [Merged PR #76](https://github.com/lambdasistemi/singular/pull/76), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
@@ -433,7 +435,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Restore and complete the saved strict publication gate under the existing release contract, then continue real per-obligation coverage. Broad DSL rollout still awaits human review; the rejected client-only claim run earns no coverage or onboarding credit.
+**Next:** Finish canonical candidate-input binding and actual publication enforcement. Refusing external --record is verified; the canonical symlink substitution remains an executable RED control to repair. Then pay real per-obligation coverage debt, including reopened ownership-related evidence. Broad DSL rollout still awaits human review.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84)
 
@@ -502,6 +504,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `61fa358dba0e3b6b961e2da9dd0295534cc14430e4f221a5990c1caa0504289a`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `eda216dbf46b60890d18354b7900364ebcad9912484eca198ce9dcac9b9a8f33`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
