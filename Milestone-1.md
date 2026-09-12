@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T10:11:38.467Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T10:16:34.002Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete and active. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
 The registry has no owner whatsoever. The committed ownerless repair passed an independent clean-checkout Aiken run: 1411 checks, zero errors. Final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate. Epic17 owns the final coherent validator/SDK plus consumer candidate; epic18 prepares its consumer-only companion against the fixed provisional repair.
 
-PR85 landed the permissionless-fold/retraction repair. PR84 landed bounded cleanup/correspondence work. PR88 repairs receipt overwrites and expected-debt CI attribution; its refreshed candidate has passed build and coverage reporting checks while real-devnet CI remains running. Earlier-schema receipts remain historical evidence pending definitive schema reruns. CG11/CG12/CG19 retain explicit unresolved dispositions; CG13 is resolved by the no-owner ruling.
+PR85 landed the permissionless-fold/retraction repair. PR84 landed bounded cleanup/correspondence work. PR88 repairs receipt overwrites and expected-debt CI attribution; its previous candidate passed build and coverage reporting but failed CI because the receipt comparison depended on an absent diff executable. A workflow-only repair removes that dependency and fresh CI is running. Earlier-schema receipts remain historical evidence pending definitive schema reruns. CG11/CG12/CG19 retain explicit unresolved dispositions; CG13 is resolved by the no-owner ruling.
 
 PR86 merged at a95f2996b522326c3cbe0db3ab930bc6e4b13728. Independent verification ran its continuous publication path through coverage, real assembly, artifact checks and recorded upload/download/checksums; both original mutation-adjudication counterexamples now fail for their intended causes. The fixture was synthetic and no external release was published. This delivers the prepared boundary, not its activation: #80 stays open for integrated enforcement and compiled-debt integration.
 
@@ -112,7 +112,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** Valid permissionless folding has real-node evidence on an earlier schema. PR88 repairs main receipts overwritten by refusal controls and rejects unexplained CI outcomes; its refreshed current candidate has green build and coverage reporting, with real-devnet CI still running. Full consumer acceptance requires the ownerless StateDatum and parameter changes, fresh affected CG/CS execution on one coherent candidate, and resolution of CG11/CG12/CG19 contract dispositions. Historical owner/sweep behavior grants no conformance.
+**Now — in-progress:** Valid permissionless folding has real-node evidence on an earlier schema. PR88 repairs main receipts overwritten by refusal controls and rejects unexplained CI outcomes; the preceding candidate passed build and coverage reporting but its devnet adjudication failed because diff was unavailable. The workflow comparison now uses Bash builtins and current-head CI is rerunning. Full consumer acceptance requires the ownerless StateDatum and parameter changes, fresh affected CG/CS execution on one coherent candidate, and resolution of CG11/CG12/CG19 contract dispositions. Historical owner/sweep behavior grants no conformance.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
@@ -524,6 +524,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `10c3c478e08e8321693610431384c247120be609658f36989eba4b6cca97847a`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `142cff912d2a4dabd71dbef2c3c4e6b772d827619564d30c8060a1cb813b66d6`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
