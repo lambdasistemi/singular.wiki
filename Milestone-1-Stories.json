@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T20:43:04.102Z",
+  "updatedAt": "2026-09-12T20:48:29.149Z",
   "operationalState": "running",
   "summary": "M1 is active and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Work stops after both are accepted, with no further epic commissioned.\n\nA local naming component has bounded acceptance for a real request becoming Active, its representative-policy check and reproducible packaging. The retirement revision passes focused validator and SDK checks; connected recovery and permanent-retirement journeys remain unfinished. The repaired proof library passes real-ledger absent-key insertion and occupied-key refusal checks. Removing the patch prevents the insertion during transaction-builder evaluation; final integration and acceptance remain owed.\n\nConsumer verification and new-operator onboarding remain unfinished. The mandatory application-validation hook is approved for implementation, but the bound consumer lacks the compiled program that combines its state transition, evidence and promised payments. Full invariant acceptance remains open despite the repaired coverage checks and bounded compiled-script results.\n\nSPO selection is an accepted operating assumption: existing batch earnings are the incentive. Expanded starvation assessment is outside M1 acceptance. Empty-batch rejection, correct processing, promised payments and existing refund and recovery rules remain required.\n\nEpic #17 now uses Grok and epic #18 uses GPT Sol in place of their Claude owners. The four existing implementers and their work are preserved. Supervision follows concrete results, blockers and acceptance; this wiki is reconciled at those material transitions.",
   "groups": [
@@ -205,9 +205,9 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "The mandatory application check is approved. The bound consumer has individual evidence validators, but lacks the compiled program combining the requested state transition, created checkpoint, allocations and rejection rule; its duplicity evidence also lacks a compiled counterpart. Producer invocation checks can proceed when the new encoding is delivered. Legitimate consumer operations, invalid-operation rejection and payment or locking enforcement need the concrete consumer implementation.",
+      "summary": "The mandatory application check is approved. The bound consumer has individual evidence validators, but lacks the compiled program combining the requested state transition, created checkpoint, allocations and rejection rule; its duplicity evidence also lacks a compiled counterpart. Producer invocation checks can proceed when the new encoding is delivered. Legitimate consumer operations, invalid-operation rejection and payment or locking enforcement need the concrete consumer implementation. Requests reporting a removed checkpoint also need authenticated reap receipts and accounted token minting or burning; the model alone does not establish those on-chain boundaries.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "Build the mandatory invocation path and concrete consumer validator/adapter, exercise legitimate and invalid operation/payment cases, and complete the actual rival-registry ledger witness and final producer rebind.",
+      "next": "Complete the source-bound consumer adapter with authenticated checkpoint and receipt boundaries, then exercise legitimate and invalid operation/payment cases against the mandatory producer hook. Preserve actual rival-registry ledger evidence and rebind to final producer identities.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
