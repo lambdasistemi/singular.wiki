@@ -1,16 +1,18 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T08:36:56.413Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T09:01:28Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 bootstrap artifacts are published; active epics #17 and #18 must deliver the connected naming lifecycle and on-chain support for cardano-keri against the accepted Lean design.
+M1 remains incomplete. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
-The registry has no owner whatsoever. The copied implementation still retains owner fields and owner-authorized termination, migration and sweep behavior. These are outstanding conformance defects. M1 must implement the existing Lean action set, reject unsupported registry termination/migration, and preserve legitimate name/application control and request refunds. This design provides no registry-deposit recovery operation; no new lifecycle mechanism is being invented to accommodate copied code.
+The registry has no owner whatsoever. A new retained reproduction against the old implementation ran 1417 Aiken checks: exactly four intended refusal tests failed and 1413 passed, demonstrating inherited End/migration/Sweep/Burning behavior. The ownerless repair has reported an Aiken GREEN result, but final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate.
 
-PR #85 repaired permissionless Modify and Insert-only retraction. The consumer CG20 test now demonstrates a successful real-node fold without a registry-owner signature, with its ACCEPT expectation unchanged. That establishes the fold repair, not absence of registry ownership across the whole implementation. Connected registration #77 is being rebuilt after the first runner used client-side substitute registry state; it has compiled and begun devnet execution but has no accepted connected outcome yet. Permanent retirement #74 and consumer families #70/#71 remain unfinished.
+PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema.
 
-PR #84 delivered bounded cleanup and readable correspondence work. #80 remains open: the inventory baseline has 192 mapping-debt and 192 implementation-layer-debt obligations, separate axes, with no implementation credit from those foundation slices. Release input binding is repaired on candidate d24e410: the original retained symlink counterexample now fails closed, sufficient regular committed input passes, and incomplete input still reports debt. These are synthetic gate controls, not project coverage. Publication wiring is prepared but inactive; actual failure propagation still needs verification before integrated acceptance.
+The #77 supplementary gate initially accepted fabricated evidence after its parser was corrected; that version is rejected. Its owner reports a revision, which has not yet received milestone acceptance. PR86 publication controls also failed to exercise the actual publisher and allowed a caller-optional guard; repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.
 
-Open consumer-model questions and human review of representative Lean/Given/When/Then correspondence remain. New-joiner onboarding #78 follows working connected journeys and acceptance; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditors. Scalus, factoring, an indexer and a separate off-chain service remain outside this milestone.
+The recorded baseline still has 192 mapping and 192 implementation-layer debts on separate axes. The operator now also requires #87: Blaster validation of every applicable M1 invariant against the actual compiled Aiken release programs. This is a mandatory M1 blocker, not yet executed or established, and supplements the existing acceptance layers. Unsupported or unknown evaluation cannot waive it.
+
+Open consumer-contract decisions and human review of Lean/Given/When/Then correspondence remain. Opus owners supervise GLM/Muse mechanical work with direct gate review and no additional auditors. No preprod deployment is claimed; Scalus, factoring, an indexer and a separate off-chain service remain outside M1.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -53,6 +55,7 @@ gantt
     scope-custody Maintain honest acceptance boundaries [standing] :milestone, scope-custody, 2025-01-01, 0d
     mpfs-source-baseline Obtain the copied source baseline [landed] :done, mpfs-source-baseline, 2025-01-01, 1d
     lean-acceptance Match every Lean theorem to executable acceptance [in-progress] :active, lean-acceptance, 2025-01-02, 1d
+    compiled-invariants Validate the released Aiken programs against Lean invariants [planned] :compiled-invariants, 2025-01-02, 1d
     section Open product decisions
     offchain-decision Bound transaction and devnet support [standing] :milestone, offchain-decision, 2025-01-01, 0d
     possible-factoring Consider later MPFS common-code factoring [decision] :crit, possible-factoring, 2025-01-01, 1d
@@ -354,10 +357,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [generic-proof Coordinate foundational proof work](#generic-proof) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#10 existing operator-owned foundation](https://github.com/lambdasistemi/singular/issues/10), [#24](https://github.com/lambdasistemi/singular/issues/24) | delivered | paolino, existing operator-owned issue10 |
-| [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81) | in-progress | Epic #18 owner with epic #17 artifact producer |
+| [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81), [#87](https://github.com/lambdasistemi/singular/issues/87) | in-progress | Epic #18 owner with epic #17 artifact producer |
 | [scope-custody Maintain honest acceptance boundaries](#scope-custody) | operation | Standing obligation | standing | Singular milestone owner |
 | [mpfs-source-baseline Obtain the copied source baseline](#mpfs-source-baseline) | enabler | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43), [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #16 retired; epic #17 owns local conformance repairs |
-| [lean-acceptance Match every Lean theorem to executable acceptance](#lean-acceptance) | enabler | Ticketed — [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner |
+| [lean-acceptance Match every Lean theorem to executable acceptance](#lean-acceptance) | enabler | Ticketed — [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87) | in-progress | Epic #18 owner |
+| [compiled-invariants Validate the released Aiken programs against Lean invariants](#compiled-invariants) | enabler | Ticketed — [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18) | planned | Epic #18 owner; epic #17 supplies repaired artifacts; milestone owner reviews gates |
 
 ### generic-proof
 
@@ -379,13 +383,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As an on-chain integrator, I want installable scripts policies contract material and test fixtures, so that I can reproduce the consumer and naming checks.**
 
-**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81).
+**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
 **Now — in-progress:** v0.3.0 bootstrap artifacts and partial conformance components exist. The full integrated M1 release remains unaccepted while connected journeys, consumer decisions and theorem-coverage debt remain.
 
-**Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.
+**Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration. M1 acceptance and integrated release additionally require #87 compiled Aiken invariant validation with no unresolved required debt.
 
-**Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof)
+**Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof); [compiled-invariants: Validate the released Aiken programs against Lean invariants](#compiled-invariants)
 
 **Next:** Release the bounded epic17 artifact only after its own complete acceptance, disclosing remaining project debt; then release integrated consumer conformance with strict zero-debt publication enforcement. Verify commands from a fresh extraction.
 
@@ -427,17 +431,33 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a human reviewer, I want to read the same domain claims in Lean and Given/When/Then acceptance, so that implementation cannot silently substitute a different design.**
 
-**Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80).
+**Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
 **Now — in-progress:** PR #84 merged as 5bd7c79 after green CI. The adapter now asserts the post-teardown state, with two wired controls and positive/failing-story transcripts bound to the merged source. The optional SIGKILL drill remains described, not captured. The inventory baseline still has 192 mapping and 192 implementation-layer debts; the adapter slice pays none of them. #80 remains open.
 
-**Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.
+**Acceptance:** Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Complete and verify the actual publication boundary under the existing integration order. Candidate d24e410 independently rejects the original symlink substitution; input binding is settled for that counterexample. The prepared release job remains inactive, so activation and real execution/coverage evidence remain open #80 debt. Broad DSL rollout still awaits human review.
+**Next:** Repair the real publication boundary: PR86 draft c771112 exercised a local echo instead of the publisher and allowed an optional environment guard. Those controls were rejected; the repair is pending acceptance. Preserve the verified d24e410 input-binding repair, add #87 compiled-invariant debt, and activate strict enforcement at integrated acceptance. Human correspondence review remains pending.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84)
+
+### compiled-invariants
+
+**As a Singular integrator, I want traceable Blaster validation of each applicable invariant against the exact compiled release programs, so that implementation or compilation divergence prevents M1 acceptance.**
+
+**Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
+
+**Now — planned:** Required and not yet established. No Blaster result is credited. Inventory and runner preparation can proceed; definitive execution must bind the repaired ownerless artifact and every applicable M1 clause.
+
+**Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
+
+**Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
+
+**Next:** Epic18 prepares the full invariant/title inventory and pinned runner, starting with ownerless authority and supported folds as the first executable slice; consume epic17 definitive artifacts, then cover the complete applicable inventory and enforce #80 publication checks.
+
+**Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87)
 
 ## Open product decisions
 
@@ -504,6 +524,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8a1e0e93927c66ccdc3919d38c0b99a9ac1c1c31ce625dbf8ff2c7a78c97de7c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `d242ce54f24588e77239f1d6f1281da5fe825e9c2c7fd58e0ccc25fc9697254b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
