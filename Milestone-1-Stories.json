@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T06:16:41.138Z",
+  "updatedAt": "2026-09-12T06:18:33.315Z",
   "operationalState": "running",
   "summary": "M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.\n\nThe current critical path is #79 permissionless Modify and Insert-only retraction, then #77 a real representative and Insert/fold into Active, then #74 the connected retirement journey into permanent Over. Recovery code has landed, but component fixtures do not establish that full journey. The consumer lane is executing remaining generic rows (#70), followed by consumer resolution and limits (#71).\n\nPR #83 delivered the theorem inventory and coverage ratchet: 192 project declarations (109 manifest-bound, 83 unclassified), with 192 mapping-debt and 192 implementation-layer-debt obligations at its baseline. These are separate axes, not additive counts. No implementation coverage was credited. Strict completion remains INCOMPLETE; the remaining #80 work includes real properties and boundary stories, failure-safe resource cleanup, readable Lean correspondence, and release-gate wiring. tasty-bdd is being evaluated from lambdasistemi/tasty-bdd.\n\nCanonical-registry enforcement and contradictory or unspecified consumer-model requirements need explicit user rulings. Permissionless folding is already required by accepted Lean and is an implementation repair, not an open design choice. New-joiner onboarding (#78) follows working connected journeys and acceptance evidence; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditor fleet. Scalus and factoring remain deferred; no indexer or separate off-chain service.",
   "groups": [
@@ -987,7 +987,7 @@
       },
       "owner": "Epic #18 owner",
       "state": "in-progress",
-      "summary": "Inventory and ratchet landed in PR #83; baseline retains 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. Corrected fold_iff reading candidate062017c is remotely available for human review; its concrete +1 Insert matches the retained model corpus. No implementation coverage is credited.",
+      "summary": "Inventory and ratchet landed in PR #83; baseline retains 192 mapping-debt and 192 layer-debt obligations, including 83 unclassified declarations. Corrected fold_iff reading candidate062017c is remotely available for human review; its concrete +1 Insert matches the retained model corpus. No implementation coverage is credited. Draft PR #84 now contains the readable page, BDD cleanup and completion reporting; CI and owner acceptance remain pending. Its reporting check is not release enforcement.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero.",
       "next": "Finish failure-safe BDD cleanup and root checks; prepare and verify strict publication blocking now, activating it at the integrated consumer release. #80 remains open until enforcement and required coverage are complete. Broad DSL rollout awaits the representative human review.",
       "dependencies": [
@@ -1005,6 +1005,10 @@
         {
           "label": "Accepted Lean declaration underlying the candidate reading",
           "url": "https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66"
+        },
+        {
+          "label": "Draft PR #84, unaccepted incremental slice",
+          "url": "https://github.com/lambdasistemi/singular/pull/84"
         }
       ]
     },
