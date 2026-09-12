@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-12T09:15:20Z",
+  "updatedAt": "2026-09-12T09:25:16Z",
   "operationalState": "running",
   "summary": "M1 remains incomplete. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.\n\nThe registry has no owner whatsoever. A new retained reproduction against the old implementation ran 1417 Aiken checks: exactly four intended refusal tests failed and 1413 passed, demonstrating inherited End/migration/Sweep/Burning behavior. The ownerless repair has reported an Aiken GREEN result, but final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate.\n\nPR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema. The successor identified main-row receipts overwritten by their refusal controls in three held cases; repair and fresh execution are required before those receipts can be published as evidence.\n\nThe revised #77 supplementary gate also returned GREEN on entirely fabricated, format-correct receipts while using real Nix-built validator artifacts. That unchanged v2 has been rejected and retained. Acceptance must execute the fresh runner and assert actual transaction/state/asset facts; matching receipt fields is insufficient. PR86 publication controls also failed to exercise the actual publisher and allowed a caller-optional guard; repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.\n\nThe recorded baseline still has 192 mapping and 192 implementation-layer debts on separate axes. The operator now also requires #87: Blaster validation of every applicable M1 invariant against the actual compiled Aiken release programs. This is a mandatory M1 blocker, not yet executed or established, and supplements the existing acceptance layers. Unsupported or unknown evaluation cannot waive it.\n\nOpen consumer-contract decisions and human review of Lean/Given/When/Then correspondence remain. Opus owners supervise GLM/Muse mechanical work with direct gate review and no additional auditors. No preprod deployment is claimed; Scalus, factoring, an indexer and a separate off-chain service remain outside M1.",
   "groups": [
@@ -998,7 +998,7 @@
       "state": "in-progress",
       "summary": "PR #84 merged as 5bd7c79 after green CI. The adapter now asserts the post-teardown state, with two wired controls and positive/failing-story transcripts bound to the merged source. The optional SIGKILL drill remains described, not captured. The inventory baseline still has 192 mapping and 192 implementation-layer debts; the adapter slice pays none of them. #80 remains open.",
       "acceptance": "Every project declaration accounted; exact clauses and vocabulary mapped; two distinct executable implementation layers per invariant; effective controls and fresh non-vacuous evidence; strict completion debt zero. Mandatory #87 compiled-invariant validation is an additional debt category and M1 blocker.",
-      "next": "Repair the real publication boundary: PR86 draft c771112 exercised a local echo instead of the publisher and allowed an optional environment guard. Those controls were rejected; the repair is pending acceptance. Preserve the verified d24e410 input-binding repair, add #87 compiled-invariant debt, and activate strict enforcement at integrated acceptance. Human correspondence review remains pending.",
+      "next": "Complete one continuous actual publisher execution from coverage through successful assembly to the recording upload boundary. The current draft splits those positive legs; that is not accepted integration evidence. Preserve the verified input-binding repair, implement #87 compiled-invariant debt, and activate strict enforcement at integrated acceptance. Human correspondence review remains pending.",
       "dependencies": [
         "generic-proof"
       ],
@@ -1111,9 +1111,9 @@
       },
       "owner": "Epic #18 owner; epic #17 supplies repaired artifacts; milestone owner reviews gates",
       "state": "in-progress",
-      "summary": "An additional Muse implementation driver has started in an isolated worktree under epic18, alongside current lifecycle and conformance repairs. Its initial slice builds/imports both production blueprint partitions with exact identities and ownerless/supported-fold controls. No Blaster result is credited; definitive evidence must bind the accepted repaired artifact.",
+      "summary": "The parallel Muse driver produced a local extraction/import scaffold for 14 validator entries across both partitions. Compiled invariant checks have not executed. It exposed an incorrect era-only variant prescription in the brief: primary Plutus sources select C for the configured V3/protocol10 target, E from protocol11. The owner has been directed to correct the technical mapping and resume, while verifying the actual protocol and all evaluator limits for decisive runs.",
       "acceptance": "Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.",
-      "next": "Execute the isolated import/identity and first invariant controls now, preserving known-defect RED and unknown results. Cover the full applicable inventory, consume the repaired ownerless artifact, and integrate shared debt/CI/publication changes serially through #80.",
+      "next": "Resolve the technical variant mismatch using the retained primary mapping, continue explicit-variant Lean import/build and actual first controls, then cover the full applicable inventory against repaired artifacts. Preserve every unknown or unsupported obligation as M1 debt; integrate shared release enforcement serially.",
       "dependencies": [
         "generic-proof",
         "mpfs-source-baseline"
@@ -1122,6 +1122,10 @@
         {
           "label": "Operator-authorized acceptance contract",
           "url": "https://github.com/lambdasistemi/singular/issues/87"
+        },
+        {
+          "label": "Primary protocol-aware V3 evaluator mapping",
+          "url": "https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45"
         }
       ]
     }

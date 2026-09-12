@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T09:15:20Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T09:25:16Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
@@ -439,7 +439,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Repair the real publication boundary: PR86 draft c771112 exercised a local echo instead of the publisher and allowed an optional environment guard. Those controls were rejected; the repair is pending acceptance. Preserve the verified d24e410 input-binding repair, add #87 compiled-invariant debt, and activate strict enforcement at integrated acceptance. Human correspondence review remains pending.
+**Next:** Complete one continuous actual publisher execution from coverage through successful assembly to the recording upload boundary. The current draft splits those positive legs; that is not accepted integration evidence. Preserve the verified input-binding repair, implement #87 compiled-invariant debt, and activate strict enforcement at integrated acceptance. Human correspondence review remains pending.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84)
 
@@ -449,15 +449,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** An additional Muse implementation driver has started in an isolated worktree under epic18, alongside current lifecycle and conformance repairs. Its initial slice builds/imports both production blueprint partitions with exact identities and ownerless/supported-fold controls. No Blaster result is credited; definitive evidence must bind the accepted repaired artifact.
+**Now — in-progress:** The parallel Muse driver produced a local extraction/import scaffold for 14 validator entries across both partitions. Compiled invariant checks have not executed. It exposed an incorrect era-only variant prescription in the brief: primary Plutus sources select C for the configured V3/protocol10 target, E from protocol11. The owner has been directed to correct the technical mapping and resume, while verifying the actual protocol and all evaluator limits for decisive runs.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Execute the isolated import/identity and first invariant controls now, preserving known-defect RED and unknown results. Cover the full applicable inventory, consume the repaired ownerless artifact, and integrate shared debt/CI/publication changes serially through #80.
+**Next:** Resolve the technical variant mismatch using the retained primary mapping, continue explicit-variant Lean import/build and actual first controls, then cover the full applicable inventory against repaired artifacts. Preserve every unknown or unsupported obligation as M1 debt; integrate shared release enforcement serially.
 
-**Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87)
+**Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45)
 
 ## Open product decisions
 
@@ -524,6 +524,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `dda31c6cde66f3151fa933ac92de7443baf06a440ae0866ba910f4d488315e9b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8d5b5ae739e0ed0a6e29feccd4db16899c92e60c0a7efe22546588b164535408`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
