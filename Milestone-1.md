@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T06:23:46.570Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T06:33:34.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 on-chain bootstrap artifacts are published. Epic #16 is closed and retired; its imported behavior is being corrected against the accepted Lean design by active epics #17 and #18. Reuse never authorizes changing the design.
 
@@ -113,7 +113,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Finish #70 against the repaired candidate, then #71; retain all unmet requirements and reconcile model conflicts before conformance acceptance.
+**Next:** Finish #70 receipt-API reintegration under the Opus owner after repeated mechanical edit defects, verify compiler exit and full family runs, then continue #71. Preserve every row and held/divergent outcome; consume #79 when accepted.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -337,7 +337,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#79](https://github.com/lambdasistemi/singular/issues/79).
 
-**Now — in-progress:** Revised candidate7d4c25c contains the corrected inherited Aiken tests and permanent suite wiring. Its worker gate log ends GREEN19; final owner verification, including the supplementary Aiken requirement, remains pending. Root and owner detected and stopped an idle completion-wait after the gate had finished; no running gate was killed. Accepted Lean remains unchanged.
+**Now — in-progress:** Revised candidate7d4c25c passed the independent 19-leg gate and a forced Aiken execution with1413 checks and0 errors. An injected failing test made the enforced suite exit1. Remaining mutation controls and final acceptance are in progress; root authorized PR delivery with current-head checks. Accepted Lean remains unchanged.
 
 **Acceptance:** Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.
 
@@ -433,7 +433,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Finish failure-safe BDD cleanup and root checks; prepare and verify strict publication blocking now, activating it at the integrated consumer release. #80 remains open until enforcement and required coverage are complete. Broad DSL rollout awaits the representative human review.
+**Next:** Capture passing and deliberately failing BDD cleanup transcripts against the candidate before PR84 merge. Resume preserved strict-release implementation immediately afterward; prepare and verify it now, activate at integrated acceptance. Broad DSL rollout still awaits human review.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Draft PR #84, unaccepted incremental slice](https://github.com/lambdasistemi/singular/pull/84)
 
@@ -502,6 +502,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `03b3d459c4af37deb7789acf6bd677870e34d695c41d93c295b41c6450068654`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `f574feb57c517e74b73f2f7765ec9a959b0a3c1243a695dc0d1c244a619e286f`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
