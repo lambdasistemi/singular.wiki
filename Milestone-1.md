@@ -1,14 +1,14 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T09:01:28Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T09:09:01Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
 The registry has no owner whatsoever. A new retained reproduction against the old implementation ran 1417 Aiken checks: exactly four intended refusal tests failed and 1413 passed, demonstrating inherited End/migration/Sweep/Burning behavior. The ownerless repair has reported an Aiken GREEN result, but final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate.
 
-PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema.
+PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema. The successor identified main-row receipts overwritten by their refusal controls in three held cases; repair and fresh execution are required before those receipts can be published as evidence.
 
-The #77 supplementary gate initially accepted fabricated evidence after its parser was corrected; that version is rejected. Its owner reports a revision, which has not yet received milestone acceptance. PR86 publication controls also failed to exercise the actual publisher and allowed a caller-optional guard; repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.
+The revised #77 supplementary gate also returned GREEN on entirely fabricated, format-correct receipts while using real Nix-built validator artifacts. That unchanged v2 has been rejected and retained. Acceptance must execute the fresh runner and assert actual transaction/state/asset facts; matching receipt fields is insufficient. PR86 publication controls also failed to exercise the actual publisher and allowed a caller-optional guard; repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.
 
 The recorded baseline still has 192 mapping and 192 implementation-layer debts on separate axes. The operator now also requires #87: Blaster validation of every applicable M1 invariant against the actual compiled Aiken release programs. This is a mandatory M1 blocker, not yet executed or established, and supplements the existing acceptance layers. Unsupported or unknown evaluation cannot waive it.
 
@@ -55,7 +55,7 @@ gantt
     scope-custody Maintain honest acceptance boundaries [standing] :milestone, scope-custody, 2025-01-01, 0d
     mpfs-source-baseline Obtain the copied source baseline [landed] :done, mpfs-source-baseline, 2025-01-01, 1d
     lean-acceptance Match every Lean theorem to executable acceptance [in-progress] :active, lean-acceptance, 2025-01-02, 1d
-    compiled-invariants Validate the released Aiken programs against Lean invariants [planned] :compiled-invariants, 2025-01-02, 1d
+    compiled-invariants Validate the released Aiken programs against Lean invariants [in-progress] :active, compiled-invariants, 2025-01-02, 1d
     section Open product decisions
     offchain-decision Bound transaction and devnet support [standing] :milestone, offchain-decision, 2025-01-01, 0d
     possible-factoring Consider later MPFS common-code factoring [decision] :crit, possible-factoring, 2025-01-01, 1d
@@ -118,7 +118,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Integrate the ownerless registry repair with epic17, update affected schemas and expectations, and execute remaining supported consumer families before #71. Preserve unresolved model questions, unexecuted rows and all old defect evidence.
+**Next:** Repair controls overwriting CG11/CG12/CG19 main receipts, preserve separate control evidence, and run from the clean tip. Ordinary CI may assert the exact known unresolved debt but strict completion stays RED. CG13 ownership is resolved-by-ruling, with history preserved. Re-execute affected CS/CG on definitive ownerless artifacts, then continue #71.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -252,7 +252,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [m1-simulation-release: Obtain the verified simulator and contract release](#m1-simulation-release); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Complete and verify the current connected devnet run: actual registry-state input and continuation, request contribution, authenticated proof, approval burn and representative mint in the same transaction. Require submitted duplicate rejection with client guards bypassed. Reconcile with the ownerless registry schema before acceptance.
+**Next:** Complete ownerless schema and fresh connected execution with gate-owned transaction/state/root/applied-asset assertions. S2 v2 was independently refuted by fabricated receipt values despite successful real builds; it is rejected and retained. No narrated or format-only receipt may accept this journey.
 
 **Evidence:** No completion evidence claimed.
 
@@ -361,7 +361,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [scope-custody Maintain honest acceptance boundaries](#scope-custody) | operation | Standing obligation | standing | Singular milestone owner |
 | [mpfs-source-baseline Obtain the copied source baseline](#mpfs-source-baseline) | enabler | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43), [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #16 retired; epic #17 owns local conformance repairs |
 | [lean-acceptance Match every Lean theorem to executable acceptance](#lean-acceptance) | enabler | Ticketed — [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87) | in-progress | Epic #18 owner |
-| [compiled-invariants Validate the released Aiken programs against Lean invariants](#compiled-invariants) | enabler | Ticketed — [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18) | planned | Epic #18 owner; epic #17 supplies repaired artifacts; milestone owner reviews gates |
+| [compiled-invariants Validate the released Aiken programs against Lean invariants](#compiled-invariants) | enabler | Ticketed — [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18) | in-progress | Epic #18 owner; epic #17 supplies repaired artifacts; milestone owner reviews gates |
 
 ### generic-proof
 
@@ -449,7 +449,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — planned:** Required and not yet established. No Blaster result is credited. Inventory and runner preparation can proceed; definitive execution must bind the repaired ownerless artifact and every applicable M1 clause.
+**Now — in-progress:** Epic18 acknowledged the blocker and recorded toolchain availability and first-slice preparation. Inventory must include both onchain and naming-onchain production programs. No Blaster result is credited; implementation is queued behind an existing worker terminal to avoid shared-file contention.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
@@ -524,6 +524,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `d242ce54f24588e77239f1d6f1281da5fe825e9c2c7fd58e0ccc25fc9697254b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `9c9d1ed0a9f803bef149c217ce50ed4f447562d819d48673ed14a47ff40c3673`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
