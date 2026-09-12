@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T08:25:31.057Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T08:36:56.413Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. The v0.2.0 model/simulator and v0.3.0 bootstrap artifacts are published; active epics #17 and #18 must deliver the connected naming lifecycle and on-chain support for cardano-keri against the accepted Lean design.
 
@@ -8,7 +8,7 @@ The registry has no owner whatsoever. The copied implementation still retains ow
 
 PR #85 repaired permissionless Modify and Insert-only retraction. The consumer CG20 test now demonstrates a successful real-node fold without a registry-owner signature, with its ACCEPT expectation unchanged. That establishes the fold repair, not absence of registry ownership across the whole implementation. Connected registration #77 is being rebuilt after the first runner used client-side substitute registry state; it has compiled and begun devnet execution but has no accepted connected outcome yet. Permanent retirement #74 and consumer families #70/#71 remain unfinished.
 
-PR #84 delivered bounded cleanup and readable correspondence work. #80 remains open: the inventory baseline has 192 mapping-debt and 192 implementation-layer-debt obligations, separate axes, with no implementation credit from those foundation slices. Strict release input binding is being repaired: an explicit external-record bypass is closed, but a tracked symlink still let external bytes change the verdict in a retained synthetic control. Publication must fail on missing conformance evidence.
+PR #84 delivered bounded cleanup and readable correspondence work. #80 remains open: the inventory baseline has 192 mapping-debt and 192 implementation-layer-debt obligations, separate axes, with no implementation credit from those foundation slices. Release input binding is repaired on candidate d24e410: the original retained symlink counterexample now fails closed, sufficient regular committed input passes, and incomplete input still reports debt. These are synthetic gate controls, not project coverage. Publication wiring is prepared but inactive; actual failure propagation still needs verification before integrated acceptance.
 
 Open consumer-model questions and human review of representative Lean/Given/When/Then correspondence remain. New-joiner onboarding #78 follows working connected journeys and acceptance; no preprod deployment is claimed. Opus owners supervise GLM/Muse mechanical work and review gates directly, with no auditors. Scalus, factoring, an indexer and a separate off-chain service remain outside this milestone.
 
@@ -435,7 +435,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof)
 
-**Next:** Finish canonical candidate-input binding and actual publication enforcement. Refusing external --record is verified; the canonical symlink substitution remains an executable RED control to repair. Then pay real per-obligation coverage debt, including reopened ownership-related evidence. Broad DSL rollout still awaits human review.
+**Next:** Complete and verify the actual publication boundary under the existing integration order. Candidate d24e410 independently rejects the original symlink substitution; input binding is settled for that counterexample. The prepared release job remains inactive, so activation and real execution/coverage evidence remain open #80 debt. Broad DSL rollout still awaits human review.
 
 **Evidence:** [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83), [Unaccepted correspondence candidate062017c for human review](https://github.com/lambdasistemi/singular/blob/062017cfecd3cf54aff9e0141ae65282efa8de1d/conformance/coverage/correspondence/fold_iff.md), [Accepted Lean declaration underlying the candidate reading](https://github.com/lambdasistemi/singular/blob/13231f58833b8feb57f4b0f9b1117bfcfba0c07d/lean/Singular/Statements.lean#L66), [Merged PR #84: bounded cleanup and correspondence slice](https://github.com/lambdasistemi/singular/pull/84)
 
@@ -504,6 +504,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `eda216dbf46b60890d18354b7900364ebcad9912484eca198ce9dcac9b9a8f33`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8a1e0e93927c66ccdc3919d38c0b99a9ac1c1c31ce625dbf8ff2c7a78c97de7c`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
