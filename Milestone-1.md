@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-12T09:27:27Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-12T09:42:33.556Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 remains incomplete. Published v0.2.0 simulation and v0.3.0 bootstrap artifacts are bounded deliveries. The connected naming lifecycle, full consumer conformance, strict release enforcement and joiner onboarding remain unfinished.
 
 The registry has no owner whatsoever. A new retained reproduction against the old implementation ran 1417 Aiken checks: exactly four intended refusal tests failed and 1413 passed, demonstrating inherited End/migration/Sweep/Burning behavior. The ownerless repair has reported an Aiken GREEN result, but final SDK/schema integration and fresh connected ledger acceptance remain pending. Ordinary funding signatures and separate application/request authority remain legitimate.
 
-PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema. The successor identified main-row receipts overwritten by their refusal controls in three held cases; repair and fresh execution are required before those receipts can be published as evidence.
+PR85 landed the permissionless-fold/retraction repair; CG20 has a real-node accepted fold on the earlier schema, not final ownerless-schema acceptance. PR84 landed bounded cleanup/correspondence work. Consumer execution and packaging continue; affected checks must rerun on the definitive schema. The receipt-overwrite repair now has a fresh clean-candidate ledger run: CG11/CG12/CG19 retain accepted outcomes with held verdicts after separate refusal controls. The run exits1 with exactly those three holds and no reported divergent rows. CG13 is resolved-by-ruling. CI adjudication still needs repair: isolated controls show it accepts exit127 and an unknown CL01 verdict. This evidence uses the earlier schema and must rerun on definitive artifacts.
 
 The revised #77 supplementary gate also returned GREEN on entirely fabricated, format-correct receipts while using real Nix-built validator artifacts. That unchanged v2 has been rejected and retained. Acceptance must execute the fresh runner and assert actual transaction/state/asset facts; matching receipt fields is insufficient. PR86 publication controls also failed to exercise the actual publisher and allowed a caller-optional guard; repairs remain under review. The earlier d24e410 candidate-input binding control is verified, but supplies no project conformance coverage.
 
@@ -118,7 +118,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-contract: Agree the consumer boundary](#consumer-contract); [registry-bootstrap: Initialize one canonical registry](#registry-bootstrap); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over)
 
-**Next:** Repair controls overwriting CG11/CG12/CG19 main receipts, preserve separate control evidence, and run from the clean tip. Ordinary CI may assert the exact known unresolved debt but strict completion stays RED. CG13 ownership is resolved-by-ruling, with history preserved. Re-execute affected CS/CG on definitive ownerless artifacts, then continue #71.
+**Next:** Finish exact expected-debt CI adjudication and retain the fresh1d98d51 receipts showing CG11/CG12/CG19 were not overwritten by controls. Preserve their unresolved contract debt and CG13 resolved-by-ruling history. Re-execute affected CS/CG on definitive ownerless artifacts, then continue #71.
 
 **Evidence:** [Merged PR #64](https://github.com/lambdasistemi/singular/pull/64), [Merged PR #72](https://github.com/lambdasistemi/singular/pull/72), [Merged PR #75](https://github.com/lambdasistemi/singular/pull/75), [Merged Fork investigation instruments; absence repair remains open](https://github.com/lambdasistemi/singular/pull/82)
 
@@ -449,13 +449,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** The parallel Muse driver produced a local extraction/import scaffold for 14 validator entries across both partitions. Compiled invariant checks have not executed. Its variant blocker was resolved from primary Plutus sources: C matches configured V3/protocol10, E applies from protocol11. The existing driver resumed at09:26:00 without replacement; decisive runs must verify their actual protocol and evaluator limits.
+**Now — in-progress:** Local candidate1c55c9e builds successfully with 270 Lean jobs and imports all14 actual compiled program titles from both partitions. The strict hex-decoding defect is repaired. This proves the import path, not any invariant. The same Muse driver resumed at09:39:53 to implement real execution and frozen ownerless/fold controls; no compiled invariant is yet discharged.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
 **Dependencies:** [generic-proof: Coordinate foundational proof work](#generic-proof); [mpfs-source-baseline: Obtain the copied source baseline](#mpfs-source-baseline)
 
-**Next:** Continue explicit-C/PV10 Lean import/build and actual first controls, then cover the full applicable inventory against repaired artifacts. Preserve every unknown or unsupported obligation as M1 debt; verify actual-session protocol selection and integrate shared release enforcement serially.
+**Next:** Execute the first ownerless witness and both directions of supported fold with explicit refinement mappings, artifact identities and discriminating controls; then cover the full applicable inventory against definitive repaired artifacts. Quantified and unsupported obligations stay debt; shared release integration remains serial.
 
 **Evidence:** [Operator-authorized acceptance contract](https://github.com/lambdasistemi/singular/issues/87), [Primary protocol-aware V3 evaluator mapping](https://github.com/IntersectMBO/plutus/blob/e5bec6ae0caa8de4c2d33d518ce2cfd4bdc34cbf/plutus-ledger-api/src/PlutusLedgerApi/V3/EvaluationContext.hs#L45)
 
@@ -524,6 +524,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `3b815be86cf7b88eec7f21f1aa3814b37c20009614688b192c57b68005cf04f4`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b6c7e3a352be74664d8ad1454cbbcb0f4a7662eae5919e9f71828f3b614c22bc`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
