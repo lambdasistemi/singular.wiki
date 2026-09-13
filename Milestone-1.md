@@ -1,12 +1,12 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-13T02:35:05.800Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-13T03:24:18.884Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 M1 is running and incomplete. Epics #15 and #16 are closed; #17 and #18 are the final two M1 epics. Grok owns #17 and GPT Sol owns #18. Work stops after both are accepted, with no further epic commissioned.
 
 Users can turn real requests into Active names in the draft ledger demonstration. Valid claims succeed, and an incorrect request fails at the consumer program without exhausting its execution budget or changing the registry. Omitting, substituting or changing the registered consumer check also refuses.
 
-The draft connects a claim to recovery and then retirement into custody through either the recovered controller or the fixed quorum. A separate reader retrieves the original creation identity from retained public transaction evidence and checks the representative asset and retirement authorization. These are bounded results under review. Permanent retirement is being completed: focused checks exposed that the draft burn path can run without updating the registry, so burn and the permanent Over transition still need to be bound together. Withdrawal, reuse and resolution refusals remain required.
+The draft connects a claim to recovery and then retirement into custody through either the recovered controller or the fixed quorum. A separate reader retrieves the original creation identity from retained public transaction evidence and checks the representative asset and retirement authorization. These are bounded results under review. Permanent retirement remains unfinished. A composed test of the five actual draft programs accepts an expired retirement request being rejected and refunded while its custody token burns and the registry stays Active. This is a focused test finding, not a confirmed ledger transaction. Completion must bind the burn to a successful permanent Over update. The latest ledger attempt also failed its registry readback; withdrawal, reuse and resolution refusals remain required.
 
 Cardano-keri registration still needs execution with its real programs, authentic proof token, correct payments and refusal cases. The first authorized three-variant rival-registry run stopped during setup before any target transaction. Its seed-input and script-free transaction-construction defects are being repaired offline; no registry-substitution result is accepted.
 
@@ -74,7 +74,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [consumer-contract Agree the consumer boundary](#consumer-contract) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71) | in-progress | Epic #18 owner (GPT Sol), coordinated with epic #17 |
-| [registry-bootstrap Initialize one canonical registry](#registry-bootstrap) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69) | in-progress | Epic #18 owner (GPT Sol); Epic #17 owns implementation repair |
+| [registry-bootstrap Initialize one canonical registry](#registry-bootstrap) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69), [#80 registry conformance slice](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner (GPT Sol); Epic #17 owns implementation repair |
 | [consumer-conformance Use Singular from cardano-keri](#consumer-conformance) | outcome | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner (GPT Sol) |
 | [joiner-onboarding Run the project as a new joiner](#joiner-onboarding) | enabler | Ticketed — [#78](https://github.com/lambdasistemi/singular/issues/78) | blocked | Epic #18 owner (GPT Sol) |
 | [reject-empty-processing Reject an empty processing attempt](#reject-empty-processing) | outcome | Ticketed — [#17 on-chain implementation](https://github.com/lambdasistemi/singular/issues/17), [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18) | in-progress | Epic #17 owner (Grok), with epic #18 owner (GPT Sol) verifying conformance |
@@ -100,7 +100,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As an application operator, I want one canonical registry for my application, so that uniqueness has a concrete ledger boundary.**
 
-**Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69).
+**Tracking:** Ticketed. Preserves the full canonical-registry outcome across the original delivery tickets and the ongoing #80 conformance slice. Closed component tickets do not establish authentic registry association. [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69), [#80 registry conformance slice](https://github.com/lambdasistemi/singular/issues/80).
 
 **Now — in-progress:** A name must be tied to its authentic registry. A finite application-script check exposed retirement using another registry that copied the expected representative policy. The first authorized three-variant ledger run completed with three setup failures and no target transaction: authentic rival registries booted in two variants, then an incorrect single-input assumption stopped the runner; the tokenless setup failed before the application could execute. These results establish neither acceptance nor refusal of registry substitution. Repairs and exact transaction-evidence retention are in progress offline.
 
@@ -108,7 +108,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [sim-retirement: Play permanent naming retirement](#sim-retirement)
 
-**Next:** Review the repaired seed-input binding, script-free setup transaction and retained signed evidence before another ledger attempt. Complete the real rival-registry witness, then verify that the final implementation rejects substitution.
+**Next:** Verify that the actual boot transaction binds the chosen seed to the rival registry token, and that script-free setup construction and complete signed transaction evidence are correct. Review those offline controls before another ledger attempt, then demonstrate the real rival-registry outcome and verify the final implementation rejects substitution.
 
 **Evidence:** [Accepted v0.2.0 release and downloadable replay package](https://github.com/lambdasistemi/singular/releases/tag/v0.2.0)
 
@@ -118,7 +118,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80).
 
-**Now — in-progress:** The producer permits the agreed checkpoint funding and refunds, and its draft naming consumer no longer appoints a privileged processor. Real cardano-keri registration remains unfinished: authentic proof-token acquisition and burn must execute with the correct lifecycle and checkpoint programs, payments and refusals. Focused model checks now cover rejected-request consumption, refunds and mixed processing with a shared time interval and derived funding checks. Full correspondence, authentic custody admission and retirement completion remain unproved. Checkpoint-removal receipts, dormant revival and conviction remain required.
+**Now — in-progress:** The producer permits the agreed checkpoint funding and refunds, and its draft naming consumer no longer appoints a privileged processor. Real cardano-keri registration remains unfinished: authentic proof-token acquisition and burn must execute with the correct lifecycle and checkpoint programs, payments and refusals. Focused model checks now cover rejected-request consumption, refunds and mixed processing with a shared time interval and derived funding checks. Full correspondence, authentic custody admission and retirement completion remain unproved. Checkpoint-removal receipts, dormant revival and conviction remain required. The composed retirement test exposes a further disagreement: the draft programs can burn custody during rejection without completing retirement. The model and implementation must agree on when custody remains held and when completion is allowed.
 
 **Acceptance:** Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.
 
@@ -364,13 +364,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. [#17](https://github.com/lambdasistemi/singular/issues/17), [#18](https://github.com/lambdasistemi/singular/issues/18), [#74](https://github.com/lambdasistemi/singular/issues/74), [#77](https://github.com/lambdasistemi/singular/issues/77), [#79](https://github.com/lambdasistemi/singular/issues/79), [#71](https://github.com/lambdasistemi/singular/issues/71).
 
-**Now — in-progress:** Permanent completion is being implemented from a genuinely claimed and retired name. Focused execution of the draft representative and custody programs showed that both permit a burn without the registry or pending request participating. That is not the promised permanent Over transition. The correction must bind the burn to the authentic registry update, then establish pending and completed readback, withdrawal refusal and occupied-name reuse refusal.
+**Now — in-progress:** A retired name must reach permanent Over before its custody token is destroyed. A focused test of all five actual draft programs accepts one constructed transaction that rejects and refunds the expired retirement request, keeps the registry Active, and burns the custody token. Merely spending the registry does not establish completion. Legitimate rejection without spending custody still succeeds and must remain possible. This is test evidence, not a confirmed ledger transaction. The latest ledger attempt failed the registry readback, so permanent completion remains unaccepted.
 
 **Acceptance:** Executable on-chain scenarios reject retirement withdrawal, release, reuse, replay and forbidden redirection; distinguish pending custody from completed Over. Naming excludes Delete without removing generic consumer-required behavior. The protocol verifies authorization, not death or inactivity, and cannot stop payment to a separately saved raw address.
 
 **Dependencies:** [retire-name: Retire personally or with a fixed quorum](#retire-name)
 
-**Next:** Complete the same-run unsigned transition from genuine retirement custody to registry Over. Verify that an unassociated burn refuses, withdrawal fails at the custody script, an Over name cannot be registered again, and a fresh name can still be registered.
+**Next:** Bind the custody burn to the exact successfully processed retirement request and authentic Over update. Complete the required unsigned journey from real retirement custody, then verify pending and completed reads, custody withdrawal refusal, retired-name reuse refusal and successful registration of a fresh name.
 
 **Evidence:** No completion evidence claimed.
 
@@ -439,7 +439,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Standing obligation. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey.
 
-**Now — standing:** Grok owns epic #17 and GPT Sol owns epic #18; the four existing implementers and their work are preserved. Both epics remain incomplete. The wiki separates delivered simulator outcomes, draft ledger journeys, focused proof checks and unaccepted results. All ten open M1 issues are mapped to user stories. Work stops after both epics are accepted.
+**Now — standing:** Grok owns epic #17 and GPT Sol owns epic #18. Both remain incomplete. The wiki separates delivered simulator outcomes, draft ledger journeys, focused proof checks and unaccepted results. All ten open M1 issues are mapped to user stories. Work stops after both epics are fully accepted; no later epic starts.
 
 **Acceptance:** Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.
 
@@ -487,7 +487,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator-added mandatory M1 blocker on 2026-09-12; additional to both existing implementation acceptance layers. [#87](https://github.com/lambdasistemi/singular/issues/87), [#80](https://github.com/lambdasistemi/singular/issues/80), [#18](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** The baseline register lists 192 source-derived obligations. Its source and clause checker passed review with three positive controls and seventeen discriminating failures; this accepts the checker only. All four composed script purposes use the same transaction context, while their full model correspondence remains open. The rejected-request candidate passes focused shared-timing, funding, refund and mixed-batch checks. General proofs are in progress; review found a missing custody-to-funding premise, which is being added while preserving the runtime guard. Authentic custody admission, completion accounting and full compiled invariant acceptance remain open.
+**Now — in-progress:** The baseline register lists 192 source-derived obligations. Its source and clause checker passed review with three positive controls and seventeen discriminating failures; this accepts the checker only. All four composed script purposes use the same transaction context, while full model correspondence remains open. The rejected-request candidate passes focused shared-timing, funding, refund and mixed-batch checks. General proofs are still being developed with the required custody-to-funding premise. A separate five-program test exposes custody being burned during rejection while the registry remains Active; that disagreement must be resolved before implementation correspondence can be accepted. Authentic custody admission, completion accounting and full compiled invariant acceptance remain open.
 
 **Acceptance:** Validate actual production-built UPLC with pinned source/compiler/blueprint/parameters and explicit builtin semantics. Preserve Lean quantifiers and clauses with readable story correspondence. Retain reproducible ESTABLISHED/REFUTED/COULD-NOT-EVALUATE outcomes and rebuilt-source discrimination controls. Keep finite TESTED results distinct from quantified claims. Missing, unknown, unsupported, stale, vacuous or failing checks remain debt. Strict M1 completion and integrated publication require zero required compiled-invariant debt alongside all existing acceptance categories.
 
@@ -562,6 +562,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b58972f481f9c32c4e89a43dceffc0042772ad206bbb94a3ae8282a21c846f5c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8129b8c4fe885a8af6efabb0bd3b5c51335527d1be38703af3cb3cedc0208119`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
