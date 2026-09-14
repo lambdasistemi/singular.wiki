@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T09:49:38.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T11:42:11.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -60,7 +60,7 @@ gantt
     t71-consumer-rows Consumer resolution rows and measured limits [superseded] :t71-consumer-rows, 2025-01-02, 1d
     m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application [planned] :m1-preprod-close, 2025-01-04, 1d
     t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [delivered] :done, t93-upstream-mpf, 2025-01-01, 1d
-    t-rename-registry Rename the registry MPFS is a different product [review] :t-rename-registry, 2025-01-03, 1d
+    t-rename-registry Rename the registry MPFS is a different product [delivered] :done, t-rename-registry, 2025-01-03, 1d
     t102-preprod-deployment One persistent preprod deployment reference scripts and a canonical registry [in-progress] :active, t102-preprod-deployment, 2025-01-03, 1d
 ```
 
@@ -565,7 +565,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | superseded | paolino (desk); one worker per ticket |
 | [m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
 | [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | delivered | paolino (desk); Astra (Codex gpt-6) after #81 |
-| [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | review | paolino (desk); Muse worker, parked for re-runs |
+| [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | delivered | paolino (desk); Muse worker, parked for re-runs |
 | [t102-preprod-deployment One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment) | product | Ticketed — [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102) | in-progress | paolino (desk); Claude Opus 5 worker |
 
 ### t91-archive-replay
@@ -670,15 +670,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One mechanical PR, no behaviour change, no script hash may change. Abstracting the code shared with MPFS is out of M1. [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96).
 
-**Now — review:** cardano-mpfs-cage becomes singular-registry, Cardano.MPFS.Cage.* becomes Singular.Registry.*, MPFS_* env vars become REGISTRY_*, mpfs.yml becomes registry.yml, hal/mpf becomes singular/registry. Provenance, prior art and upstream issue citations stay.
+**Now — delivered:** cardano-mpfs-cage becomes singular-registry, Cardano.MPFS.Cage.* becomes Singular.Registry.*, MPFS_* env vars become REGISTRY_*, mpfs.yml becomes registry.yml, hal/mpf becomes singular/registry. Provenance, prior art and upstream issue citations stay.
 
 **Acceptance:** git grep -iw mpfs finds only provenance, prior art and the two upstream citations; script-identity files byte-identical; CI green on the renamed workflow.
 
 **Dependencies:** [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay)
 
-**Next:** Merges last: after #94, #99 and the #78 PR land, Muse resets to main, re-runs the script, rebuilds; then the desk merges.
+**Next:** Done. #96 closed.
 
-**Evidence:** [PR #100 draft: tools/rename-registry.sh plus the produced tree; identity diff empty; gate lists only the two upstream citations](https://github.com/lambdasistemi/singular/pull/100)
+**Evidence:** [PR #100 rename the registry (merged 2026-09-14 11:41Z, a0b6eca); identity files byte-identical; gate clean](https://github.com/lambdasistemi/singular/pull/100)
 
 ### t102-preprod-deployment
 
@@ -700,6 +700,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0e038519a233029dea07ec691925eaccf7229dcb9ba1fd4d1040a692b4a796e2`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `fa8957497bdacce60e0f3416ad92dc187df96b81d27ef17f91baa6e29cc71c3b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

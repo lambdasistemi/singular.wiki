@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T09:49:38.000Z",
+  "updatedAt": "2026-09-14T11:42:11.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1519,10 +1519,10 @@
         "note": "One mechanical PR, no behaviour change, no script hash may change. Abstracting the code shared with MPFS is out of M1."
       },
       "owner": "paolino (desk); Muse worker, parked for re-runs",
-      "state": "review",
+      "state": "delivered",
       "summary": "cardano-mpfs-cage becomes singular-registry, Cardano.MPFS.Cage.* becomes Singular.Registry.*, MPFS_* env vars become REGISTRY_*, mpfs.yml becomes registry.yml, hal/mpf becomes singular/registry. Provenance, prior art and upstream issue citations stay.",
       "acceptance": "git grep -iw mpfs finds only provenance, prior art and the two upstream citations; script-identity files byte-identical; CI green on the renamed workflow.",
-      "next": "Merges last: after #94, #99 and the #78 PR land, Muse resets to main, re-runs the script, rebuilds; then the desk merges.",
+      "next": "Done. #96 closed.",
       "dependencies": [
         "t93-upstream-mpf",
         "t81-fork-absence",
@@ -1530,7 +1530,7 @@
       ],
       "evidence": [
         {
-          "label": "PR #100 draft: tools/rename-registry.sh plus the produced tree; identity diff empty; gate lists only the two upstream citations",
+          "label": "PR #100 rename the registry (merged 2026-09-14 11:41Z, a0b6eca); identity files byte-identical; gate clean",
           "url": "https://github.com/lambdasistemi/singular/pull/100"
         }
       ]
