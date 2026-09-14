@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T16:14:01.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T16:35:06.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256("alice") under the registry's policy id) are on main. What remains is one lane: deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.
+Re-scoped on 2026-09-13 to product first. v0.6.0 (2026-09-14) carries one deployed registry per manifest and names whose NFT is blake2b_256(spelling) under the registry's policy id; the registry is deployed on preprod. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256("alice") under the registry's policy id) are on main. What remains is one lane: deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -642,15 +642,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — in-progress:** Operator instruction 2026-09-14: finish M1. After #106 and the representative-name ticket both merge, deploy once on preprod from the merge commit with the joiner wallet (2,000 tADA), verify against the node, then run register, recovery and retirement attached with --deployment: a name claimed, folded with the real representative, recovered, retired and completed to Over on preprod, no boot, no publication. docs/preprod.md and docs/preprod.json record the manifest, verifier output and transaction ids and close #102 and #18. Then the release is published (hand tag if the pipeline does not tag, as for 0.5.0) and its downloaded verifier is run against the manifest.
+**Now — in-progress:** v0.6.0 (2026-09-14, tag 44494adf) carries the persistent deployment and the spelling-derived names. The registry is deployed on preprod from b4a36ea (registry e82f5e34…, representative policy e457c864…, 13/13 verifier claims). The three attached journeys are blocked on a runner defect: attached runs still demand devnet fixture funding (26k/160k/160k tADA); ruling A-004 sizes funding from live protocol parameters. Then journeys, docs/preprod.md (closes #102, #18), downloaded verifier.
 
 **Acceptance:** docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.
 
 **Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node); [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf); [t102-preprod-deployment: One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment); [t-rep-name-from-spelling: The representative NFT is computable from the name](#t-rep-name-from-spelling)
 
-**Next:** Deploy once on preprod from main b4a36ea, three journeys attached, docs PR (closes #102, #18), release, downloaded verifier.
+**Next:** Funding fix PR, then the journeys, docs PR, downloaded 0.6.0 verifier against the manifest.
 
-**Evidence:** [joiner funded 2,000 tADA on preprod (tx b434a70b…)](https://preprod.cardanoscan.io/transaction/b434a70bfdc2c534b11c35ec08cd8b7013ffebf87c3d9c9a7eae39159156eb5e)
+**Evidence:** [joiner funded 2,000 tADA on preprod (tx b434a70b…)](https://preprod.cardanoscan.io/transaction/b434a70bfdc2c534b11c35ec08cd8b7013ffebf87c3d9c9a7eae39159156eb5e), [v0.6.0 published, publish run green, downloaded bytes verified](https://github.com/lambdasistemi/singular/releases/tag/v0.6.0), [preprod bootstrap transaction b0838299…](https://preprod.cardanoscan.io/transaction/b08382995ad98a433a81822e4efdd588a61e34ad4e0399a1575fd21a653616b2)
 
 ### t93-upstream-mpf
 
@@ -736,6 +736,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b06cb604a6c17366aaedd24d83b41c2c6c432cecc631607fe633a517d1fcd44d`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `922bbedda60aed3b495a176102f9b57545e0b85138a6256324f1c77ff71a2610`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
