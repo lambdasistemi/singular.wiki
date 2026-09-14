@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T12:07:47.000Z",
+  "updatedAt": "2026-09-14T12:35:06.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. What remains is one lane: land #106 (persistent preprod deployment), deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
   "groups": [
@@ -1453,15 +1453,16 @@
       },
       "owner": "paolino (desk); the #102 lane (Claude Opus 5) owns the close end to end",
       "state": "in-progress",
-      "summary": "Operator instruction 2026-09-14: finish M1. After #106 merges, deploy once on preprod from the merge commit with the joiner wallet (2,000 tADA), verify against the node, then run register, recovery and retirement attached with --deployment: a name claimed, folded with the real representative, recovered, retired and completed to Over on preprod, no boot, no publication. docs/preprod.md and docs/preprod.json record the manifest, verifier output and transaction ids and close #102 and #18. Then the release is published (hand tag if the pipeline does not tag, as for 0.5.0) and its downloaded verifier is run against the manifest.",
+      "summary": "Operator instruction 2026-09-14: finish M1. After #106 and the representative-name ticket both merge, deploy once on preprod from the merge commit with the joiner wallet (2,000 tADA), verify against the node, then run register, recovery and retirement attached with --deployment: a name claimed, folded with the real representative, recovered, retired and completed to Over on preprod, no boot, no publication. docs/preprod.md and docs/preprod.json record the manifest, verifier output and transaction ids and close #102 and #18. Then the release is published (hand tag if the pipeline does not tag, as for 0.5.0) and its downloaded verifier is run against the manifest.",
       "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
-      "next": "Waiting on #106; then deploy, journeys, docs PR, release, downloaded verifier.",
+      "next": "Waiting on #106 and the representative-name ticket; then deploy, journeys, docs PR, release, downloaded verifier.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
         "t78-external-node",
         "t93-upstream-mpf",
-        "t102-preprod-deployment"
+        "t102-preprod-deployment",
+        "t-rep-name-from-spelling"
       ],
       "evidence": [
         {
@@ -1592,10 +1593,43 @@
         "note": "Found by the #106 rebase. One PR under tools/ and the justfile; not a gate for the preprod close."
       },
       "owner": "paolino (desk); GLM 5.3 worker",
-      "state": "in-progress",
+      "state": "delivered",
       "summary": "Two defects: the final gate lists eight legitimate upstream citation lines as residue and so fails on main itself; *.sh (and *.py) are not scanned, so a tracked script kept MPFS_BLUEPRINT. The fix derives the allowlist from the same git grep the gate runs, scans shell and Python files, and adds a twice-run test with a planted negative control wired into just ci.",
       "acceptance": "The script runs twice on a scratch worktree of main: the second run is a no-op and the gate passes; the gate fails when a stray MPFS_BLUEPRINT line is planted in a .sh file.",
-      "next": "Reproduce on a scratch worktree, fix, draft PR, CI green, merge.",
+      "next": "Done. #108 closed.",
+      "dependencies": [
+        "t-rename-registry"
+      ],
+      "evidence": [
+        {
+          "label": "PR #109 merged 2026-09-14 (fc2ad9e): *.sh/*.py scanned, grep-derived allowlist, twice-run test with planted negative control in just ci",
+          "url": "https://github.com/lambdasistemi/singular/pull/109"
+        }
+      ]
+    },
+    {
+      "id": "t-rep-name-from-spelling",
+      "group": "finish",
+      "title": "The representative NFT is computable from the name",
+      "persona": "a demo audience member with a policy id and a hashing CLI",
+      "want": "to find alice with the policy id and blake2b_256(\"alice\"), no history, no trie",
+      "benefit": "the security of the demo is one hash anyone can check",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#110 The representative NFT is computable from the name",
+            "url": "https://github.com/lambdasistemi/singular/issues/110"
+          }
+        ],
+        "note": "Operator ruling 2026-09-14 at the desk. Validator change: new applied hashes, so it lands before the preprod deploy."
+      },
+      "owner": "paolino (desk); Codex gpt-6-astra worker",
+      "state": "in-progress",
+      "summary": "Today the representative asset name is Rep‖blake2b_224(registry‖controlKeyHash)‖incarnation, so the spelling-to-NFT link lives only in the trie and in request history. Ruling: the name is blake2b_256(spelling) under the representative policy id, nothing else; the policy id already scopes the registry. Lean is unchanged: Model.lean representative is keyed by the registry key. Mint and burn bind to the folded request key; Haskell mirror, fixtures and docs follow; docs and register-rows print the same b2sum line.",
+      "acceptance": "just ci green; register-rows prints a representative equal to blake2b_256(\"alice\") and exits 0; a planted wrong preimage fails; an on-chain fold minting another name is refused. Merged before the preprod deploy.",
+      "next": "File the issue, draft PR, CI, merge.",
       "dependencies": [
         "t-rename-registry"
       ],
