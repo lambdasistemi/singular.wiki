@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T07:34:22.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T07:44:19.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -60,6 +60,7 @@ gantt
     t71-consumer-rows Consumer resolution rows and measured limits [planned] :t71-consumer-rows, 2025-01-02, 1d
     m1-preprod-close M1 closes on a recorded preprod run [planned] :m1-preprod-close, 2025-01-03, 1d
     t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [in-progress] :active, t93-upstream-mpf, 2025-01-01, 1d
+    t-rename-registry Rename the registry MPFS is a different product [planned] :t-rename-registry, 2025-01-03, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -563,6 +564,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | planned | paolino (desk); one worker per ticket |
 | [m1-preprod-close M1 closes on a recorded preprod run](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
 | [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | in-progress | paolino (desk); Astra (Codex gpt-6) after #81 |
+| [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | planned | paolino (desk); one worker |
 
 ### t91-archive-replay
 
@@ -660,10 +662,26 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** No completion evidence claimed.
 
+### t-rename-registry
+
+**As a Singular contributor, I want the package, modules, workflow, environment variables and Aiken project to name Singular's registry, so that the repository names its own product; MPFS remains only as prior art and provenance.**
+
+**Tracking:** Ticketed. One mechanical PR, no behaviour change, no script hash may change. Abstracting the code shared with MPFS is out of M1. [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96).
+
+**Now — planned:** cardano-mpfs-cage becomes singular-registry, Cardano.MPFS.Cage.* becomes Singular.Registry.*, MPFS_* env vars become REGISTRY_*, mpfs.yml becomes registry.yml, hal/mpf becomes singular/registry. Provenance, prior art and upstream issue citations stay.
+
+**Acceptance:** git grep -iw mpfs finds only provenance, prior art and the two upstream citations; script-identity files byte-identical; CI green on the renamed workflow.
+
+**Dependencies:** [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay)
+
+**Next:** After #95, #94 and the #91 PR merge; parallel with #78 and #71; not a prerequisite of the preprod close.
+
+**Evidence:** No completion evidence claimed.
+
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `d5c8bc9ec901f51562a0006b4cd6a8bd4d207b83bbba9b1bc65656d2f9ad877b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `27bb4cbf0115a3884e3d6de3fe87815ec0eeeab0cdcd33be8a575a24090c4d27`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
