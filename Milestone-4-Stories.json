@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T16:02:28.201Z",
+  "updatedAt": "2026-09-14T16:09:53.193Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -165,9 +165,9 @@
       },
       "owner": "Registry follower ticket owner",
       "state": "in-progress",
-      "summary": "PR #116 candidate 112d20c has complete local follower evidence, including hermetic E2E and root-mismatch control. Remote CI is still queued/running, so it remains review-requested and unmerged; preprod is still waiting for the verified on-chain handoff.",
+      "summary": "PR #116 candidate 112d20c now has 26 successful remote checks, 2 skipped and complete local evidence, including replay mutation controls. It is audit-ready but remains draft/unaccepted because the replay/checkpoint seam and cross-ticket outcome require independent gate/test audit.",
       "acceptance": "A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.",
-      "next": "Finish remote CI, preserve the concrete follower API for #104/#114, then await desk sequencing and the on-chain handoff before preprod.",
+      "next": "Commission and complete the fresh independent audit, then resolve its findings before merge; preprod still awaits the verified on-chain handoff.",
       "dependencies": [
         "deployment"
       ],
