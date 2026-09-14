@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:39:34.144Z",
+  "updatedAt": "2026-09-14T15:41:56.738Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -45,9 +45,9 @@
       },
       "owner": "Naming executable owner",
       "state": "in-progress",
-      "summary": "Issue #114 and draft PR #115 are open. Independent command work continues. A separate connected-cancellation repair owner has started; real register-then-cancel evidence remains outstanding.",
+      "summary": "PR #115 carries attach/inspect, maintenance/recovery and read-devnet evidence. The interface handoff is refreshed: final lifecycle commands consume accepted #104/#107/#110/#117 APIs, with connected cancellation requiring the distinct withdrawal approval; no guessed representation is added.",
       "acceptance": "Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.",
-      "next": "Implement the existing lifecycle command in parallel, then validate and land after its runtime dependencies.",
+      "next": "Continue independent CLI verification, then integrate only accepted dependency interfaces and keep existing-deployment cancellation compatibility explicit.",
       "dependencies": [
         "connected-cancellation"
       ],
