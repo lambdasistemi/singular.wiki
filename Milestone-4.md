@@ -1,8 +1,8 @@
 # Manage a naming registry from any machine
 
-Last reconciled: **2026-09-14T15:07:50.230Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
+Last reconciled: **2026-09-14T15:14:24.023Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
 
-As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. A deployment-set registration deposit becomes refundable on Over to an address committed at registration. The first deposit ticket updates the executable Lean model in parallel with the naming command and folder work; protocol implementation follows separately.
+As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development can start; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -22,10 +22,10 @@ gantt
     todayMarker off
     section Manage names with one executable
     naming-command Manage the registry through one command [in-progress] :active, naming-command, 2025-01-01, 1d
-    registration-deposit Lock a deposit while a name is held [in-progress] :active, registration-deposit, 2025-01-01, 1d
+    registration-deposit Lock a deposit while a name is held [blocked] :crit, registration-deposit, 2025-01-01, 1d
     section A writer on a second machine
-    deployment Attach to a persistent registry [in-progress] :active, deployment, 2025-01-01, 1d
-    follower Rebuild the trie from the node [blocked] :crit, follower, 2025-01-02, 1d
+    deployment Attach to a persistent registry [landed] :done, deployment, 2025-01-01, 1d
+    follower Rebuild the trie from the node [in-progress] :active, follower, 2025-01-02, 1d
     section A permissionless folder
     folder Drain a queue in measured batches [in-progress] :active, folder, 2025-01-01, 1d
     section Delivery and operation
@@ -40,7 +40,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [naming-command Manage the registry through one command](#naming-command) | product | Ticketed — [#114](https://github.com/lambdasistemi/singular/issues/114) | in-progress | Naming executable owner |
-| [registration-deposit Lock a deposit while a name is held](#registration-deposit) | product | Unticketed work | in-progress | Deposit model owner |
+| [registration-deposit Lock a deposit while a name is held](#registration-deposit) | product | Unticketed work | blocked | Deposit model owner |
 
 ### naming-command
 
@@ -48,7 +48,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Dedicated installed management-command ticket. It consumes the merged deployment, representative, follower and folder interfaces; deposit implementation is a later separate ticket. [#114](https://github.com/lambdasistemi/singular/issues/114).
 
-**Now — in-progress:** Issue #114 is filed, labeled and assigned; the owner is bootstrapping its draft PR and standalone command. Shared files allow isolated additive declarations; final integration uses accepted sibling changes.
+**Now — in-progress:** Issue #114 and draft PR #115 are open. Independent command work continues; connected Insert cancellation has a source-backed executable probe failure and awaits a separate repair proposal.
 
 **Acceptance:** Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.
 
@@ -56,7 +56,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Next:** Implement the existing lifecycle command in parallel, then validate and land after its runtime dependencies.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Naming command draft PR](https://github.com/lambdasistemi/singular/pull/115)
 
 ### registration-deposit
 
@@ -64,13 +64,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Unticketed work. Operator pricing choices are settled. A dedicated owner is filing the first model-only ticket; protocol and command integration follow in a separate implementation ticket.
 
-**Now — in-progress:** Deposit amount is a deployment parameter; refund is on Over to the address committed at registration. A model-only lane is starting in parallel; no ledger implementation or new deployment is claimed.
+**Now — blocked:** The deposit amount, Over release and committed refund address are settled. Model transitions are blocked on whether locking begins at successful registration or at request submission: a cancelled or losing pending claim never reaches Over. The owner has prepared its model-only proposal; no model behavior is changed yet.
 
 **Acceptance:** The ruled deposit behavior is represented in Lean before implementation; real transaction checks enforce the configured deposit and its refund at Over, and the naming executable exposes the implemented deployment setting.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Land the executable Lean model update, then commission the separate validator/builder/command implementation.
+**Next:** Obtain the lock-point ruling, then file and run the first model-only ticket in parallel. Protocol implementation remains a later separate ticket.
 
 **Evidence:** No completion evidence claimed.
 
@@ -78,8 +78,8 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [deployment Attach to a persistent registry](#deployment) | enabler | Ticketed — [Persistent deployment PR #106](https://github.com/lambdasistemi/singular/pull/106) | in-progress | On-chain milestone owner |
-| [follower Rebuild the trie from the node](#follower) | product | Ticketed — [#107](https://github.com/lambdasistemi/singular/issues/107) | blocked | Registry follower ticket owner |
+| [deployment Attach to a persistent registry](#deployment) | enabler | Ticketed — [Persistent deployment PR #106](https://github.com/lambdasistemi/singular/pull/106) | landed | On-chain milestone owner |
+| [follower Rebuild the trie from the node](#follower) | product | Ticketed — [#107](https://github.com/lambdasistemi/singular/issues/107) | in-progress | Registry follower ticket owner |
 
 ### deployment
 
@@ -87,15 +87,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. External prerequisite owned by the on-chain milestone; not an additional ticket in this milestone. [Persistent deployment PR #106](https://github.com/lambdasistemi/singular/pull/106).
 
-**Now — in-progress:** The persistent deployment PR is open; its manifest and copied mirror interface have not landed.
+**Now — landed:** The persistent deployment interface merged to main at f558d0e8fc916eef494fffcef09cfe2ac5582b8e. The live preprod writing window still awaits the separate on-chain milestone handoff.
 
 **Acceptance:** The persistent deployment PR is merged to main and exposes the manifest and mirror contract.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Observe the merge before dispatching the follower.
+**Next:** Use the merged interface for follower development; await the actual preprod handoff before shared-registry writes.
 
-**Evidence:** [Open deployment PR](https://github.com/lambdasistemi/singular/pull/106)
+**Evidence:** [Merged deployment PR](https://github.com/lambdasistemi/singular/pull/106), [Deployment merge](https://github.com/lambdasistemi/singular/commit/f558d0e8fc916eef494fffcef09cfe2ac5582b8e)
 
 ### follower
 
@@ -103,13 +103,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Includes deployment follow, root equality refusal, attach --rebuild and incremental replay from the last point. [#107](https://github.com/lambdasistemi/singular/issues/107).
 
-**Now — blocked:** Blocked on the persistent deployment PR reaching main. The ticket brief is prepared; implementation has not been dispatched.
+**Now — in-progress:** The deployment prerequisite is merged. The follower owner is being dispatched from the verified main revision; no rebuild result is claimed.
 
 **Acceptance:** A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.
 
 **Dependencies:** [deployment: Attach to a persistent registry](#deployment)
 
-**Next:** Dispatch after the deployment merge, then implement and release the frozen ticket.
+**Next:** Implement the frozen follow/rebuild behavior and devnet check, then verify the preprod outcome after the registry handoff.
 
 **Evidence:** No completion evidence claimed.
 
@@ -178,6 +178,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `97a79fbf03d80bf875789eacc029ceca3e75658492ea0e704474bdd86ec6b4f1`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `fed44e954867d31c7f8f7ec286b0d48e973c87822dc79d10097f9c3a10fa160a`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

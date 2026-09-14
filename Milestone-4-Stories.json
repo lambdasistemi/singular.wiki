@@ -3,9 +3,9 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:07:50.230Z",
+  "updatedAt": "2026-09-14T15:14:24.023Z",
   "operationalState": "running",
-  "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. A deployment-set registration deposit becomes refundable on Over to an address committed at registration. The first deposit ticket updates the executable Lean model in parallel with the naming command and folder work; protocol implementation follows separately.",
+  "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development can start; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
     {
       "id": "management",
@@ -45,11 +45,16 @@
       },
       "owner": "Naming executable owner",
       "state": "in-progress",
-      "summary": "Issue #114 is filed, labeled and assigned; the owner is bootstrapping its draft PR and standalone command. Shared files allow isolated additive declarations; final integration uses accepted sibling changes.",
+      "summary": "Issue #114 and draft PR #115 are open. Independent command work continues; connected Insert cancellation has a source-backed executable probe failure and awaits a separate repair proposal.",
       "acceptance": "Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.",
       "next": "Implement the existing lifecycle command in parallel, then validate and land after its runtime dependencies.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "Naming command draft PR",
+          "url": "https://github.com/lambdasistemi/singular/pull/115"
+        }
+      ]
     },
     {
       "id": "registration-deposit",
@@ -65,10 +70,10 @@
         "note": "Operator pricing choices are settled. A dedicated owner is filing the first model-only ticket; protocol and command integration follow in a separate implementation ticket."
       },
       "owner": "Deposit model owner",
-      "state": "in-progress",
-      "summary": "Deposit amount is a deployment parameter; refund is on Over to the address committed at registration. A model-only lane is starting in parallel; no ledger implementation or new deployment is claimed.",
+      "state": "blocked",
+      "summary": "The deposit amount, Over release and committed refund address are settled. Model transitions are blocked on whether locking begins at successful registration or at request submission: a cancelled or losing pending claim never reaches Over. The owner has prepared its model-only proposal; no model behavior is changed yet.",
       "acceptance": "The ruled deposit behavior is represented in Lean before implementation; real transaction checks enforce the configured deposit and its refund at Over, and the naming executable exposes the implemented deployment setting.",
-      "next": "Land the executable Lean model update, then commission the separate validator/builder/command implementation.",
+      "next": "Obtain the lock-point ruling, then file and run the first model-only ticket in parallel. Protocol implementation remains a later separate ticket.",
       "dependencies": [],
       "evidence": []
     },
@@ -91,15 +96,19 @@
         "note": "External prerequisite owned by the on-chain milestone; not an additional ticket in this milestone."
       },
       "owner": "On-chain milestone owner",
-      "state": "in-progress",
-      "summary": "The persistent deployment PR is open; its manifest and copied mirror interface have not landed.",
+      "state": "landed",
+      "summary": "The persistent deployment interface merged to main at f558d0e8fc916eef494fffcef09cfe2ac5582b8e. The live preprod writing window still awaits the separate on-chain milestone handoff.",
       "acceptance": "The persistent deployment PR is merged to main and exposes the manifest and mirror contract.",
-      "next": "Observe the merge before dispatching the follower.",
+      "next": "Use the merged interface for follower development; await the actual preprod handoff before shared-registry writes.",
       "dependencies": [],
       "evidence": [
         {
-          "label": "Open deployment PR",
+          "label": "Merged deployment PR",
           "url": "https://github.com/lambdasistemi/singular/pull/106"
+        },
+        {
+          "label": "Deployment merge",
+          "url": "https://github.com/lambdasistemi/singular/commit/f558d0e8fc916eef494fffcef09cfe2ac5582b8e"
         }
       ]
     },
@@ -122,10 +131,10 @@
         "note": "Includes deployment follow, root equality refusal, attach --rebuild and incremental replay from the last point."
       },
       "owner": "Registry follower ticket owner",
-      "state": "blocked",
-      "summary": "Blocked on the persistent deployment PR reaching main. The ticket brief is prepared; implementation has not been dispatched.",
+      "state": "in-progress",
+      "summary": "The deployment prerequisite is merged. The follower owner is being dispatched from the verified main revision; no rebuild result is claimed.",
       "acceptance": "A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.",
-      "next": "Dispatch after the deployment merge, then implement and release the frozen ticket.",
+      "next": "Implement the frozen follow/rebuild behavior and devnet check, then verify the preprod outcome after the registry handoff.",
       "dependencies": [
         "deployment"
       ],
