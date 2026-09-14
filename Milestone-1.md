@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T08:43:50.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T08:51:00.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -24,7 +24,7 @@ gantt
     consumer-contract Agree the consumer boundary [in-progress] :active, consumer-contract, 2025-01-05, 1d
     registry-bootstrap Initialize one canonical registry [in-progress] :active, registry-bootstrap, 2025-01-05, 1d
     consumer-conformance Use Singular from cardano-keri [in-progress] :active, consumer-conformance, 2025-01-12, 1d
-    joiner-onboarding Run the project as a new joiner [planned] :joiner-onboarding, 2025-01-13, 1d
+    joiner-onboarding Run the project as a new joiner [landed] :done, joiner-onboarding, 2025-01-13, 1d
     reject-empty-processing Reject an empty processing attempt [review] :reject-empty-processing, 2025-01-06, 1d
     process-despite-hostile-spo Earn from processing batches [standing] :milestone, process-despite-hostile-spo, 2025-01-06, 0d
     section First release simulation stories
@@ -56,12 +56,12 @@ gantt
     section Finish M1 — one bar per ticket
     t91-archive-replay Release archive replays without a git checkout [landed] :done, t91-archive-replay, 2025-01-01, 1d
     t81-fork-absence Fork absence proofs are accepted on chain [delivered] :done, t81-fork-absence, 2025-01-02, 1d
-    t78-external-node External-node mode, joiner wallet and the onboarding runbook [review] :t78-external-node, 2025-01-02, 1d
+    t78-external-node External-node mode, joiner wallet and the onboarding runbook [landed] :done, t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [superseded] :t71-consumer-rows, 2025-01-02, 1d
     m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application [planned] :m1-preprod-close, 2025-01-04, 1d
     t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [delivered] :done, t93-upstream-mpf, 2025-01-01, 1d
     t-rename-registry Rename the registry MPFS is a different product [review] :t-rename-registry, 2025-01-03, 1d
-    t102-preprod-deployment One persistent preprod deployment reference scripts and a canonical registry [planned] :t102-preprod-deployment, 2025-01-03, 1d
+    t102-preprod-deployment One persistent preprod deployment reference scripts and a canonical registry [in-progress] :active, t102-preprod-deployment, 2025-01-03, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -73,7 +73,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [consumer-contract Agree the consumer boundary](#consumer-contract) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#18](https://github.com/lambdasistemi/singular/issues/18), [#24](https://github.com/lambdasistemi/singular/issues/24), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71) | in-progress | Epic #18 owner (Claude Opus), coordinated with epic #17 |
 | [registry-bootstrap Initialize one canonical registry](#registry-bootstrap) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#16](https://github.com/lambdasistemi/singular/issues/16), [#24](https://github.com/lambdasistemi/singular/issues/24), [#69](https://github.com/lambdasistemi/singular/issues/69), [#80 registry conformance slice](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner (Claude Opus); Epic #17 owns implementation delivery |
 | [consumer-conformance Use Singular from cardano-keri](#consumer-conformance) | outcome | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#18](https://github.com/lambdasistemi/singular/issues/18), [#63](https://github.com/lambdasistemi/singular/issues/63), [#68](https://github.com/lambdasistemi/singular/issues/68), [#69](https://github.com/lambdasistemi/singular/issues/69), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#81](https://github.com/lambdasistemi/singular/issues/81), [#80](https://github.com/lambdasistemi/singular/issues/80) | in-progress | Epic #18 owner (Claude Opus) |
-| [joiner-onboarding Run the project as a new joiner](#joiner-onboarding) | enabler | Ticketed — [#78](https://github.com/lambdasistemi/singular/issues/78) | planned | Epic #18 owner (Claude Opus) |
+| [joiner-onboarding Run the project as a new joiner](#joiner-onboarding) | enabler | Ticketed — [#78](https://github.com/lambdasistemi/singular/issues/78) | landed | Epic #18 owner (Claude Opus) |
 | [reject-empty-processing Reject an empty processing attempt](#reject-empty-processing) | outcome | Ticketed — [#17 on-chain implementation](https://github.com/lambdasistemi/singular/issues/17), [#18 consumer conformance](https://github.com/lambdasistemi/singular/issues/18) | review | Epic #17 owner (GPT-6 Astra), with epic #18 owner (Claude Opus) verifying conformance |
 | [process-despite-hostile-spo Earn from processing batches](#process-despite-hostile-spo) | outcome | Standing obligation | standing | Milestone owner; existing batching and payment requirements in epics #17 and #18 |
 
@@ -131,15 +131,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Required M1 outcome; remains open until the stated acceptance evidence exists. [#78](https://github.com/lambdasistemi/singular/issues/78).
 
-**Now — planned:** External-node mode, joiner wallet and the onboarding runbook are ticket #78, third in the M1 finish order. Unblocked by the re-scope: no canonical-identity ruling is required for the runner mode; the deployment manifest is written by the preprod close from real values.
+**Now — landed:** External-node mode, joiner wallet and the onboarding runbook are ticket #78, third in the M1 finish order. Unblocked by the re-scope: no canonical-identity ruling is required for the runner mode; the deployment manifest is written by the preprod close from real values.
 
 **Acceptance:** A joiner obtains the exact artifact and follows documented transaction, wallet and node instructions through the real required journey; any public-network use follows explicit operational scope.
 
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [lean-acceptance: Match every Lean theorem to executable acceptance](#lean-acceptance)
 
-**Next:** See t78-external-node in the Finish M1 group.
+**Next:** Delivered once verified on preprod (#102, close).
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [PR #101 (docs/consumer-onboarding.md, external-node mode)](https://github.com/lambdasistemi/singular/pull/101)
 
 ### reject-empty-processing
 
@@ -561,12 +561,12 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | landed | paolino (desk); GLM worker |
 | [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | delivered | paolino (desk); one worker per ticket |
-| [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | review | paolino (desk); Claude Opus 5 worker |
+| [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | landed | paolino (desk); Claude Opus 5 worker |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | superseded | paolino (desk); one worker per ticket |
 | [m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
 | [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | delivered | paolino (desk); Astra (Codex gpt-6) after #81 |
 | [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | review | paolino (desk); Muse worker, parked for re-runs |
-| [t102-preprod-deployment One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment) | product | Ticketed — [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102) | planned | paolino (desk); one worker after #78 |
+| [t102-preprod-deployment One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment) | product | Ticketed — [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102) | in-progress | paolino (desk); Claude Opus 5 worker |
 
 ### t91-archive-replay
 
@@ -606,15 +606,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78).
 
-**Now — review:** Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md. Operator ruling 2026-09-14: external mode is first-class for the naming runners too; done when register, recovery and retirement rows complete on preprod with the joiner key.
+**Now — landed:** Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md. Operator ruling 2026-09-14: external mode is first-class for the naming runners too; done when register, recovery and retirement rows complete on preprod with the joiner key.
 
 **Acceptance:** nix run .#li01 -- --node-socket … --network-magic 1 --wallet-skey … completes against a preprod node, or exits with the named funding diagnostic.
 
 **Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay)
 
-**Next:** Draft PR feat/external-node-mode; done when li01 completes against the operator's preprod node.
+**Next:** Released with the next tag; delivered when li01 and the naming runners complete against the operator's preprod node.
 
-**Evidence:** [PR #101 draft: external-node mode, joiner wallet, onboarding runbook (19 files)](https://github.com/lambdasistemi/singular/pull/101)
+**Evidence:** [PR #101 external-node mode, joiner wallet and the onboarding runbook (merged 2026-09-14 08:49Z, dd88246)](https://github.com/lambdasistemi/singular/pull/101)
 
 ### t71-consumer-rows
 
@@ -686,13 +686,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR. Today every runner publishes its own reference scripts and boots its own registry per run. [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102).
 
-**Now — planned:** A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot.
+**Now — in-progress:** A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot.
 
 **Acceptance:** deploy run once on preprod; docs/preprod.md merged; register, recovery and retirement rows complete on preprod with --deployment and no fresh boot; verifier confirms node state.
 
 **Dependencies:** [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node)
 
-**Next:** Starts when #78 (PR #101) merges. Last code ticket before the close.
+**Next:** Draft PR feat/preprod-deployment; the real deploy is run by the operator after merge.
 
 **Evidence:** No completion evidence claimed.
 
@@ -700,6 +700,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `545bbd2725825b3bac71570ea22aecd8161461c9fd338de3ca72fdc5ac45b43c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5310bdf5c78a3572a43a2c58de53338ee75c788141b9d9572d20c7dd0e84cb68`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
