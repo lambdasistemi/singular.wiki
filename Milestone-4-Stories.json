@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:41:56.738Z",
+  "updatedAt": "2026-09-14T15:53:41.687Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -165,9 +165,9 @@
       },
       "owner": "Registry follower ticket owner",
       "state": "in-progress",
-      "summary": "The follower owner has started from the merged deployment interface and opened draft PR #116. Baseline checks pass; no rebuilt-mirror result is claimed.",
+      "summary": "PR #116 has packaged follower and failure-control evidence; full E2E/CI is progressing. Preprod remains pending because the complete M1 manifest, mirror/chainpoint and explicit release handoff is not yet available.",
       "acceptance": "A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.",
-      "next": "Implement the frozen follow/rebuild behavior and devnet check, then verify the preprod outcome after the registry handoff.",
+      "next": "Finish current devnet/CI checks. After the verified M1 handoff, sequence the follower preprod run with #104 on the existing deployment.",
       "dependencies": [
         "deployment"
       ],
