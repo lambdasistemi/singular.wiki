@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T16:14:58.637Z",
+  "updatedAt": "2026-09-14T16:16:05.583Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -78,9 +78,9 @@
       },
       "owner": "Connected cancellation repair owner",
       "state": "in-progress",
-      "summary": "Draft PR #118 now exposes connectedApplication, registerConnected and cancelConnected with a public registration receipt and distinct withdrawal certificate. The repaired devnet route is not green; old deployed scripts remain unable to retrofit and #114 consumes this only after acceptance.",
+      "summary": "Accepted #110 spelling-derived representative and registry policy are integrated in the #117 lane; focused Aiken checks pass 11/11. Real Haskell/devnet cancellation remains unproven after earlier collateral and minUTxO failures; PR118 stays draft.",
       "acceptance": "The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.",
-      "next": "Finish PR118 checks and real devnet acceptance, then expose the accepted API to #114 while retaining the existing-deployment compatibility gap.",
+      "next": "Complete real connected register/approval/cancel devnet acceptance, then obtain the required independent audit before any merge or CLI integration.",
       "dependencies": [],
       "evidence": [
         {
