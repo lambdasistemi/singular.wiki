@@ -45,7 +45,7 @@
       },
       "owner": "Naming executable owner",
       "state": "in-progress",
-      "summary": "M1 #106 and #110 are now accepted on main at f558d0e and b4a36ea. PR #115 is integrating the accepted spelling-derived representative API and registry-bound policy; local adapter checks continue. Preprod remains held for the separate M1 handoff.",
+      "summary": "the on-chain #106 and #110 are now accepted on main at f558d0e and b4a36ea. PR #115 is integrating the accepted spelling-derived representative API and registry-bound policy; local adapter checks continue. Preprod remains held for the separate on-chain handoff.",
       "acceptance": "Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.",
       "next": "Finish the accepted-API integration and current checks, then consume accepted follower/folder/cancellation interfaces; wait for the verified preprod handoff.",
       "dependencies": [
