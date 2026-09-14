@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T07:29:39.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T07:33:00.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -58,7 +58,8 @@ gantt
     t81-fork-absence Fork absence proofs are accepted on chain [in-progress] :active, t81-fork-absence, 2025-01-02, 1d
     t78-external-node External-node mode, joiner wallet and the onboarding runbook [planned] :t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [planned] :t71-consumer-rows, 2025-01-02, 1d
-    m1-preprod-close M1 closes on a recorded preprod run [planned] :m1-preprod-close, 2025-01-03, 1d
+    m1-preprod-close M1 closes on a recorded preprod run [planned] :m1-preprod-close, 2025-01-04, 1d
+    t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [planned] :t93-upstream-mpf, 2025-01-03, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -561,6 +562,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | planned | paolino (desk); one worker per ticket |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | planned | paolino (desk); one worker per ticket |
 | [m1-preprod-close M1 closes on a recorded preprod run](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
+| [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | planned | paolino (desk); Astra (Codex gpt-6) after #81 |
 
 ### t91-archive-replay
 
@@ -636,9 +638,25 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Acceptance:** docs/preprod.md merged with the recorded values; every runner and conformance row exits 0 against preprod from the downloaded archive with no override.
 
-**Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node)
+**Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node); [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf)
 
 **Next:** After #81 and #78; #71 may still be in flight.
+
+**Evidence:** No completion evidence claimed.
+
+### t93-upstream-mpf
+
+**As a cardano-keri integrator, I want the registry validators built from the unmodified upstream Merkle Patricia Forestry library, so that no vendored patch or build guard to audit; script identities derive from a released upstream.**
+
+**Tracking:** Ticketed. One ticket, one PR, merged and released. Changes every applied script hash; the release that carries them is part of the ticket. [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93).
+
+**Now — planned:** Aiken MPF v2.0.0 ignored skip in its lone-Fork exclusion arm; upstream v2.1.0 fixed it. Singular v0.4.0 carries that arm as a vendored patch. This ticket bumps to v2.1.0, deletes the patch and its guards, keeps the C-over-{A,B} regression vector, re-pins every applied identity and releases.
+
+**Acceptance:** aiken-check green with no vendored patch; lone_fork.tests.ak passes against upstream; identities re-pinned by the repository checks; the release replays from the downloaded archive.
+
+**Dependencies:** [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence)
+
+**Next:** Starts when #81 is merged. Sequential with #81 on the same worker.
 
 **Evidence:** No completion evidence claimed.
 
@@ -646,6 +664,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8e5e6c8ff843f5f9e5edd8d467a2a61d2e23cc83f28d2b09964a02809e619334`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `a13a54ae85caad62a61dcbb42684e5320934d86d435d538334bcc879d2b553d5`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

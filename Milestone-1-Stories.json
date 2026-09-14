@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T07:29:39.000Z",
+  "updatedAt": "2026-09-14T07:33:00.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1423,7 +1423,36 @@
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
-        "t78-external-node"
+        "t78-external-node",
+        "t93-upstream-mpf"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "t93-upstream-mpf",
+      "group": "finish",
+      "title": "Upstream MPF v2.1.0 replaces the vendored lone-Fork patch",
+      "persona": "a cardano-keri integrator",
+      "want": "the registry validators built from the unmodified upstream Merkle Patricia Forestry library",
+      "benefit": "no vendored patch or build guard to audit; script identities derive from a released upstream",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0",
+            "url": "https://github.com/lambdasistemi/singular/issues/93"
+          }
+        ],
+        "note": "One ticket, one PR, merged and released. Changes every applied script hash; the release that carries them is part of the ticket."
+      },
+      "owner": "paolino (desk); Astra (Codex gpt-6) after #81",
+      "state": "planned",
+      "summary": "Aiken MPF v2.0.0 ignored skip in its lone-Fork exclusion arm; upstream v2.1.0 fixed it. Singular v0.4.0 carries that arm as a vendored patch. This ticket bumps to v2.1.0, deletes the patch and its guards, keeps the C-over-{A,B} regression vector, re-pins every applied identity and releases.",
+      "acceptance": "aiken-check green with no vendored patch; lone_fork.tests.ak passes against upstream; identities re-pinned by the repository checks; the release replays from the downloaded archive.",
+      "next": "Starts when #81 is merged. Sequential with #81 on the same worker.",
+      "dependencies": [
+        "t81-fork-absence"
       ],
       "evidence": []
     }
