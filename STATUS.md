@@ -1,1 +1,0 @@
-2026-09-14T07:29:41Z  CORRECTION  #81 ruling corrected: haskell-mts is correct; the defect was Aiken MPF v2.0.0 do_excluding lone-Fork arm (ignores skip), fixed upstream in v2.1.0 and already vendored as a patch on singular main (PR #90, v0.4.0, state hash 3f627925). Worker t81 (%1092) re-scoped by A-001 to CS07 execution + CI receipt. Wiki republished.

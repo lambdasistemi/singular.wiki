@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T11:42:11.000Z",
+  "updatedAt": "2026-09-14T12:07:47.000Z",
   "operationalState": "running",
-  "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
+  "summary": "Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. What remains is one lane: land #106 (persistent preprod deployment), deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
   "groups": [
     {
       "id": "consumer",
@@ -1425,7 +1425,7 @@
       },
       "owner": "paolino (desk); one worker per ticket",
       "state": "superseded",
-      "summary": "Closed 2026-09-14 by operator ruling. The five lookup rows are subsumed by the registry supply invariant: a key is active iff exactly one representative NFT exists for it, so the NFT in hand is the proof. The batch limit is not a number: a folder must loop and size batches by trial, filed in M2 as the folder tool. The environment record is written into docs/preprod.md at the close.",
+      "summary": "Closed 2026-09-14 by operator ruling. The five lookup rows are subsumed by the registry supply invariant: a key is active iff exactly one representative NFT exists for it, so the NFT in hand is the proof. The batch limit is not a number: a folder must loop and size batches by trial, filed as #104 in the Off-chain optimizations milestone (with #107, the registry follower). The environment record is written into docs/preprod.md at the close.",
       "acceptance": "conformance run CK01 CK02 CK03 CK04 CK05 CL02 CL03 exits 0 in CI; list shows no owned row uncovered except CS07 until #81 lands.",
       "next": "Nothing in M1.",
       "dependencies": [
@@ -1451,11 +1451,11 @@
         ],
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
-      "owner": "paolino (desk); one worker per ticket",
-      "state": "planned",
-      "summary": "Seed the registry on preprod with the joiner wallet and deploy the naming application with it; run register, recovery and retirement from the downloaded 0.4.x archive against preprod (claim, fold with the real representative, recover, retire, complete to Over), plus the conformance rows; record docs/preprod.md with tag, seed outRef, applied hashes for both blueprints, policy IDs and transaction ids. Operator ruling 2026-09-14: the naming demo must be a preprod demo. Closes #18 and the milestone.",
-      "acceptance": "docs/preprod.md merged with the recorded values; every naming runner and conformance row exits 0 against preprod from the downloaded archive with no override.",
-      "next": "After #81 and #78; #71 may still be in flight.",
+      "owner": "paolino (desk); the #102 lane (Claude Opus 5) owns the close end to end",
+      "state": "in-progress",
+      "summary": "Operator instruction 2026-09-14: finish M1. After #106 merges, deploy once on preprod from the merge commit with the joiner wallet (2,000 tADA), verify against the node, then run register, recovery and retirement attached with --deployment: a name claimed, folded with the real representative, recovered, retired and completed to Over on preprod, no boot, no publication. docs/preprod.md and docs/preprod.json record the manifest, verifier output and transaction ids and close #102 and #18. Then the release is published (hand tag if the pipeline does not tag, as for 0.5.0) and its downloaded verifier is run against the manifest.",
+      "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
+      "next": "Waiting on #106; then deploy, journeys, docs PR, release, downloaded verifier.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
@@ -1463,7 +1463,12 @@
         "t93-upstream-mpf",
         "t102-preprod-deployment"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "joiner funded 2,000 tADA on preprod (tx b434a70b…)",
+          "url": "https://preprod.cardanoscan.io/transaction/b434a70bfdc2c534b11c35ec08cd8b7013ffebf87c3d9c9a7eae39159156eb5e"
+        }
+      ]
     },
     {
       "id": "t93-upstream-mpf",
@@ -1555,11 +1560,44 @@
       },
       "owner": "paolino (desk); Claude Opus 5 worker",
       "state": "in-progress",
-      "summary": "A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot.",
+      "summary": "A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot. The trie travels as a mirror file beside the manifest (ruling A-002); rebuilding it from the chain is #107 in the Off-chain optimizations milestone.",
       "acceptance": "deploy run once on preprod; docs/preprod.md merged; register, recovery and retirement rows complete on preprod with --deployment and no fresh boot; verifier confirms node state.",
-      "next": "Draft PR feat/preprod-deployment; the real deploy is run by the operator after merge.",
+      "next": "PR #106 (draft, rebased over the rename): re-run the devnet attach check with the retract-window repair, push, CI green, merge. The same lane then owns the preprod close.",
       "dependencies": [
         "t78-external-node"
+      ],
+      "evidence": [
+        {
+          "label": "PR #106 a persistent deployment — manifest, verifier, deploy command (draft)",
+          "url": "https://github.com/lambdasistemi/singular/pull/106"
+        }
+      ]
+    },
+    {
+      "id": "t108-rename-script",
+      "group": "finish",
+      "title": "The rename script re-runs cleanly on any branch",
+      "persona": "a Singular contributor",
+      "want": "tools/rename-registry.sh to scan every tracked text file kind and to pass its own gate on a clean main",
+      "benefit": "a branch cut before the rename rebases by running the script, with no hand edits",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#108 rename-registry.sh: gate fails on a clean main and shell scripts are not scanned",
+            "url": "https://github.com/lambdasistemi/singular/issues/108"
+          }
+        ],
+        "note": "Found by the #106 rebase. One PR under tools/ and the justfile; not a gate for the preprod close."
+      },
+      "owner": "paolino (desk); GLM 5.3 worker",
+      "state": "in-progress",
+      "summary": "Two defects: the final gate lists eight legitimate upstream citation lines as residue and so fails on main itself; *.sh (and *.py) are not scanned, so a tracked script kept MPFS_BLUEPRINT. The fix derives the allowlist from the same git grep the gate runs, scans shell and Python files, and adds a twice-run test with a planted negative control wired into just ci.",
+      "acceptance": "The script runs twice on a scratch worktree of main: the second run is a no-op and the gate passes; the gate fails when a stray MPFS_BLUEPRINT line is planted in a .sh file.",
+      "next": "Reproduce on a scratch worktree, fix, draft PR, CI green, merge.",
+      "dependencies": [
+        "t-rename-registry"
       ],
       "evidence": []
     }

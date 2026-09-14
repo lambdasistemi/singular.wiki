@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T11:42:11.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T12:07:47.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
+Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. What remains is one lane: land #106 (persistent preprod deployment), deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -58,10 +58,11 @@ gantt
     t81-fork-absence Fork absence proofs are accepted on chain [delivered] :done, t81-fork-absence, 2025-01-02, 1d
     t78-external-node External-node mode, joiner wallet and the onboarding runbook [landed] :done, t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [superseded] :t71-consumer-rows, 2025-01-02, 1d
-    m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application [planned] :m1-preprod-close, 2025-01-04, 1d
+    m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application [in-progress] :active, m1-preprod-close, 2025-01-04, 1d
     t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [delivered] :done, t93-upstream-mpf, 2025-01-01, 1d
     t-rename-registry Rename the registry MPFS is a different product [delivered] :done, t-rename-registry, 2025-01-03, 1d
     t102-preprod-deployment One persistent preprod deployment reference scripts and a canonical registry [in-progress] :active, t102-preprod-deployment, 2025-01-03, 1d
+    t108-rename-script The rename script re-runs cleanly on any branch [in-progress] :active, t108-rename-script, 2025-01-04, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -563,10 +564,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | delivered | paolino (desk); one worker per ticket |
 | [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | landed | paolino (desk); Claude Opus 5 worker |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | superseded | paolino (desk); one worker per ticket |
-| [m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
+| [m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | in-progress | paolino (desk); the #102 lane (Claude Opus 5) owns the close end to end |
 | [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | delivered | paolino (desk); Astra (Codex gpt-6) after #81 |
 | [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | delivered | paolino (desk); Muse worker, parked for re-runs |
 | [t102-preprod-deployment One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment) | product | Ticketed — [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102) | in-progress | paolino (desk); Claude Opus 5 worker |
+| [t108-rename-script The rename script re-runs cleanly on any branch](#t108-rename-script) | enabler | Ticketed — [#108 rename-registry.sh: gate fails on a clean main and shell scripts are not scanned](https://github.com/lambdasistemi/singular/issues/108) | in-progress | paolino (desk); GLM 5.3 worker |
 
 ### t91-archive-replay
 
@@ -622,7 +624,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71).
 
-**Now — superseded:** Closed 2026-09-14 by operator ruling. The five lookup rows are subsumed by the registry supply invariant: a key is active iff exactly one representative NFT exists for it, so the NFT in hand is the proof. The batch limit is not a number: a folder must loop and size batches by trial, filed in M2 as the folder tool. The environment record is written into docs/preprod.md at the close.
+**Now — superseded:** Closed 2026-09-14 by operator ruling. The five lookup rows are subsumed by the registry supply invariant: a key is active iff exactly one representative NFT exists for it, so the NFT in hand is the proof. The batch limit is not a number: a folder must loop and size batches by trial, filed as #104 in the Off-chain optimizations milestone (with #107, the registry follower). The environment record is written into docs/preprod.md at the close.
 
 **Acceptance:** conformance run CK01 CK02 CK03 CK04 CK05 CL02 CL03 exits 0 in CI; list shows no owned row uncovered except CS07 until #81 lands.
 
@@ -638,15 +640,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18).
 
-**Now — planned:** Seed the registry on preprod with the joiner wallet and deploy the naming application with it; run register, recovery and retirement from the downloaded 0.4.x archive against preprod (claim, fold with the real representative, recover, retire, complete to Over), plus the conformance rows; record docs/preprod.md with tag, seed outRef, applied hashes for both blueprints, policy IDs and transaction ids. Operator ruling 2026-09-14: the naming demo must be a preprod demo. Closes #18 and the milestone.
+**Now — in-progress:** Operator instruction 2026-09-14: finish M1. After #106 merges, deploy once on preprod from the merge commit with the joiner wallet (2,000 tADA), verify against the node, then run register, recovery and retirement attached with --deployment: a name claimed, folded with the real representative, recovered, retired and completed to Over on preprod, no boot, no publication. docs/preprod.md and docs/preprod.json record the manifest, verifier output and transaction ids and close #102 and #18. Then the release is published (hand tag if the pipeline does not tag, as for 0.5.0) and its downloaded verifier is run against the manifest.
 
-**Acceptance:** docs/preprod.md merged with the recorded values; every naming runner and conformance row exits 0 against preprod from the downloaded archive with no override.
+**Acceptance:** docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.
 
 **Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node); [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf); [t102-preprod-deployment: One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment)
 
-**Next:** After #81 and #78; #71 may still be in flight.
+**Next:** Waiting on #106; then deploy, journeys, docs PR, release, downloaded verifier.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [joiner funded 2,000 tADA on preprod (tx b434a70b…)](https://preprod.cardanoscan.io/transaction/b434a70bfdc2c534b11c35ec08cd8b7013ffebf87c3d9c9a7eae39159156eb5e)
 
 ### t93-upstream-mpf
 
@@ -686,13 +688,29 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR. Today every runner publishes its own reference scripts and boots its own registry per run. [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102).
 
-**Now — in-progress:** A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot.
+**Now — in-progress:** A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot. The trie travels as a mirror file beside the manifest (ruling A-002); rebuilding it from the chain is #107 in the Off-chain optimizations milestone.
 
 **Acceptance:** deploy run once on preprod; docs/preprod.md merged; register, recovery and retirement rows complete on preprod with --deployment and no fresh boot; verifier confirms node state.
 
 **Dependencies:** [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node)
 
-**Next:** Draft PR feat/preprod-deployment; the real deploy is run by the operator after merge.
+**Next:** PR #106 (draft, rebased over the rename): re-run the devnet attach check with the retract-window repair, push, CI green, merge. The same lane then owns the preprod close.
+
+**Evidence:** [PR #106 a persistent deployment — manifest, verifier, deploy command (draft)](https://github.com/lambdasistemi/singular/pull/106)
+
+### t108-rename-script
+
+**As a Singular contributor, I want tools/rename-registry.sh to scan every tracked text file kind and to pass its own gate on a clean main, so that a branch cut before the rename rebases by running the script, with no hand edits.**
+
+**Tracking:** Ticketed. Found by the #106 rebase. One PR under tools/ and the justfile; not a gate for the preprod close. [#108 rename-registry.sh: gate fails on a clean main and shell scripts are not scanned](https://github.com/lambdasistemi/singular/issues/108).
+
+**Now — in-progress:** Two defects: the final gate lists eight legitimate upstream citation lines as residue and so fails on main itself; *.sh (and *.py) are not scanned, so a tracked script kept MPFS_BLUEPRINT. The fix derives the allowlist from the same git grep the gate runs, scans shell and Python files, and adds a twice-run test with a planted negative control wired into just ci.
+
+**Acceptance:** The script runs twice on a scratch worktree of main: the second run is a no-op and the gate passes; the gate fails when a stray MPFS_BLUEPRINT line is planted in a .sh file.
+
+**Dependencies:** [t-rename-registry: Rename the registry: MPFS is a different product](#t-rename-registry)
+
+**Next:** Reproduce on a scratch worktree, fix, draft PR, CI green, merge.
 
 **Evidence:** No completion evidence claimed.
 
@@ -700,6 +718,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `fa8957497bdacce60e0f3416ad92dc187df96b81d27ef17f91baa6e29cc71c3b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `99011468e60ca0ede9402885d7ab07e5316a65c970387c2c0d5becc82c4f7123`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
