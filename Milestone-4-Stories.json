@@ -3,7 +3,7 @@
   "title": "Writer tooling on any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T14:46:50.738Z",
+  "updatedAt": "2026-09-14T14:50:58.116Z",
   "operationalState": "running",
   "summary": "As a registry writer, I want to rebuild my mirror from the node and drain pending requests without guessing a batch limit. The folder loop is commissioned now. The registry follower waits for the persistent deployment interface to land. Neither new capability is delivered yet.",
   "groups": [
@@ -135,7 +135,7 @@
       },
       "owner": "Off-chain milestone owner",
       "state": "planned",
-      "summary": "The integrated preprod outcome has not been executed. The shared registry remains with the on-chain milestone until its deployment handoff; independent devnet implementation continues.",
+      "summary": "The integrated preprod outcome has not been executed. Transfer to this milestone is authorized once the on-chain milestone supplies a verified deployment handoff and releases the shared registry; no further approval is needed. The two tools will use it sequentially.",
       "acceptance": "A fresh checkout with only the deployment manifest rebuilds the mirror from a preprod node and drains a queue of requests that cannot fit one transaction.",
       "next": "After both tools land, verify this connected journey and link the released runnable artifact.",
       "dependencies": [
