@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T08:31:27.000Z",
+  "updatedAt": "2026-09-14T08:39:15.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -687,7 +687,7 @@
       "state": "landed",
       "summary": "v0.4.0 is pipeline-built, its downloaded archive verifies against the published checksums and identities, and all eight runners exit 0 from it. One defect remains: register-rows resolves the candidate revision with git and needs a CANDIDATE_SHA override outside a checkout (#91). Independent acceptance ceremony is dropped by the 2026-09-13 product-first re-scope.",
       "acceptance": "Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration. M1 acceptance and integrated release additionally require #87 compiled Aiken invariant validation with no unresolved required debt.",
-      "next": "Ship #91 in 0.4.1; then this row is delivered.",
+      "next": "0.4.2 no-override replay pending; then delivered.",
       "dependencies": [
         "consumer-conformance",
         "permanent-over",
@@ -1306,14 +1306,14 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); GLM worker",
-      "state": "review",
+      "state": "landed",
       "summary": "candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.",
       "acceptance": "From a fresh download of 0.4.1, verify-published-release.sh and all eight runners exit 0 with no environment variable. Closes #17.",
-      "next": "First ticket of the finish order. Ships 0.4.1 together with the pipeline-tag chore.",
+      "next": "Release 0.4.2, then a no-override replay from the download closes #91 and #17. GLM is on it.",
       "dependencies": [],
       "evidence": [
         {
-          "label": "PR #99 draft: RELEASE-COMMIT in the archive, three-source candidate resolution, tests",
+          "label": "PR #99 carry RELEASE-COMMIT so the archive replays without a checkout (merged 2026-09-14 08:38Z, 88fe3d2)",
           "url": "https://github.com/lambdasistemi/singular/pull/99"
         }
       ]

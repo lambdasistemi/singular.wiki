@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T08:31:27.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T08:39:15.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -54,7 +54,7 @@ gantt
     scalus-feasibility Deferred Scalus experiment outside this milestone [blocked] :crit, scalus-feasibility, 2025-01-01, 1d
     possible-factoring Reuse common MPFS code in a possible later milestone [standing] :milestone, possible-factoring, 2025-01-01, 0d
     section Finish M1 — one bar per ticket
-    t91-archive-replay Release archive replays without a git checkout [review] :t91-archive-replay, 2025-01-01, 1d
+    t91-archive-replay Release archive replays without a git checkout [landed] :done, t91-archive-replay, 2025-01-01, 1d
     t81-fork-absence Fork absence proofs are accepted on chain [delivered] :done, t81-fork-absence, 2025-01-02, 1d
     t78-external-node External-node mode, joiner wallet and the onboarding runbook [review] :t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [planned] :t71-consumer-rows, 2025-01-02, 1d
@@ -426,7 +426,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof); [compiled-invariants: Validate the released Aiken programs against Lean invariants](#compiled-invariants)
 
-**Next:** Ship #91 in 0.4.1; then this row is delivered.
+**Next:** 0.4.2 no-override replay pending; then delivered.
 
 **Evidence:** [Release v0.4.0 (pipeline-built, downloaded archive verified, all runners exit 0)](https://github.com/lambdasistemi/singular/releases/tag/v0.4.0), [Issue #91 archive replay defect (register-rows needs a git checkout)](https://github.com/lambdasistemi/singular/issues/91)
 
@@ -559,7 +559,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | review | paolino (desk); GLM worker |
+| [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | landed | paolino (desk); GLM worker |
 | [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | delivered | paolino (desk); one worker per ticket |
 | [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | review | paolino (desk); Claude Opus 5 worker |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | planned | paolino (desk); one worker per ticket |
@@ -574,15 +574,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91).
 
-**Now — review:** candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.
+**Now — landed:** candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.
 
 **Acceptance:** From a fresh download of 0.4.1, verify-published-release.sh and all eight runners exit 0 with no environment variable. Closes #17.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** First ticket of the finish order. Ships 0.4.1 together with the pipeline-tag chore.
+**Next:** Release 0.4.2, then a no-override replay from the download closes #91 and #17. GLM is on it.
 
-**Evidence:** [PR #99 draft: RELEASE-COMMIT in the archive, three-source candidate resolution, tests](https://github.com/lambdasistemi/singular/pull/99)
+**Evidence:** [PR #99 carry RELEASE-COMMIT so the archive replays without a checkout (merged 2026-09-14 08:38Z, 88fe3d2)](https://github.com/lambdasistemi/singular/pull/99)
 
 ### t81-fork-absence
 
@@ -700,6 +700,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `9822fe3b7b5ad11f73e01a1c610828f7ee09060b8e65b5c808e0e3d8cf0ebe8e`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `645422cd72032bc4b3a7778cf24bf5945ca60d0a488666039437b3bc97c61db5`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
