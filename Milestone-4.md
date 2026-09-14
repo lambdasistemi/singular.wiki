@@ -1,8 +1,8 @@
 # Manage a naming registry from any machine
 
-Last reconciled: **2026-09-14T15:14:24.023Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
+Last reconciled: **2026-09-14T15:25:11.011Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
 
-As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development can start; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.
+As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -21,7 +21,8 @@ gantt
     tickInterval 1day
     todayMarker off
     section Manage names with one executable
-    naming-command Manage the registry through one command [in-progress] :active, naming-command, 2025-01-01, 1d
+    naming-command Manage the registry through one command [in-progress] :active, naming-command, 2025-01-02, 1d
+    connected-cancellation Cancel a pending registration [in-progress] :active, connected-cancellation, 2025-01-01, 1d
     registration-deposit Lock a deposit while a name is held [blocked] :crit, registration-deposit, 2025-01-01, 1d
     section A writer on a second machine
     deployment Attach to a persistent registry [landed] :done, deployment, 2025-01-01, 1d
@@ -40,6 +41,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [naming-command Manage the registry through one command](#naming-command) | product | Ticketed — [#114](https://github.com/lambdasistemi/singular/issues/114) | in-progress | Naming executable owner |
+| [connected-cancellation Cancel a pending registration](#connected-cancellation) | enabler | Unticketed work | in-progress | Connected cancellation repair owner |
 | [registration-deposit Lock a deposit while a name is held](#registration-deposit) | product | Unticketed work | blocked | Deposit model owner |
 
 ### naming-command
@@ -48,15 +50,31 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Dedicated installed management-command ticket. It consumes the merged deployment, representative, follower and folder interfaces; deposit implementation is a later separate ticket. [#114](https://github.com/lambdasistemi/singular/issues/114).
 
-**Now — in-progress:** Issue #114 and draft PR #115 are open. Independent command work continues; connected Insert cancellation has a source-backed executable probe failure and awaits a separate repair proposal.
+**Now — in-progress:** Issue #114 and draft PR #115 are open. Independent command work continues. A separate connected-cancellation repair owner has started; real register-then-cancel evidence remains outstanding.
 
 **Acceptance:** Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.
 
-**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+**Dependencies:** [connected-cancellation: Cancel a pending registration](#connected-cancellation)
 
 **Next:** Implement the existing lifecycle command in parallel, then validate and land after its runtime dependencies.
 
 **Evidence:** [Naming command draft PR](https://github.com/lambdasistemi/singular/pull/115)
+
+### connected-cancellation
+
+**As a naming-registry user, I want to cancel the pending claim created by registration and receive its committed refund, so that I can withdraw before my registration is folded.**
+
+**Tracking:** Unticketed work. Separate bounded repair owner has started issue intake. This restores the connected cancellation already required by #114.
+
+**Now — in-progress:** Two valid controls pass, but two compiled Aiken contexts reject connected Insert cancellation. A dedicated owner is reproducing and repairing the route; no node repair result is established.
+
+**Acceptance:** The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Bind the refund commitment and shared-source ownership, file the repair ticket and resolve any necessary exact model choice before affected implementation.
+
+**Evidence:** No completion evidence claimed.
 
 ### registration-deposit
 
@@ -103,7 +121,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Includes deployment follow, root equality refusal, attach --rebuild and incremental replay from the last point. [#107](https://github.com/lambdasistemi/singular/issues/107).
 
-**Now — in-progress:** The deployment prerequisite is merged. The follower owner is being dispatched from the verified main revision; no rebuild result is claimed.
+**Now — in-progress:** The follower owner has started from the merged deployment interface and opened draft PR #116. Baseline checks pass; no rebuilt-mirror result is claimed.
 
 **Acceptance:** A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.
 
@@ -111,7 +129,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Next:** Implement the frozen follow/rebuild behavior and devnet check, then verify the preprod outcome after the registry handoff.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Follower draft PR](https://github.com/lambdasistemi/singular/pull/116)
 
 ## A permissionless folder
 
@@ -125,13 +143,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Includes deterministic ordering, halving on size or execution-unit refusal, confirmation, fresh proofs, poisoned-request reporting and batch narration; supersedes the closed batch-limit story in #71. [#104](https://github.com/lambdasistemi/singular/issues/104).
 
-**Now — in-progress:** The folder ticket has an open draft PR and implementation is underway. The root baseline passed; the adaptive devnet behavior has not yet been demonstrated.
+**Now — in-progress:** The adaptive devnet run drained four batches and skipped the poisoned request; the missing-loop control failed the same drain assertion. The merged-interface candidate passes its folder test and root CI. Registration integration and shared-preprod acceptance remain in progress.
 
 **Acceptance:** The CI devnet test drains varied-size requests in multiple batches, ends at the mirror root and reports/skips one poisoned request; the runbook explains the folder and preprod uses fold-all.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Continue implementation and the devnet failure control. Preprod execution waits for the on-chain milestone to hand over the deployed manifest and release the shared registry.
+**Next:** Finish registration integration and current CI, then exercise preprod after the complete deployment handoff and writer assignment.
 
 **Evidence:** [Folder loop draft PR](https://github.com/lambdasistemi/singular/pull/113)
 
@@ -178,6 +196,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `fed44e954867d31c7f8f7ec286b0d48e973c87822dc79d10097f9c3a10fa160a`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `98f8bb805b4010da8842bc3a7ccf732bcb159f34080e24c9af81ace92b8fc7b3`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

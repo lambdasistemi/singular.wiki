@@ -3,9 +3,9 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:14:24.023Z",
+  "updatedAt": "2026-09-14T15:25:11.011Z",
   "operationalState": "running",
-  "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development can start; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
+  "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
     {
       "id": "management",
@@ -45,16 +45,39 @@
       },
       "owner": "Naming executable owner",
       "state": "in-progress",
-      "summary": "Issue #114 and draft PR #115 are open. Independent command work continues; connected Insert cancellation has a source-backed executable probe failure and awaits a separate repair proposal.",
+      "summary": "Issue #114 and draft PR #115 are open. Independent command work continues. A separate connected-cancellation repair owner has started; real register-then-cancel evidence remains outstanding.",
       "acceptance": "Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.",
       "next": "Implement the existing lifecycle command in parallel, then validate and land after its runtime dependencies.",
-      "dependencies": [],
+      "dependencies": [
+        "connected-cancellation"
+      ],
       "evidence": [
         {
           "label": "Naming command draft PR",
           "url": "https://github.com/lambdasistemi/singular/pull/115"
         }
       ]
+    },
+    {
+      "id": "connected-cancellation",
+      "group": "management",
+      "title": "Cancel a pending registration",
+      "persona": "a naming-registry user",
+      "want": "to cancel the pending claim created by registration and receive its committed refund",
+      "benefit": "I can withdraw before my registration is folded",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "unticketed",
+        "tickets": [],
+        "note": "Separate bounded repair owner has started issue intake. This restores the connected cancellation already required by #114."
+      },
+      "owner": "Connected cancellation repair owner",
+      "state": "in-progress",
+      "summary": "Two valid controls pass, but two compiled Aiken contexts reject connected Insert cancellation. A dedicated owner is reproducing and repairing the route; no node repair result is established.",
+      "acceptance": "The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.",
+      "next": "Bind the refund commitment and shared-source ownership, file the repair ticket and resolve any necessary exact model choice before affected implementation.",
+      "dependencies": [],
+      "evidence": []
     },
     {
       "id": "registration-deposit",
@@ -132,13 +155,18 @@
       },
       "owner": "Registry follower ticket owner",
       "state": "in-progress",
-      "summary": "The deployment prerequisite is merged. The follower owner is being dispatched from the verified main revision; no rebuild result is claimed.",
+      "summary": "The follower owner has started from the merged deployment interface and opened draft PR #116. Baseline checks pass; no rebuilt-mirror result is claimed.",
       "acceptance": "A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.",
       "next": "Implement the frozen follow/rebuild behavior and devnet check, then verify the preprod outcome after the registry handoff.",
       "dependencies": [
         "deployment"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "Follower draft PR",
+          "url": "https://github.com/lambdasistemi/singular/pull/116"
+        }
+      ]
     },
     {
       "id": "folder",
@@ -160,9 +188,9 @@
       },
       "owner": "Folder loop ticket owner",
       "state": "in-progress",
-      "summary": "The folder ticket has an open draft PR and implementation is underway. The root baseline passed; the adaptive devnet behavior has not yet been demonstrated.",
+      "summary": "The adaptive devnet run drained four batches and skipped the poisoned request; the missing-loop control failed the same drain assertion. The merged-interface candidate passes its folder test and root CI. Registration integration and shared-preprod acceptance remain in progress.",
       "acceptance": "The CI devnet test drains varied-size requests in multiple batches, ends at the mirror root and reports/skips one poisoned request; the runbook explains the folder and preprod uses fold-all.",
-      "next": "Continue implementation and the devnet failure control. Preprod execution waits for the on-chain milestone to hand over the deployed manifest and release the shared registry.",
+      "next": "Finish registration integration and current CI, then exercise preprod after the complete deployment handoff and writer assignment.",
       "dependencies": [],
       "evidence": [
         {
