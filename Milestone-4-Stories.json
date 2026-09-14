@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T16:09:53.193Z",
+  "updatedAt": "2026-09-14T16:14:58.637Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -45,9 +45,9 @@
       },
       "owner": "Naming executable owner",
       "state": "in-progress",
-      "summary": "PR #115 carries attach/inspect, maintenance/recovery and read-devnet evidence. Q-003 confirmed trie lookup is presence-only; the CLI now uses bounded root-verified candidate reconstruction for name assets, while final Active/Over semantics await accepted #110.",
+      "summary": "M1 #106 and #110 are now accepted on main at f558d0e and b4a36ea. PR #115 is integrating the accepted spelling-derived representative API and registry-bound policy; local adapter checks continue. Preprod remains held for the separate M1 handoff.",
       "acceptance": "Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.",
-      "next": "Run the authenticated candidate checks and integrate accepted dependency APIs without claiming raw values or adding indexer behavior.",
+      "next": "Finish the accepted-API integration and current checks, then consume accepted follower/folder/cancellation interfaces; wait for the verified preprod handoff.",
       "dependencies": [
         "connected-cancellation"
       ],
