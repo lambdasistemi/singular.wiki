@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T08:01:53.000Z",
+  "updatedAt": "2026-09-14T08:19:10.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1361,7 +1361,7 @@
       },
       "owner": "paolino (desk); Claude Opus 5 worker",
       "state": "in-progress",
-      "summary": "Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md.",
+      "summary": "Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md. Operator ruling 2026-09-14: external mode is first-class for the naming runners too; done when register, recovery and retirement rows complete on preprod with the joiner key.",
       "acceptance": "nix run .#li01 -- --node-socket … --network-magic 1 --wallet-skey … completes against a preprod node, or exits with the named funding diagnostic.",
       "next": "Draft PR feat/external-node-mode; done when li01 completes against the operator's preprod node.",
       "dependencies": [
@@ -1400,7 +1400,7 @@
     {
       "id": "m1-preprod-close",
       "group": "finish",
-      "title": "M1 closes on a recorded preprod run",
+      "title": "M1 closes on a recorded preprod run of the registry and the naming application",
       "persona": "a cardano-keri integrator",
       "want": "to register, resolve, recover and retire a key on preprod from the downloaded release",
       "benefit": "M1 is proven on the network I will use",
@@ -1417,8 +1417,8 @@
       },
       "owner": "paolino (desk); one worker per ticket",
       "state": "planned",
-      "summary": "Seed the registry on preprod with the joiner wallet; run register, recovery and retirement from the downloaded 0.4.x archive; run the conformance rows against the same node; record docs/preprod.md with tag, seed outRef, applied hashes, policy IDs and bootstrap transaction ids. Closes #18 and the milestone.",
-      "acceptance": "docs/preprod.md merged with the recorded values; every runner and conformance row exits 0 against preprod from the downloaded archive with no override.",
+      "summary": "Seed the registry on preprod with the joiner wallet and deploy the naming application with it; run register, recovery and retirement from the downloaded 0.4.x archive against preprod (claim, fold with the real representative, recover, retire, complete to Over), plus the conformance rows; record docs/preprod.md with tag, seed outRef, applied hashes for both blueprints, policy IDs and transaction ids. Operator ruling 2026-09-14: the naming demo must be a preprod demo. Closes #18 and the milestone.",
+      "acceptance": "docs/preprod.md merged with the recorded values; every naming runner and conformance row exits 0 against preprod from the downloaded archive with no override.",
       "next": "After #81 and #78; #71 may still be in flight.",
       "dependencies": [
         "t91-archive-replay",
