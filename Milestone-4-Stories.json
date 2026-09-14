@@ -165,7 +165,7 @@
       },
       "owner": "Registry follower ticket owner",
       "state": "in-progress",
-      "summary": "PR #116 has packaged follower and failure-control evidence; full E2E/CI is progressing. Preprod remains pending because the complete M1 manifest, mirror/chainpoint and explicit release handoff is not yet available.",
+      "summary": "PR #116 has packaged follower and failure-control evidence; full E2E/CI is progressing. Preprod remains pending because the complete on-chain manifest, mirror/chainpoint and explicit release handoff is not yet available.",
       "acceptance": "A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.",
       "next": "Finish current devnet/CI checks. After the verified M1 handoff, sequence the follower preprod run with #104 on the existing deployment.",
       "dependencies": [
