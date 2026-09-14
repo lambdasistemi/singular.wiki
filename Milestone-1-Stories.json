@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T07:44:19.000Z",
+  "updatedAt": "2026-09-14T08:01:53.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1305,8 +1305,8 @@
         ],
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
-      "owner": "paolino (desk); one worker per ticket",
-      "state": "planned",
+      "owner": "paolino (desk); GLM worker",
+      "state": "in-progress",
       "summary": "candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.",
       "acceptance": "From a fresh download of 0.4.1, verify-published-release.sh and all eight runners exit 0 with no environment variable. Closes #17.",
       "next": "First ticket of the finish order. Ships 0.4.1 together with the pipeline-tag chore.",
@@ -1332,10 +1332,10 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); one worker per ticket",
-      "state": "planned",
+      "state": "in-progress",
       "summary": "Resolved on the on-chain side already: Aiken merkle-patricia-forestry v2.0.0 ignored skip in its lone-Fork exclusion arm; haskell-mts was right (QuickCheck-verified, upstream vectors round-trip). Singular main vendors the v2.1.0 arm as a patch, shipped in v0.4.0 (state hash 3f627925…). Remaining for #81: row CS07 executed with a receipt in CI. Worker Astra (Codex gpt-6) is on it. Follow-up chore filed to replace the patch with upstream v2.1.0 after M1.",
       "acceptance": "The C-over-{A,B} fold from the CS07 finding is accepted on devnet; row CS07 has a receipt in CI; the Aiken library vectors pass in the Haskell prover.",
-      "next": "CS07 executed once on upstream v2.1.0 after #93 lands; then close #81.",
+      "next": "PR #94 executes CS07 on the v2.1.0 base; receipt in CI, then release and close.",
       "dependencies": [
         "t93-upstream-mpf"
       ],
@@ -1359,11 +1359,11 @@
         ],
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
-      "owner": "paolino (desk); one worker per ticket",
-      "state": "planned",
+      "owner": "paolino (desk); Claude Opus 5 worker",
+      "state": "in-progress",
       "summary": "Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md.",
       "acceptance": "nix run .#li01 -- --node-socket … --network-magic 1 --wallet-skey … completes against a preprod node, or exits with the named funding diagnostic.",
-      "next": "Parallel with #81 and #71. The deployment manifest moves to the preprod close story.",
+      "next": "Draft PR feat/external-node-mode; done when li01 completes against the operator's preprod node.",
       "dependencies": [
         "t91-archive-replay"
       ],
@@ -1447,12 +1447,17 @@
         "note": "One ticket, one PR, merged and released. Changes every applied script hash; the release that carries them is part of the ticket."
       },
       "owner": "paolino (desk); Astra (Codex gpt-6) after #81",
-      "state": "in-progress",
+      "state": "landed",
       "summary": "Aiken MPF v2.0.0 ignored skip in its lone-Fork exclusion arm; upstream v2.1.0 fixed it. Singular v0.4.0 carries that arm as a vendored patch. This ticket bumps to v2.1.0, deletes the patch and its guards, keeps the C-over-{A,B} regression vector, re-pins every applied identity and releases.",
       "acceptance": "aiken-check green with no vendored patch; lone_fork.tests.ak passes against upstream; identities re-pinned by the repository checks; the release replays from the downloaded archive.",
-      "next": "In progress now on Astra, ahead of the CS07 receipt: receipts bind to the blueprint hash.",
+      "next": "Released with the CS07 receipt (#94); the tag closes #93.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #95 replace the vendored MPF patch with upstream v2.1.0 (merged 2026-09-14 07:55Z)",
+          "url": "https://github.com/lambdasistemi/singular/pull/95"
+        }
+      ]
     },
     {
       "id": "t-rename-registry",
