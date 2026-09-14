@@ -3,7 +3,7 @@
   "title": "Writer tooling on any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T14:42:22.842Z",
+  "updatedAt": "2026-09-14T14:46:50.738Z",
   "operationalState": "running",
   "summary": "As a registry writer, I want to rebuild my mirror from the node and drain pending requests without guessing a batch limit. The folder loop is commissioned now. The registry follower waits for the persistent deployment interface to land. Neither new capability is delivered yet.",
   "groups": [
@@ -102,7 +102,7 @@
       "state": "in-progress",
       "summary": "The folder ticket has an open draft PR and implementation is underway. The root baseline passed; the adaptive devnet behavior has not yet been demonstrated.",
       "acceptance": "The CI devnet test drains varied-size requests in multiple batches, ends at the mirror root and reports/skips one poisoned request; the runbook explains the folder and preprod uses fold-all.",
-      "next": "Implement the runnable folder and its devnet failure control, then integrate the deployed manifest for the required preprod run.",
+      "next": "Continue implementation and the devnet failure control. Preprod execution waits for the on-chain milestone to hand over the deployed manifest and release the shared registry.",
       "dependencies": [],
       "evidence": [
         {
@@ -135,7 +135,7 @@
       },
       "owner": "Off-chain milestone owner",
       "state": "planned",
-      "summary": "The integrated preprod outcome has not been executed.",
+      "summary": "The integrated preprod outcome has not been executed. The shared registry remains with the on-chain milestone until its deployment handoff; independent devnet implementation continues.",
       "acceptance": "A fresh checkout with only the deployment manifest rebuilds the mirror from a preprod node and drains a queue of requests that cannot fit one transaction.",
       "next": "After both tools land, verify this connected journey and link the released runnable artifact.",
       "dependencies": [
