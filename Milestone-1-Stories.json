@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T08:20:46.000Z",
+  "updatedAt": "2026-09-14T08:27:45.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1337,14 +1337,23 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); one worker per ticket",
-      "state": "in-progress",
-      "summary": "Resolved on the on-chain side already: Aiken merkle-patricia-forestry v2.0.0 ignored skip in its lone-Fork exclusion arm; haskell-mts was right (QuickCheck-verified, upstream vectors round-trip). Singular main vendors the v2.1.0 arm as a patch, shipped in v0.4.0 (state hash 3f627925…). Remaining for #81: row CS07 executed with a receipt in CI. Worker Astra (Codex gpt-6) is on it. Follow-up chore filed to replace the patch with upstream v2.1.0 after M1.",
+      "state": "delivered",
+      "summary": "Resolved on the on-chain side already: Aiken merkle-patricia-forestry v2.0.0 ignored skip in its lone-Fork exclusion arm; haskell-mts was right (QuickCheck-verified, upstream vectors round-trip). Singular main vendors the v2.1.0 arm as a patch, shipped in v0.4.0 (state hash 3f627925…). Remaining for #81: row CS07 executed with a receipt in CI. Worker Astra (Codex gpt-6) is on it. Follow-up chore filed to replace the patch with upstream v2.1.0 after M1. CS07 executed on the v2.1.0 base with a CI receipt; released in v0.4.1; #81 closed.",
       "acceptance": "The C-over-{A,B} fold from the CS07 finding is accepted on devnet; row CS07 has a receipt in CI; the Aiken library vectors pass in the Haskell prover.",
-      "next": "PR #94 executes CS07 on the v2.1.0 base; receipt in CI, then release and close.",
+      "next": "Done.",
       "dependencies": [
         "t93-upstream-mpf"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #94 execute CS07 proof variants with devnet receipts (merged 2026-09-14 08:18Z)",
+          "url": "https://github.com/lambdasistemi/singular/pull/94"
+        },
+        {
+          "label": "Release v0.4.1 (upstream MPF v2.1.0, CS07 receipt; published bytes verified)",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.4.1"
+        }
+      ]
     },
     {
       "id": "t78-external-node",
@@ -1452,15 +1461,19 @@
         "note": "One ticket, one PR, merged and released. Changes every applied script hash; the release that carries them is part of the ticket."
       },
       "owner": "paolino (desk); Astra (Codex gpt-6) after #81",
-      "state": "landed",
+      "state": "delivered",
       "summary": "Aiken MPF v2.0.0 ignored skip in its lone-Fork exclusion arm; upstream v2.1.0 fixed it. Singular v0.4.0 carries that arm as a vendored patch. This ticket bumps to v2.1.0, deletes the patch and its guards, keeps the C-over-{A,B} regression vector, re-pins every applied identity and releases.",
       "acceptance": "aiken-check green with no vendored patch; lone_fork.tests.ak passes against upstream; identities re-pinned by the repository checks; the release replays from the downloaded archive.",
-      "next": "Released with the CS07 receipt (#94); the tag closes #93.",
+      "next": "Done. #93 closed.",
       "dependencies": [],
       "evidence": [
         {
           "label": "PR #95 replace the vendored MPF patch with upstream v2.1.0 (merged 2026-09-14 07:55Z)",
           "url": "https://github.com/lambdasistemi/singular/pull/95"
+        },
+        {
+          "label": "Release v0.4.1 (upstream MPF v2.1.0, CS07 receipt; published bytes verified)",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.4.1"
         }
       ]
     },

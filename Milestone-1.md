@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T08:20:46.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T08:27:45.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -55,11 +55,11 @@ gantt
     possible-factoring Reuse common MPFS code in a possible later milestone [standing] :milestone, possible-factoring, 2025-01-01, 0d
     section Finish M1 — one bar per ticket
     t91-archive-replay Release archive replays without a git checkout [review] :t91-archive-replay, 2025-01-01, 1d
-    t81-fork-absence Fork absence proofs are accepted on chain [in-progress] :active, t81-fork-absence, 2025-01-02, 1d
+    t81-fork-absence Fork absence proofs are accepted on chain [delivered] :done, t81-fork-absence, 2025-01-02, 1d
     t78-external-node External-node mode, joiner wallet and the onboarding runbook [in-progress] :active, t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [planned] :t71-consumer-rows, 2025-01-02, 1d
     m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application [planned] :m1-preprod-close, 2025-01-03, 1d
-    t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [landed] :done, t93-upstream-mpf, 2025-01-01, 1d
+    t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch [delivered] :done, t93-upstream-mpf, 2025-01-01, 1d
     t-rename-registry Rename the registry MPFS is a different product [review] :t-rename-registry, 2025-01-03, 1d
 ```
 
@@ -559,11 +559,11 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | review | paolino (desk); GLM worker |
-| [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | in-progress | paolino (desk); one worker per ticket |
+| [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | delivered | paolino (desk); one worker per ticket |
 | [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | in-progress | paolino (desk); Claude Opus 5 worker |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | planned | paolino (desk); one worker per ticket |
 | [m1-preprod-close M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
-| [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | landed | paolino (desk); Astra (Codex gpt-6) after #81 |
+| [t93-upstream-mpf Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf) | product | Ticketed — [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93) | delivered | paolino (desk); Astra (Codex gpt-6) after #81 |
 | [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | review | paolino (desk); Muse worker, parked for re-runs |
 
 ### t91-archive-replay
@@ -588,15 +588,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81).
 
-**Now — in-progress:** Resolved on the on-chain side already: Aiken merkle-patricia-forestry v2.0.0 ignored skip in its lone-Fork exclusion arm; haskell-mts was right (QuickCheck-verified, upstream vectors round-trip). Singular main vendors the v2.1.0 arm as a patch, shipped in v0.4.0 (state hash 3f627925…). Remaining for #81: row CS07 executed with a receipt in CI. Worker Astra (Codex gpt-6) is on it. Follow-up chore filed to replace the patch with upstream v2.1.0 after M1.
+**Now — delivered:** Resolved on the on-chain side already: Aiken merkle-patricia-forestry v2.0.0 ignored skip in its lone-Fork exclusion arm; haskell-mts was right (QuickCheck-verified, upstream vectors round-trip). Singular main vendors the v2.1.0 arm as a patch, shipped in v0.4.0 (state hash 3f627925…). Remaining for #81: row CS07 executed with a receipt in CI. Worker Astra (Codex gpt-6) is on it. Follow-up chore filed to replace the patch with upstream v2.1.0 after M1. CS07 executed on the v2.1.0 base with a CI receipt; released in v0.4.1; #81 closed.
 
 **Acceptance:** The C-over-{A,B} fold from the CS07 finding is accepted on devnet; row CS07 has a receipt in CI; the Aiken library vectors pass in the Haskell prover.
 
 **Dependencies:** [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf)
 
-**Next:** PR #94 executes CS07 on the v2.1.0 base; receipt in CI, then release and close.
+**Next:** Done.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [PR #94 execute CS07 proof variants with devnet receipts (merged 2026-09-14 08:18Z)](https://github.com/lambdasistemi/singular/pull/94), [Release v0.4.1 (upstream MPF v2.1.0, CS07 receipt; published bytes verified)](https://github.com/lambdasistemi/singular/releases/tag/v0.4.1)
 
 ### t78-external-node
 
@@ -652,15 +652,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Changes every applied script hash; the release that carries them is part of the ticket. [#93 Replace the vendored lone-Fork MPF patch with upstream v2.1.0](https://github.com/lambdasistemi/singular/issues/93).
 
-**Now — landed:** Aiken MPF v2.0.0 ignored skip in its lone-Fork exclusion arm; upstream v2.1.0 fixed it. Singular v0.4.0 carries that arm as a vendored patch. This ticket bumps to v2.1.0, deletes the patch and its guards, keeps the C-over-{A,B} regression vector, re-pins every applied identity and releases.
+**Now — delivered:** Aiken MPF v2.0.0 ignored skip in its lone-Fork exclusion arm; upstream v2.1.0 fixed it. Singular v0.4.0 carries that arm as a vendored patch. This ticket bumps to v2.1.0, deletes the patch and its guards, keeps the C-over-{A,B} regression vector, re-pins every applied identity and releases.
 
 **Acceptance:** aiken-check green with no vendored patch; lone_fork.tests.ak passes against upstream; identities re-pinned by the repository checks; the release replays from the downloaded archive.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Released with the CS07 receipt (#94); the tag closes #93.
+**Next:** Done. #93 closed.
 
-**Evidence:** [PR #95 replace the vendored MPF patch with upstream v2.1.0 (merged 2026-09-14 07:55Z)](https://github.com/lambdasistemi/singular/pull/95)
+**Evidence:** [PR #95 replace the vendored MPF patch with upstream v2.1.0 (merged 2026-09-14 07:55Z)](https://github.com/lambdasistemi/singular/pull/95), [Release v0.4.1 (upstream MPF v2.1.0, CS07 receipt; published bytes verified)](https://github.com/lambdasistemi/singular/releases/tag/v0.4.1)
 
 ### t-rename-registry
 
@@ -682,6 +682,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b075924c2928896049852aa19fb900688e398be360c205bfe1fe737409314bcf`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `73ef12cf90e152f0062ef36523d701feda1a3b66023ae33ad429fb2862bcbb2b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
