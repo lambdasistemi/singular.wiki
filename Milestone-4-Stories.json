@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:37:32.854Z",
+  "updatedAt": "2026-09-14T15:39:34.144Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -78,9 +78,9 @@
       },
       "owner": "Connected cancellation repair owner",
       "state": "in-progress",
-      "summary": "The source-bound refinement preserves existing signer rules and binds the exact request and refund, with maintenance and recovery limited to Active records as modeled. Implementation may proceed. Old deployed scripts cannot acquire the repair retroactively; no migration or deployment is authorized.",
+      "summary": "The repair must implement the distinct withdrawal approval required by the model, followed by cancellation of the connected claim/request pair to its committed refund. An Insert-only refusal is expected. Corrected artifacts and devnet work proceed; existing deployed scripts remain unrepaired.",
       "acceptance": "The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.",
-      "next": "Implement the mapped repair and real devnet checks, then resolve the existing-deployment gap before claiming the full management journey.",
+      "next": "Implement and verify the explicit approval-and-cancellation sequence, retaining refusal without withdrawal approval, then resolve the existing-deployment gap.",
       "dependencies": [],
       "evidence": [
         {
