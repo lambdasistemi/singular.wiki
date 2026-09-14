@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T08:27:45.000Z",
+  "updatedAt": "2026-09-14T08:31:27.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1374,14 +1374,19 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); Claude Opus 5 worker",
-      "state": "in-progress",
+      "state": "review",
       "summary": "Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md. Operator ruling 2026-09-14: external mode is first-class for the naming runners too; done when register, recovery and retirement rows complete on preprod with the joiner key.",
       "acceptance": "nix run .#li01 -- --node-socket … --network-magic 1 --wallet-skey … completes against a preprod node, or exits with the named funding diagnostic.",
       "next": "Draft PR feat/external-node-mode; done when li01 completes against the operator's preprod node.",
       "dependencies": [
         "t91-archive-replay"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #101 draft: external-node mode, joiner wallet, onboarding runbook (19 files)",
+          "url": "https://github.com/lambdasistemi/singular/pull/101"
+        }
+      ]
     },
     {
       "id": "t71-consumer-rows",
@@ -1438,7 +1443,8 @@
         "t91-archive-replay",
         "t81-fork-absence",
         "t78-external-node",
-        "t93-upstream-mpf"
+        "t93-upstream-mpf",
+        "t102-preprod-deployment"
       ],
       "evidence": []
     },
@@ -1511,6 +1517,34 @@
           "url": "https://github.com/lambdasistemi/singular/pull/100"
         }
       ]
+    },
+    {
+      "id": "t102-preprod-deployment",
+      "group": "finish",
+      "title": "One persistent preprod deployment: reference scripts and a canonical registry",
+      "persona": "a cardano-keri integrator",
+      "want": "the registry and the naming application deployed once on preprod, with runners that attach to that deployment",
+      "benefit": "the demo and cardano-keri use the same registry instance, not a throwaway booted per run",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#102 Attach the runners to a persistent preprod deployment",
+            "url": "https://github.com/lambdasistemi/singular/issues/102"
+          }
+        ],
+        "note": "One ticket, one PR. Today every runner publishes its own reference scripts and boots its own registry per run."
+      },
+      "owner": "paolino (desk); one worker after #78",
+      "state": "planned",
+      "summary": "A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot.",
+      "acceptance": "deploy run once on preprod; docs/preprod.md merged; register, recovery and retirement rows complete on preprod with --deployment and no fresh boot; verifier confirms node state.",
+      "next": "Starts when #78 (PR #101) merges. Last code ticket before the close.",
+      "dependencies": [
+        "t78-external-node"
+      ],
+      "evidence": []
     }
   ]
 }
