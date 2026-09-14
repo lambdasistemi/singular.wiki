@@ -3,9 +3,9 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:01:29.405Z",
+  "updatedAt": "2026-09-14T15:07:50.230Z",
   "operationalState": "running",
-  "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. A registration deposit is set at deployment and becomes refundable on Over. The command is being scoped against the existing lifecycle; the deposit refund destination remains an operator decision. The folder is in development and the follower awaits the deployment prerequisite.",
+  "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. A deployment-set registration deposit becomes refundable on Over to an address committed at registration. The first deposit ticket updates the executable Lean model in parallel with the naming command and folder work; protocol implementation follows separately.",
   "groups": [
     {
       "id": "management",
@@ -34,15 +34,20 @@
       "benefit": "I can inspect and manage my chosen registry from the terminal",
       "kind": "product",
       "tracking": {
-        "kind": "unticketed",
-        "tickets": [],
-        "note": "A dedicated owner is checking the existing APIs and preparing the delivery issue; it will preserve the frozen follower and folder acceptance."
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#114",
+            "url": "https://github.com/lambdasistemi/singular/issues/114"
+          }
+        ],
+        "note": "Dedicated installed management-command ticket. It consumes the merged deployment, representative, follower and folder interfaces; deposit implementation is a later separate ticket."
       },
       "owner": "Naming executable owner",
       "state": "in-progress",
-      "summary": "The user requested this artifact. A single owner is preparing the command map and implementation ticket; no executable is yet delivered.",
+      "summary": "Issue #114 is filed, labeled and assigned; the owner is bootstrapping its draft PR and standalone command. Shared files allow isolated additive declarations; final integration uses accepted sibling changes.",
       "acceptance": "Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.",
-      "next": "File the bounded implementation ticket from the existing APIs, then implement, test and release the command.",
+      "next": "Implement the existing lifecycle command in parallel, then validate and land after its runtime dependencies.",
       "dependencies": [],
       "evidence": []
     },
@@ -55,15 +60,15 @@
       "benefit": "holding names locks capital and makes squatting expensive",
       "kind": "product",
       "tracking": {
-        "kind": "decision",
+        "kind": "unticketed",
         "tickets": [],
-        "note": "Operator settled deposit rather than fee, refund on Over and amount as a deployment parameter. Refund destination must be settled before the separate protocol ticket is frozen."
+        "note": "Operator pricing choices are settled. A dedicated owner is filing the first model-only ticket; protocol and command integration follow in a separate implementation ticket."
       },
-      "owner": "Operator, with milestone desk recording the ruling",
-      "state": "decision",
-      "summary": "The deposit amount is a deployment parameter; refund is on Over. Refund destination remains unresolved. No new pricing administrator or existing deployment change has been authorized.",
+      "owner": "Deposit model owner",
+      "state": "in-progress",
+      "summary": "Deposit amount is a deployment parameter; refund is on Over to the address committed at registration. A model-only lane is starting in parallel; no ledger implementation or new deployment is claimed.",
       "acceptance": "The ruled deposit behavior is represented in Lean before implementation; real transaction checks enforce the configured deposit and its refund at Over, and the naming executable exposes the implemented deployment setting.",
-      "next": "Settle the refund destination, then commission the separate Lean-first protocol diff and command integration without widening existing ticket acceptance.",
+      "next": "Land the executable Lean model update, then commission the separate validator/builder/command implementation.",
       "dependencies": [],
       "evidence": []
     },
