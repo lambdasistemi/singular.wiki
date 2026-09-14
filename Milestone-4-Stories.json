@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:25:11.011Z",
+  "updatedAt": "2026-09-14T15:27:33.811Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -73,9 +73,9 @@
       },
       "owner": "Connected cancellation repair owner",
       "state": "in-progress",
-      "summary": "Two valid controls pass, but two compiled Aiken contexts reject connected Insert cancellation. A dedicated owner is reproducing and repairing the route; no node repair result is established.",
+      "summary": "Two valid controls pass, but two compiled Aiken contexts reject connected Insert cancellation. The repair owner is preparing a precise claim-to-request refund binding; representation changes await that design decision. Real devnet reproduction and issue intake continue.",
       "acceptance": "The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.",
-      "next": "Bind the refund commitment and shared-source ownership, file the repair ticket and resolve any necessary exact model choice before affected implementation.",
+      "next": "Preserve the exact request disposition and existing retraction rules; prepare the binding proposal for a model ruling, then repair and verify the connected route.",
       "dependencies": [],
       "evidence": []
     },
