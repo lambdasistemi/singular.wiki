@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T08:39:15.000Z",
+  "updatedAt": "2026-09-14T08:43:50.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -1407,10 +1407,10 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); one worker per ticket",
-      "state": "planned",
-      "summary": "CK01–CK05 in the conformance runner on the canonical authentication from #69; CL02 grows the Modify batch until the node refuses; CL03 records node, GHC, Aiken and blueprint identities.",
+      "state": "superseded",
+      "summary": "Closed 2026-09-14 by operator ruling. The five lookup rows are subsumed by the registry supply invariant: a key is active iff exactly one representative NFT exists for it, so the NFT in hand is the proof. The batch limit is not a number: a folder must loop and size batches by trial, filed in M2 as the folder tool. The environment record is written into docs/preprod.md at the close.",
       "acceptance": "conformance run CK01 CK02 CK03 CK04 CK05 CL02 CL03 exits 0 in CI; list shows no owned row uncovered except CS07 until #81 lands.",
-      "next": "Parallel with #81 and #78.",
+      "next": "Nothing in M1.",
       "dependencies": [
         "t91-archive-replay"
       ],
