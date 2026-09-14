@@ -1,0 +1,164 @@
+{
+  "schema": "milestone-stories/v1",
+  "title": "Writer tooling on any machine",
+  "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
+  "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
+  "updatedAt": "2026-09-14T14:37:43.133Z",
+  "operationalState": "running",
+  "summary": "As a registry writer, I want to rebuild my mirror from the node and drain pending requests without guessing a batch limit. The folder loop is commissioned now. The registry follower waits for the persistent deployment interface to land. Neither new capability is delivered yet.",
+  "groups": [
+    {
+      "id": "writer",
+      "title": "A writer on a second machine"
+    },
+    {
+      "id": "folding",
+      "title": "A permissionless folder"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery and operation"
+    }
+  ],
+  "stories": [
+    {
+      "id": "deployment",
+      "group": "writer",
+      "title": "Attach to a persistent registry",
+      "persona": "a registry writer",
+      "want": "a deployment manifest that identifies the existing registry",
+      "benefit": "I can attach to the same on-chain state",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "Persistent deployment PR #106",
+            "url": "https://github.com/lambdasistemi/singular/pull/106"
+          }
+        ],
+        "note": "External prerequisite owned by the on-chain milestone; not an additional ticket in this milestone."
+      },
+      "owner": "On-chain milestone owner",
+      "state": "in-progress",
+      "summary": "The persistent deployment PR is open; its manifest and copied mirror interface have not landed.",
+      "acceptance": "The persistent deployment PR is merged to main and exposes the manifest and mirror contract.",
+      "next": "Observe the merge before dispatching the follower.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "Open deployment PR",
+          "url": "https://github.com/lambdasistemi/singular/pull/106"
+        }
+      ]
+    },
+    {
+      "id": "follower",
+      "group": "writer",
+      "title": "Rebuild the trie from the node",
+      "persona": "a writer on a second machine",
+      "want": "to rebuild the trie with the manifest and node socket",
+      "benefit": "I can fold without obtaining another machine's mirror",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#107",
+            "url": "https://github.com/lambdasistemi/singular/issues/107"
+          }
+        ],
+        "note": "Includes deployment follow, root equality refusal, attach --rebuild and incremental replay from the last point."
+      },
+      "owner": "Registry follower ticket owner",
+      "state": "blocked",
+      "summary": "Blocked on the persistent deployment PR reaching main. The ticket brief is prepared; implementation has not been dispatched.",
+      "acceptance": "A fresh checkout with only the manifest rebuilds from a preprod node and folds successfully; the devnet deletion-and-rebuild test runs in CI; onboarding uses follow.",
+      "next": "Dispatch after the deployment merge, then implement and release the frozen ticket.",
+      "dependencies": [
+        "deployment"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "folder",
+      "group": "folding",
+      "title": "Drain a queue in measured batches",
+      "persona": "a permissionless folder",
+      "want": "to drain pending requests using batches sized by node evaluation",
+      "benefit": "I need neither a fixed batch limit nor manual retries",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#104",
+            "url": "https://github.com/lambdasistemi/singular/issues/104"
+          }
+        ],
+        "note": "Includes deterministic ordering, halving on size or execution-unit refusal, confirmation, fresh proofs, poisoned-request reporting and batch narration; supersedes the closed batch-limit story in #71."
+      },
+      "owner": "Folder loop ticket owner",
+      "state": "in-progress",
+      "summary": "One Codex lane has been commissioned. No candidate or execution result is claimed. Implementation is independent of the deployment prerequisite.",
+      "acceptance": "The CI devnet test drains varied-size requests in multiple batches, ends at the mirror root and reports/skips one poisoned request; the runbook explains the folder and preprod uses fold-all.",
+      "next": "Implement the runnable folder and its devnet failure control, then integrate the deployed manifest for the required preprod run.",
+      "dependencies": [],
+      "evidence": []
+    },
+    {
+      "id": "journey",
+      "group": "delivery",
+      "title": "Rebuild and drain from a fresh checkout",
+      "persona": "a new registry writer",
+      "want": "to rebuild from a manifest and drain a queue larger than one transaction",
+      "benefit": "I can operate the registry from any machine",
+      "kind": "outcome",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#107",
+            "url": "https://github.com/lambdasistemi/singular/issues/107"
+          },
+          {
+            "label": "#104",
+            "url": "https://github.com/lambdasistemi/singular/issues/104"
+          }
+        ],
+        "note": "Combined milestone outcome; neither ticket alone establishes this complete journey."
+      },
+      "owner": "Off-chain milestone owner",
+      "state": "planned",
+      "summary": "The integrated preprod outcome has not been executed.",
+      "acceptance": "A fresh checkout with only the deployment manifest rebuilds the mirror from a preprod node and drains a queue of requests that cannot fit one transaction.",
+      "next": "After both tools land, verify this connected journey and link the released runnable artifact.",
+      "dependencies": [
+        "follower",
+        "folder"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "maintenance",
+      "group": "delivery",
+      "title": "Keep the product map and recovery record current",
+      "persona": "an operator",
+      "want": "current evidence and recoverable ownership",
+      "benefit": "I can see delivery gaps and resume interrupted work",
+      "kind": "operation",
+      "tracking": {
+        "kind": "standing",
+        "tickets": [],
+        "note": "Milestone owner obligation; no implementation ticket is needed."
+      },
+      "owner": "Off-chain milestone owner",
+      "state": "standing",
+      "summary": "The desk maintains this story register and a separate recovery ledger.",
+      "acceptance": "Every landing and desk sweep reconciles ticket evidence, contracts and dependencies and publishes the generated page.",
+      "next": "Update both records when product state changes.",
+      "dependencies": [],
+      "evidence": []
+    }
+  ]
+}
