@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T08:51:00.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T09:49:38.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -43,7 +43,7 @@ gantt
     permissionless-fold-repair Fold valid requests and restrict pending retraction [delivered] :done, permissionless-fold-repair, 2025-01-02, 1d
     section Assurance and reproducibility stories
     generic-proof Coordinate foundational proof work [delivered] :done, generic-proof, 2025-01-01, 1d
-    reproducible-onchain Reproduce and independently accept the on-chain artifact [landed] :done, reproducible-onchain, 2025-01-13, 1d
+    reproducible-onchain Reproduce and independently accept the on-chain artifact [delivered] :done, reproducible-onchain, 2025-01-13, 1d
     scope-custody Maintain honest acceptance boundaries [standing] :milestone, scope-custody, 2025-01-01, 0d
     mpfs-source-baseline Obtain the copied source baseline [landed] :done, mpfs-source-baseline, 2025-01-01, 1d
     lean-acceptance Match every Lean theorem to executable acceptance [superseded] :lean-acceptance, 2025-01-02, 1d
@@ -54,7 +54,7 @@ gantt
     scalus-feasibility Deferred Scalus experiment outside this milestone [blocked] :crit, scalus-feasibility, 2025-01-01, 1d
     possible-factoring Reuse common MPFS code in a possible later milestone [standing] :milestone, possible-factoring, 2025-01-01, 0d
     section Finish M1 — one bar per ticket
-    t91-archive-replay Release archive replays without a git checkout [landed] :done, t91-archive-replay, 2025-01-01, 1d
+    t91-archive-replay Release archive replays without a git checkout [delivered] :done, t91-archive-replay, 2025-01-01, 1d
     t81-fork-absence Fork absence proofs are accepted on chain [delivered] :done, t81-fork-absence, 2025-01-02, 1d
     t78-external-node External-node mode, joiner wallet and the onboarding runbook [landed] :done, t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [superseded] :t71-consumer-rows, 2025-01-02, 1d
@@ -392,7 +392,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [generic-proof Coordinate foundational proof work](#generic-proof) | enabler | Ticketed — [#15](https://github.com/lambdasistemi/singular/issues/15), [#10 existing operator-owned foundation](https://github.com/lambdasistemi/singular/issues/10), [#24](https://github.com/lambdasistemi/singular/issues/24) | delivered | paolino, existing operator-owned issue10 |
-| [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81), [#87](https://github.com/lambdasistemi/singular/issues/87) | landed | Epic #18 owner (Claude Opus) with epic #17 artifact producer |
+| [reproducible-onchain Reproduce and independently accept the on-chain artifact](#reproducible-onchain) | outcome | Ticketed — [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81), [#87](https://github.com/lambdasistemi/singular/issues/87) | delivered | Epic #18 owner (Claude Opus) with epic #17 artifact producer |
 | [scope-custody Maintain honest acceptance boundaries](#scope-custody) | operation | Standing obligation | standing | Singular milestone owner |
 | [mpfs-source-baseline Obtain the copied source baseline](#mpfs-source-baseline) | enabler | Ticketed — [#16](https://github.com/lambdasistemi/singular/issues/16), [#19](https://github.com/lambdasistemi/singular/issues/19), [#31](https://github.com/lambdasistemi/singular/issues/31), [#34](https://github.com/lambdasistemi/singular/issues/34), [#37](https://github.com/lambdasistemi/singular/issues/37), [#39](https://github.com/lambdasistemi/singular/issues/39), [#41](https://github.com/lambdasistemi/singular/issues/41), [#43](https://github.com/lambdasistemi/singular/issues/43), [#79](https://github.com/lambdasistemi/singular/issues/79) | landed | Epic #16 retired; epic #17 owns local conformance repairs |
 | [lean-acceptance Match every Lean theorem to executable acceptance](#lean-acceptance) | enabler | Ticketed — [#80](https://github.com/lambdasistemi/singular/issues/80), [#87](https://github.com/lambdasistemi/singular/issues/87) | superseded | Epic #18 owner (Claude Opus) |
@@ -420,15 +420,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. The new packaging repair is unticketed within epic17 acceptance; epic17 owns the two assembly/checking files temporarily and integrates the fix. [#18](https://github.com/lambdasistemi/singular/issues/18), [#17](https://github.com/lambdasistemi/singular/issues/17), [#68](https://github.com/lambdasistemi/singular/issues/68), [#70](https://github.com/lambdasistemi/singular/issues/70), [#71](https://github.com/lambdasistemi/singular/issues/71), [#78](https://github.com/lambdasistemi/singular/issues/78), [#80](https://github.com/lambdasistemi/singular/issues/80), [#81](https://github.com/lambdasistemi/singular/issues/81), [#87](https://github.com/lambdasistemi/singular/issues/87).
 
-**Now — landed:** v0.4.0 is pipeline-built, its downloaded archive verifies against the published checksums and identities, and all eight runners exit 0 from it. One defect remains: register-rows resolves the candidate revision with git and needs a CANDIDATE_SHA override outside a checkout (#91). Independent acceptance ceremony is dropped by the 2026-09-13 product-first re-scope.
+**Now — delivered:** Delivered: v0.5.0 is pipeline-built, verifies against its published checksums and identities, and every runner replays from the downloaded archive with no environment override (register-rows reads RELEASE-COMMIT). #17 closed 2026-09-14.
 
 **Acceptance:** Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration. M1 acceptance and integrated release additionally require #87 compiled Aiken invariant validation with no unresolved required debt.
 
 **Dependencies:** [consumer-conformance: Use Singular from cardano-keri](#consumer-conformance); [permanent-over: Distinguish pending retirement from permanent Over](#permanent-over); [generic-proof: Coordinate foundational proof work](#generic-proof); [compiled-invariants: Validate the released Aiken programs against Lean invariants](#compiled-invariants)
 
-**Next:** 0.4.2 no-override replay pending; then delivered.
+**Next:** Done.
 
-**Evidence:** [Release v0.4.0 (pipeline-built, downloaded archive verified, all runners exit 0)](https://github.com/lambdasistemi/singular/releases/tag/v0.4.0), [Issue #91 archive replay defect (register-rows needs a git checkout)](https://github.com/lambdasistemi/singular/issues/91)
+**Evidence:** [Release v0.4.0 (pipeline-built, downloaded archive verified, all runners exit 0)](https://github.com/lambdasistemi/singular/releases/tag/v0.4.0), [Issue #91 archive replay defect (register-rows needs a git checkout)](https://github.com/lambdasistemi/singular/issues/91), [Release v0.5.0 — replays clean from the downloaded archive, all seven runners exit 0, no override](https://github.com/lambdasistemi/singular/releases/tag/v0.5.0)
 
 ### scope-custody
 
@@ -559,7 +559,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | landed | paolino (desk); GLM worker |
+| [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | delivered | paolino (desk); GLM worker |
 | [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | delivered | paolino (desk); one worker per ticket |
 | [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | landed | paolino (desk); Claude Opus 5 worker |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | superseded | paolino (desk); one worker per ticket |
@@ -574,15 +574,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91).
 
-**Now — landed:** candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.
+**Now — delivered:** candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.
 
 **Acceptance:** From a fresh download of 0.4.1, verify-published-release.sh and all eight runners exit 0 with no environment variable. Closes #17.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Release 0.4.2, then a no-override replay from the download closes #91 and #17. GLM is on it.
+**Next:** Done. #91 and #17 closed.
 
-**Evidence:** [PR #99 carry RELEASE-COMMIT so the archive replays without a checkout (merged 2026-09-14 08:38Z, 88fe3d2)](https://github.com/lambdasistemi/singular/pull/99)
+**Evidence:** [PR #99 carry RELEASE-COMMIT so the archive replays without a checkout (merged 2026-09-14 08:38Z, 88fe3d2)](https://github.com/lambdasistemi/singular/pull/99), [Release v0.5.0 — replays clean from the downloaded archive, all seven runners exit 0, no override](https://github.com/lambdasistemi/singular/releases/tag/v0.5.0)
 
 ### t81-fork-absence
 
@@ -612,9 +612,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay)
 
-**Next:** Released with the next tag; delivered when li01 and the naming runners complete against the operator's preprod node.
+**Next:** In v0.5.0. Delivered when the naming runners complete against the operator's preprod node (with #102).
 
-**Evidence:** [PR #101 external-node mode, joiner wallet and the onboarding runbook (merged 2026-09-14 08:49Z, dd88246)](https://github.com/lambdasistemi/singular/pull/101)
+**Evidence:** [PR #101 external-node mode, joiner wallet and the onboarding runbook (merged 2026-09-14 08:49Z, dd88246)](https://github.com/lambdasistemi/singular/pull/101), [Release v0.5.0 — replays clean from the downloaded archive, all seven runners exit 0, no override](https://github.com/lambdasistemi/singular/releases/tag/v0.5.0)
 
 ### t71-consumer-rows
 
@@ -700,6 +700,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5310bdf5c78a3572a43a2c58de53338ee75c788141b9d9572d20c7dd0e84cb68`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0e038519a233029dea07ec691925eaccf7229dcb9ba1fd4d1040a692b4a796e2`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T08:51:00.000Z",
+  "updatedAt": "2026-09-14T09:49:38.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The \"Finish M1\" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone \"M1 assurance\" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.",
   "groups": [
@@ -684,10 +684,10 @@
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey. The new packaging repair is unticketed within epic17 acceptance; epic17 owns the two assembly/checking files temporarily and integrates the fix."
       },
       "owner": "Epic #18 owner (Claude Opus) with epic #17 artifact producer",
-      "state": "landed",
-      "summary": "v0.4.0 is pipeline-built, its downloaded archive verifies against the published checksums and identities, and all eight runners exit 0 from it. One defect remains: register-rows resolves the candidate revision with git and needs a CANDIDATE_SHA override outside a checkout (#91). Independent acceptance ceremony is dropped by the 2026-09-13 product-first re-scope.",
+      "state": "delivered",
+      "summary": "Delivered: v0.5.0 is pipeline-built, verifies against its published checksums and identities, and every runner replays from the downloaded archive with no environment override (register-rows reads RELEASE-COMMIT). #17 closed 2026-09-14.",
       "acceptance": "Publish reproducible on-chain artifacts through an explicit usable CI/release path; bind exact candidate, commands and measured resource limits; independent outcome review covers consumer compatibility and naming negative cases. Test-only transaction fixtures are verification support. Browser/model simulation is illustrative only. No release or implementation is claimed by setup. Epic release obligation: the consolidated, installable on-chain release with exact cardano-keri consumer-contract bindings, reproducible conformance fixtures, the bounded naming journey, measured limits and independent outcome-review evidence. A cardano-keri integrator obtains the release and reproduces the exact agreed consumer transaction shapes and rejection cases, plus the complete bounded naming contract demonstration, from its published commands and artifacts. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration. M1 acceptance and integrated release additionally require #87 compiled Aiken invariant validation with no unresolved required debt.",
-      "next": "0.4.2 no-override replay pending; then delivered.",
+      "next": "Done.",
       "dependencies": [
         "consumer-conformance",
         "permanent-over",
@@ -702,6 +702,10 @@
         {
           "label": "Issue #91 archive replay defect (register-rows needs a git checkout)",
           "url": "https://github.com/lambdasistemi/singular/issues/91"
+        },
+        {
+          "label": "Release v0.5.0 — replays clean from the downloaded archive, all seven runners exit 0, no override",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.5.0"
         }
       ]
     },
@@ -1311,15 +1315,19 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); GLM worker",
-      "state": "landed",
+      "state": "delivered",
       "summary": "candidateFromRepo in offchain/journey/register/Main.hs shells out to git rev-parse; the archive is not a checkout. Fix: read a RELEASE-COMMIT file written into the archive by nix/release.nix, after CANDIDATE_SHA and git.",
       "acceptance": "From a fresh download of 0.4.1, verify-published-release.sh and all eight runners exit 0 with no environment variable. Closes #17.",
-      "next": "Release 0.4.2, then a no-override replay from the download closes #91 and #17. GLM is on it.",
+      "next": "Done. #91 and #17 closed.",
       "dependencies": [],
       "evidence": [
         {
           "label": "PR #99 carry RELEASE-COMMIT so the archive replays without a checkout (merged 2026-09-14 08:38Z, 88fe3d2)",
           "url": "https://github.com/lambdasistemi/singular/pull/99"
+        },
+        {
+          "label": "Release v0.5.0 — replays clean from the downloaded archive, all seven runners exit 0, no override",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.5.0"
         }
       ]
     },
@@ -1382,7 +1390,7 @@
       "state": "landed",
       "summary": "Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md. Operator ruling 2026-09-14: external mode is first-class for the naming runners too; done when register, recovery and retirement rows complete on preprod with the joiner key.",
       "acceptance": "nix run .#li01 -- --node-socket … --network-magic 1 --wallet-skey … completes against a preprod node, or exits with the named funding diagnostic.",
-      "next": "Released with the next tag; delivered when li01 and the naming runners complete against the operator's preprod node.",
+      "next": "In v0.5.0. Delivered when the naming runners complete against the operator's preprod node (with #102).",
       "dependencies": [
         "t91-archive-replay"
       ],
@@ -1390,6 +1398,10 @@
         {
           "label": "PR #101 external-node mode, joiner wallet and the onboarding runbook (merged 2026-09-14 08:49Z, dd88246)",
           "url": "https://github.com/lambdasistemi/singular/pull/101"
+        },
+        {
+          "label": "Release v0.5.0 — replays clean from the downloaded archive, all seven runners exit 0, no override",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.5.0"
         }
       ]
     },
