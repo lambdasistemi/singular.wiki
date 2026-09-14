@@ -1,6 +1,6 @@
 # Manage a naming registry from any machine
 
-Last reconciled: **2026-09-14T15:27:33.811Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
+Last reconciled: **2026-09-14T15:33:33.571Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
 
 As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.
 
@@ -41,7 +41,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [naming-command Manage the registry through one command](#naming-command) | product | Ticketed — [#114](https://github.com/lambdasistemi/singular/issues/114) | in-progress | Naming executable owner |
-| [connected-cancellation Cancel a pending registration](#connected-cancellation) | enabler | Unticketed work | in-progress | Connected cancellation repair owner |
+| [connected-cancellation Cancel a pending registration](#connected-cancellation) | enabler | Ticketed — [#117](https://github.com/lambdasistemi/singular/issues/117) | in-progress | Connected cancellation repair owner |
 | [registration-deposit Lock a deposit while a name is held](#registration-deposit) | product | Unticketed work | blocked | Deposit model owner |
 
 ### naming-command
@@ -64,9 +64,9 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a naming-registry user, I want to cancel the pending claim created by registration and receive its committed refund, so that I can withdraw before my registration is folded.**
 
-**Tracking:** Unticketed work. Separate bounded repair owner has started issue intake. This restores the connected cancellation already required by #114.
+**Tracking:** Ticketed. Separate repair restores the connected cancellation already required by #114. Model choice and exact native-request binding are pending. [#117](https://github.com/lambdasistemi/singular/issues/117).
 
-**Now — in-progress:** Two valid controls pass, but two compiled Aiken contexts reject connected Insert cancellation. The repair owner is preparing a precise claim-to-request refund binding; representation changes await that design decision. Real devnet reproduction and issue intake continue.
+**Now — in-progress:** Issue #117 and draft PR #118 are open. The proposed atomic registration fixes the refund and connects the two outputs. The model choice and native-script authentication remain unresolved; reproduction and analysis continue, implementation is held.
 
 **Acceptance:** The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.
 
@@ -74,7 +74,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Next:** Preserve the exact request disposition and existing retraction rules; prepare the binding proposal for a model ruling, then repair and verify the connected route.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [Cancellation repair draft PR](https://github.com/lambdasistemi/singular/pull/118)
 
 ### registration-deposit
 
@@ -143,13 +143,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Includes deterministic ordering, halving on size or execution-unit refusal, confirmation, fresh proofs, poisoned-request reporting and batch narration; supersedes the closed batch-limit story in #71. [#104](https://github.com/lambdasistemi/singular/issues/104).
 
-**Now — in-progress:** The adaptive devnet run drained four batches and skipped the poisoned request; the missing-loop control failed the same drain assertion. The merged-interface candidate passes its folder test and root CI. Registration integration and shared-preprod acceptance remain in progress.
+**Now — in-progress:** Adaptive folding, connected registration and attached-mirror devnet runs pass. Retirement CI exposed an error-rendering regression that hides refusal attribution. The desk has authorized one localized compatibility repair, retaining the strict retirement checks.
 
 **Acceptance:** The CI devnet test drains varied-size requests in multiple batches, ends at the mirror root and reports/skips one poisoned request; the runbook explains the folder and preprod uses fold-all.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Finish registration integration and current CI, then exercise preprod after the complete deployment handoff and writer assignment.
+**Next:** Repair error rendering and run the retirement and adaptive controls plus current-head CI; preprod still awaits the complete deployment handoff and writer assignment.
 
 **Evidence:** [Folder loop draft PR](https://github.com/lambdasistemi/singular/pull/113)
 
@@ -196,6 +196,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `d272442509ade276244a73b4d766ace8021a926adf7d046739b1432becbe0981`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `767d57b0b0aca891c545be7621a3bec2372924755bce4abff59b6785125de7f4`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

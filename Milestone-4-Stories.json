@@ -3,7 +3,7 @@
   "title": "Manage a naming registry from any machine",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/4",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-4",
-  "updatedAt": "2026-09-14T15:27:33.811Z",
+  "updatedAt": "2026-09-14T15:33:33.571Z",
   "operationalState": "running",
   "summary": "As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. The deployment interface has landed and follower development is underway; the folder and naming command are in progress. A deployment-set deposit is refundable on Over to an address committed at registration. Its model-only ticket awaits the pending-claim lock-point ruling.",
   "groups": [
@@ -67,17 +67,27 @@
       "benefit": "I can withdraw before my registration is folded",
       "kind": "enabler",
       "tracking": {
-        "kind": "unticketed",
-        "tickets": [],
-        "note": "Separate bounded repair owner has started issue intake. This restores the connected cancellation already required by #114."
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#117",
+            "url": "https://github.com/lambdasistemi/singular/issues/117"
+          }
+        ],
+        "note": "Separate repair restores the connected cancellation already required by #114. Model choice and exact native-request binding are pending."
       },
       "owner": "Connected cancellation repair owner",
       "state": "in-progress",
-      "summary": "Two valid controls pass, but two compiled Aiken contexts reject connected Insert cancellation. The repair owner is preparing a precise claim-to-request refund binding; representation changes await that design decision. Real devnet reproduction and issue intake continue.",
+      "summary": "Issue #117 and draft PR #118 are open. The proposed atomic registration fixes the refund and connects the two outputs. The model choice and native-script authentication remain unresolved; reproduction and analysis continue, implementation is held.",
       "acceptance": "The production builder cancels a real pending registration on devnet, consumes its claim and approval and returns the committed refund, with corresponding refusal controls and successful fold preserved.",
       "next": "Preserve the exact request disposition and existing retraction rules; prepare the binding proposal for a model ruling, then repair and verify the connected route.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "Cancellation repair draft PR",
+          "url": "https://github.com/lambdasistemi/singular/pull/118"
+        }
+      ]
     },
     {
       "id": "registration-deposit",
@@ -188,9 +198,9 @@
       },
       "owner": "Folder loop ticket owner",
       "state": "in-progress",
-      "summary": "The adaptive devnet run drained four batches and skipped the poisoned request; the missing-loop control failed the same drain assertion. The merged-interface candidate passes its folder test and root CI. Registration integration and shared-preprod acceptance remain in progress.",
+      "summary": "Adaptive folding, connected registration and attached-mirror devnet runs pass. Retirement CI exposed an error-rendering regression that hides refusal attribution. The desk has authorized one localized compatibility repair, retaining the strict retirement checks.",
       "acceptance": "The CI devnet test drains varied-size requests in multiple batches, ends at the mirror root and reports/skips one poisoned request; the runbook explains the folder and preprod uses fold-all.",
-      "next": "Finish registration integration and current CI, then exercise preprod after the complete deployment handoff and writer assignment.",
+      "next": "Repair error rendering and run the retirement and adaptive controls plus current-head CI; preprod still awaits the complete deployment handoff and writer assignment.",
       "dependencies": [],
       "evidence": [
         {
