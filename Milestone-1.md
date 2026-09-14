@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T07:21:02.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T07:29:39.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 Re-scoped on 2026-09-13 to product first. v0.4.0 is released by the pipeline and replays from the downloaded archive (one override defect, #91). The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet. M1 now closes on a recorded preprod run. The "Finish M1" group has one bar per remaining ticket, in order: #91, then #81 / #78 / #71 in parallel, then the preprod close. Assurance work (#87 Blaster, #80 Lean coverage, #92 census) moved to milestone "M1 assurance" and gates nothing here. Epic lanes are retired; tickets run flat from the desk, one PR each.
 
@@ -55,7 +55,7 @@ gantt
     possible-factoring Reuse common MPFS code in a possible later milestone [standing] :milestone, possible-factoring, 2025-01-01, 0d
     section Finish M1 — one bar per ticket
     t91-archive-replay Release archive replays without a git checkout [planned] :t91-archive-replay, 2025-01-01, 1d
-    t81-fork-absence Fork absence proofs are accepted on chain [decision] :crit, t81-fork-absence, 2025-01-02, 1d
+    t81-fork-absence Fork absence proofs are accepted on chain [in-progress] :active, t81-fork-absence, 2025-01-02, 1d
     t78-external-node External-node mode, joiner wallet and the onboarding runbook [planned] :t78-external-node, 2025-01-02, 1d
     t71-consumer-rows Consumer resolution rows and measured limits [planned] :t71-consumer-rows, 2025-01-02, 1d
     m1-preprod-close M1 closes on a recorded preprod run [planned] :m1-preprod-close, 2025-01-03, 1d
@@ -557,7 +557,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [t91-archive-replay Release archive replays without a git checkout](#t91-archive-replay) | product | Ticketed — [#91 Release archive replays without a git checkout](https://github.com/lambdasistemi/singular/issues/91) | planned | paolino (desk); one worker per ticket |
-| [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | decision | paolino (desk); one worker per ticket |
+| [t81-fork-absence Fork absence proofs are accepted on chain](#t81-fork-absence) | product | Ticketed — [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81) | in-progress | paolino (desk); one worker per ticket |
 | [t78-external-node External-node mode, joiner wallet and the onboarding runbook](#t78-external-node) | product | Ticketed — [#78 External-node mode, joiner wallet and the onboarding runbook](https://github.com/lambdasistemi/singular/issues/78) | planned | paolino (desk); one worker per ticket |
 | [t71-consumer-rows Consumer resolution rows and measured limits](#t71-consumer-rows) | product | Ticketed — [#71 Consumer resolution rows and measured limits](https://github.com/lambdasistemi/singular/issues/71) | planned | paolino (desk); one worker per ticket |
 | [m1-preprod-close M1 closes on a recorded preprod run](#m1-preprod-close) | product | Ticketed — [#18 M1 closes on a recorded preprod run](https://github.com/lambdasistemi/singular/issues/18) | planned | paolino (desk); one worker per ticket |
@@ -584,13 +584,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. One ticket, one PR, merged and released. Progress is this row's state. [#81 Fork absence proofs are accepted on chain](https://github.com/lambdasistemi/singular/issues/81).
 
-**Now — decision:** Only one proof shape diverges between haskell-mts and the compiled Aiken library: an absence proof whose root step is a lone Fork with a single sub-branch sibling. mts verifies it; Aiken excluding() refuses it. Inclusion Forks are accepted. Decision owner: paolino — which side is authoritative. Recommended: the Aiken library; repair haskell-mts trie compression to match, with the Aiken vectors as Haskell golden tests, then bump the pin.
+**Now — in-progress:** Resolved on the on-chain side already: Aiken merkle-patricia-forestry v2.0.0 ignored skip in its lone-Fork exclusion arm; haskell-mts was right (QuickCheck-verified, upstream vectors round-trip). Singular main vendors the v2.1.0 arm as a patch, shipped in v0.4.0 (state hash 3f627925…). Remaining for #81: row CS07 executed with a receipt in CI. Worker Astra (Codex gpt-6) is on it. Follow-up chore filed to replace the patch with upstream v2.1.0 after M1.
 
 **Acceptance:** The C-over-{A,B} fold from the CS07 finding is accepted on devnet; row CS07 has a receipt in CI; the Aiken library vectors pass in the Haskell prover.
 
 **Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay)
 
-**Next:** Rule the authority, then one PR in haskell-mts and one pin bump in singular. Hard prerequisite of the preprod run.
+**Next:** CS07 receipt in CI, then close #81.
 
 **Evidence:** No completion evidence claimed.
 
@@ -646,6 +646,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `e7930a4f4c2f3d3ae52bf8394eab7c42503787b594c5c29a3be1baa5625e968e`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8e5e6c8ff843f5f9e5edd8d467a2a61d2e23cc83f28d2b09964a02809e619334`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
