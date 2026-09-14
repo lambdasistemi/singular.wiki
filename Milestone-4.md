@@ -1,8 +1,8 @@
-# Writer tooling on any machine
+# Manage a naming registry from any machine
 
-Last reconciled: **2026-09-14T14:50:58.116Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
+Last reconciled: **2026-09-14T15:01:29.405Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/4).
 
-As a registry writer, I want to rebuild my mirror from the node and drain pending requests without guessing a batch limit. The folder loop is commissioned now. The registry follower waits for the persistent deployment interface to land. Neither new capability is delivered yet.
+As a naming-registry user, I want one installable command to manage names, rebuild the mirror from a node and drain pending requests. A registration deposit is set at deployment and becomes refundable on Over. The command is being scoped against the existing lifecycle; the deposit refund destination remains an operator decision. The folder is in development and the follower awaits the deployment prerequisite.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -15,11 +15,14 @@ Labels report delivery state; only in-progress rows use active colouring.
 ```mermaid
 %%{init: {"gantt": {"leftPadding": 380, "sectionFontSize": 12, "fontSize": 12}}}%%
 gantt
-    title Writer tooling on any machine - dependency stages
+    title Manage a naming registry from any machine - dependency stages
     dateFormat YYYY-MM-DD
     axisFormat Stage %j
     tickInterval 1day
     todayMarker off
+    section Manage names with one executable
+    naming-command Manage the registry through one command [in-progress] :active, naming-command, 2025-01-01, 1d
+    registration-deposit Lock a deposit while a name is held [decision] :crit, registration-deposit, 2025-01-01, 1d
     section A writer on a second machine
     deployment Attach to a persistent registry [in-progress] :active, deployment, 2025-01-01, 1d
     follower Rebuild the trie from the node [blocked] :crit, follower, 2025-01-02, 1d
@@ -31,6 +34,45 @@ gantt
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
+
+## Manage names with one executable
+
+| Story | Kind | Tracking | State | Owner |
+|---|---|---|---|---|
+| [naming-command Manage the registry through one command](#naming-command) | product | Unticketed work | in-progress | Naming executable owner |
+| [registration-deposit Lock a deposit while a name is held](#registration-deposit) | product | Decision | decision | Operator, with milestone desk recording the ruling |
+
+### naming-command
+
+**As a naming-registry user, I want an installable singular-naming executable exposing the existing naming operations individually, so that I can inspect and manage my chosen registry from the terminal.**
+
+**Tracking:** Unticketed work. A dedicated owner is checking the existing APIs and preparing the delivery issue; it will preserve the frozen follower and folder acceptance.
+
+**Now — in-progress:** The user requested this artifact. A single owner is preparing the command map and implementation ticket; no executable is yet delivered.
+
+**Acceptance:** Install the released executable, select a deployment and invoke supported naming actions with user-chosen values through the same command exercised on devnet. Integrate follower and folder commands after their tickets land.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** File the bounded implementation ticket from the existing APIs, then implement, test and release the command.
+
+**Evidence:** No completion evidence claimed.
+
+### registration-deposit
+
+**As a registry deployer, I want to set a registration deposit at deployment that becomes refundable on Over, so that holding names locks capital and makes squatting expensive.**
+
+**Tracking:** Decision. Operator settled deposit rather than fee, refund on Over and amount as a deployment parameter. Refund destination must be settled before the separate protocol ticket is frozen.
+
+**Now — decision:** The deposit amount is a deployment parameter; refund is on Over. Refund destination remains unresolved. No new pricing administrator or existing deployment change has been authorized.
+
+**Acceptance:** The ruled deposit behavior is represented in Lean before implementation; real transaction checks enforce the configured deposit and its refund at Over, and the naming executable exposes the implemented deployment setting.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** Settle the refund destination, then commission the separate Lean-first protocol diff and command integration without widening existing ticket acceptance.
+
+**Evidence:** No completion evidence claimed.
 
 ## A writer on a second machine
 
@@ -136,6 +178,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `c9a00bef96dd5f1a6f5ac6cb551e9141793e476b527bf50cec05f5338f7f58cf`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4ddad49be6c715b6cda8d70ace80615681026506ad892d60785b4797ef199468`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
