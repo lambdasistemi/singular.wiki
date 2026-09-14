@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-14T15:10:29.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-14T16:14:01.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. What remains is one lane: land #106 (persistent preprod deployment), deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.
+Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256("alice") under the registry's policy id) are on main. What remains is one lane: deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -63,7 +63,7 @@ gantt
     t-rename-registry Rename the registry MPFS is a different product [delivered] :done, t-rename-registry, 2025-01-03, 1d
     t102-preprod-deployment One persistent preprod deployment reference scripts and a canonical registry [landed] :done, t102-preprod-deployment, 2025-01-03, 1d
     t108-rename-script The rename script re-runs cleanly on any branch [delivered] :done, t108-rename-script, 2025-01-04, 1d
-    t-rep-name-from-spelling The representative NFT is computable from the name [in-progress] :active, t-rep-name-from-spelling, 2025-01-04, 1d
+    t-rep-name-from-spelling The representative NFT is computable from the name [delivered] :done, t-rep-name-from-spelling, 2025-01-04, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -570,7 +570,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [t-rename-registry Rename the registry: MPFS is a different product](#t-rename-registry) | product | Ticketed — [#96 Rename the registry](https://github.com/lambdasistemi/singular/issues/96) | delivered | paolino (desk); Muse worker, parked for re-runs |
 | [t102-preprod-deployment One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment) | product | Ticketed — [#102 Attach the runners to a persistent preprod deployment](https://github.com/lambdasistemi/singular/issues/102) | landed | paolino (desk); Codex gpt-6-astra lane (took over after the Opus lane was retired) |
 | [t108-rename-script The rename script re-runs cleanly on any branch](#t108-rename-script) | enabler | Ticketed — [#108 rename-registry.sh: gate fails on a clean main and shell scripts are not scanned](https://github.com/lambdasistemi/singular/issues/108) | delivered | paolino (desk); GLM 5.3 worker |
-| [t-rep-name-from-spelling The representative NFT is computable from the name](#t-rep-name-from-spelling) | product | Ticketed — [#110 The representative NFT is computable from the name](https://github.com/lambdasistemi/singular/issues/110) | in-progress | paolino (desk); Codex gpt-6-astra worker |
+| [t-rep-name-from-spelling The representative NFT is computable from the name](#t-rep-name-from-spelling) | product | Ticketed — [#110 The representative NFT is computable from the name](https://github.com/lambdasistemi/singular/issues/110) | delivered | paolino (desk); Codex gpt-6-astra worker |
 
 ### t91-archive-replay
 
@@ -648,7 +648,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [t91-archive-replay: Release archive replays without a git checkout](#t91-archive-replay); [t81-fork-absence: Fork absence proofs are accepted on chain](#t81-fork-absence); [t78-external-node: External-node mode, joiner wallet and the onboarding runbook](#t78-external-node); [t93-upstream-mpf: Upstream MPF v2.1.0 replaces the vendored lone-Fork patch](#t93-upstream-mpf); [t102-preprod-deployment: One persistent preprod deployment: reference scripts and a canonical registry](#t102-preprod-deployment); [t-rep-name-from-spelling: The representative NFT is computable from the name](#t-rep-name-from-spelling)
 
-**Next:** After #110 merges: deploy, journeys, docs PR, release, downloaded verifier.
+**Next:** Deploy once on preprod from main b4a36ea, three journeys attached, docs PR (closes #102, #18), release, downloaded verifier.
 
 **Evidence:** [joiner funded 2,000 tADA on preprod (tx b434a70b…)](https://preprod.cardanoscan.io/transaction/b434a70bfdc2c534b11c35ec08cd8b7013ffebf87c3d9c9a7eae39159156eb5e)
 
@@ -722,20 +722,20 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Operator ruling 2026-09-14 at the desk. Validator change: new applied hashes, so it lands before the preprod deploy. [#110 The representative NFT is computable from the name](https://github.com/lambdasistemi/singular/issues/110).
 
-**Now — in-progress:** Today the representative asset name is Rep‖blake2b_224(registry‖controlKeyHash)‖incarnation, so the spelling-to-NFT link lives only in the trie and in request history. Ruling: the name is blake2b_256(spelling) under the representative policy id, nothing else; the policy id already scopes the registry. Lean is unchanged: Model.lean representative is keyed by the registry key. Mint and burn bind to the folded request key; Haskell mirror, fixtures and docs follow; docs and register-rows print the same b2sum line. Registry binding moves into the policy id (parameterized with the registry asset id) and retirement carries the policy's withdraw witness; devnet acceptance complete, deploy site pending the rebase onto #106.
+**Now — delivered:** Today the representative asset name is Rep‖blake2b_224(registry‖controlKeyHash)‖incarnation, so the spelling-to-NFT link lives only in the trie and in request history. Ruling: the name is blake2b_256(spelling) under the representative policy id, nothing else; the policy id already scopes the registry. Lean is unchanged: Model.lean representative is keyed by the registry key. Mint and burn bind to the folded request key; Haskell mirror, fixtures and docs follow; docs and register-rows print the same b2sum line. Registry binding moves into the policy id (parameterized with the registry asset id) and retirement carries the policy's withdraw witness; devnet acceptance complete, deploy site pending the rebase onto #106.
 
 **Acceptance:** just ci green; register-rows prints a representative equal to blake2b_256("alice") and exits 0; a planted wrong preimage fails; an on-chain fold minting another name is refused. Merged before the preprod deploy.
 
 **Dependencies:** [t-rename-registry: Rename the registry: MPFS is a different product](#t-rename-registry)
 
-**Next:** Rebase onto main (#106 merged), finish the deploy site, CI, merge.
+**Next:** Done. #110 closed. The preprod deploy uses these hashes.
 
-**Evidence:** [PR #112 (draft): spelling-only names, per-registry policy parameter, retire witness; register-rows and retirement-rows exit 0 on the devnet with wrong-name, two-registry and missing-witness refusals](https://github.com/lambdasistemi/singular/pull/112)
+**Evidence:** [PR #112 merged 2026-09-14 16:07Z (b4a36ea): blake2b_256(spelling) names, per-registry representative policy, retire withdraw witness, deploy site, docs "Finding alice"; 28/28 required checks](https://github.com/lambdasistemi/singular/pull/112)
 
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `3745e5347a551db7af44b5011bab54d14679855b3bf12950c490d3c4df9540a7`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b06cb604a6c17366aaedd24d83b41c2c6c432cecc631607fe633a517d1fcd44d`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T15:10:29.000Z",
+  "updatedAt": "2026-09-14T16:14:01.000Z",
   "operationalState": "running",
-  "summary": "Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. What remains is one lane: land #106 (persistent preprod deployment), deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
+  "summary": "Re-scoped on 2026-09-13 to product first. v0.5.0 (2026-09-14) is the first release that replays clean from the downloaded archive with no override. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256(\"alice\") under the registry's policy id) are on main. What remains is one lane: deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
   "groups": [
     {
       "id": "consumer",
@@ -1455,7 +1455,7 @@
       "state": "in-progress",
       "summary": "Operator instruction 2026-09-14: finish M1. After #106 and the representative-name ticket both merge, deploy once on preprod from the merge commit with the joiner wallet (2,000 tADA), verify against the node, then run register, recovery and retirement attached with --deployment: a name claimed, folded with the real representative, recovered, retired and completed to Over on preprod, no boot, no publication. docs/preprod.md and docs/preprod.json record the manifest, verifier output and transaction ids and close #102 and #18. Then the release is published (hand tag if the pipeline does not tag, as for 0.5.0) and its downloaded verifier is run against the manifest.",
       "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
-      "next": "After #110 merges: deploy, journeys, docs PR, release, downloaded verifier.",
+      "next": "Deploy once on preprod from main b4a36ea, three journeys attached, docs PR (closes #102, #18), release, downloaded verifier.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
@@ -1626,16 +1626,16 @@
         "note": "Operator ruling 2026-09-14 at the desk. Validator change: new applied hashes, so it lands before the preprod deploy."
       },
       "owner": "paolino (desk); Codex gpt-6-astra worker",
-      "state": "in-progress",
+      "state": "delivered",
       "summary": "Today the representative asset name is Rep‖blake2b_224(registry‖controlKeyHash)‖incarnation, so the spelling-to-NFT link lives only in the trie and in request history. Ruling: the name is blake2b_256(spelling) under the representative policy id, nothing else; the policy id already scopes the registry. Lean is unchanged: Model.lean representative is keyed by the registry key. Mint and burn bind to the folded request key; Haskell mirror, fixtures and docs follow; docs and register-rows print the same b2sum line. Registry binding moves into the policy id (parameterized with the registry asset id) and retirement carries the policy's withdraw witness; devnet acceptance complete, deploy site pending the rebase onto #106.",
       "acceptance": "just ci green; register-rows prints a representative equal to blake2b_256(\"alice\") and exits 0; a planted wrong preimage fails; an on-chain fold minting another name is refused. Merged before the preprod deploy.",
-      "next": "Rebase onto main (#106 merged), finish the deploy site, CI, merge.",
+      "next": "Done. #110 closed. The preprod deploy uses these hashes.",
       "dependencies": [
         "t-rename-registry"
       ],
       "evidence": [
         {
-          "label": "PR #112 (draft): spelling-only names, per-registry policy parameter, retire witness; register-rows and retirement-rows exit 0 on the devnet with wrong-name, two-registry and missing-witness refusals",
+          "label": "PR #112 merged 2026-09-14 16:07Z (b4a36ea): blake2b_256(spelling) names, per-registry representative policy, retire withdraw witness, deploy site, docs \"Finding alice\"; 28/28 required checks",
           "url": "https://github.com/lambdasistemi/singular/pull/112"
         }
       ]
