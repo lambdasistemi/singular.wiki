@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-15T13:31:53.000Z",
+  "updatedAt": "2026-09-15T14:39:41.000Z",
   "operationalState": "running",
-  "summary": "Re-scoped on 2026-09-13 to product first. v0.6.0 (2026-09-14) carries one deployed registry per manifest and names whose NFT is blake2b_256(spelling) under the registry's policy id; the registry is deployed on preprod. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256(\"alice\") under the registry's policy id) are on main. All three naming journeys have passed on preprod (2026-09-15). What remains is one lane: the preprod record, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
+  "summary": "M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. The operator has since filed a live-demo epic (#141) into the milestone; its placement is pending. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.",
   "groups": [
     {
       "id": "consumer",
@@ -34,6 +34,10 @@
     {
       "id": "finish",
       "title": "Finish M1 — one bar per ticket"
+    },
+    {
+      "id": "demo",
+      "title": "Live demo — Name Your Address (operator epic #141)"
     }
   ],
   "stories": [
@@ -1452,10 +1456,10 @@
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
       "owner": "paolino (desk); GLM 5.3 close lane (Codex lane retired on its usage limit)",
-      "state": "review",
-      "summary": "All three naming journeys PASSED on preprod on 2026-09-15 13:31Z against the redeployed registry bb41081f… (process window 10 min, retract 5 min; representative policy 64adbd9c…): alice claimed and folded (03933597…), recovery with the committed next key and maintenance under the new controller (99afbeff…), retirement and permissionless completion to Over with the representative burned (c8c5be03…). Eighteen confirmed transactions. Runner fixes on the way, each audited before merge: #122 funding from live parameters, #124 validity-bound polling and pending-claim resume, #125 phase-aware resume, #127 evidence directory, #131 deploy window parameters and completion right after retire. The first registry (e82f5e34…, 120 s window) stays on chain as history with one stranded retirement, filed as a bug. Remaining: docs/preprod.md (closes #102, #18), release 0.6.1, downloaded verifier.",
+      "state": "delivered",
+      "summary": "DELIVERED 2026-09-15. On the redeployed preprod registry bb41081f… (10-min process window): alice claimed and folded (03933597…), recovery with the committed next key (99afbeff…), retirement and permissionless completion to Over with the representative burned (c8c5be03…). docs/preprod.md, docs/preprod.json and the mirror are on main (PR #144, audited); v0.6.1 published (tag 41861a66, publish run green); the downloaded archive verifies (sha256, identities) and its own deployment verifier agrees with docs/preprod.json 14/14 on the preprod node. Runner fixes on the way, each audited before merge: #122, #124, #125, #127, #131. The first registry (e82f5e34…, 120 s window) remains as history with one stranded retirement, filed as #130. Desk re-derived alice/rc-main active and rt-over Over via Koios before closing #18.",
       "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
-      "next": "docs/preprod.md PR (audited), 0.6.1 release, downloaded verifier, milestone close.",
+      "next": "Done: #102 and #18 closed 2026-09-15. Preprod window handed to milestone 4.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
@@ -1496,6 +1500,14 @@
         {
           "label": "PR #131 deploy window parameters + completion right after retire (audited)",
           "url": "https://github.com/lambdasistemi/singular/pull/131"
+        },
+        {
+          "label": "v0.6.1 release (downloaded archive verifier 14/14 against docs/preprod.json)",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.6.1"
+        },
+        {
+          "label": "docs/preprod.md — the recorded deployment",
+          "url": "https://github.com/lambdasistemi/singular/blob/main/docs/preprod.md"
         }
       ]
     },
@@ -1687,6 +1699,38 @@
       "acceptance": "No PR in this milestone merges without an audit-<N>-PASS report; five retroactive reports exist.",
       "next": "Gate the docs PR and the 0.6.1 release PR.",
       "dependencies": [],
+      "evidence": []
+    },
+    {
+      "id": "demo-name-your-address",
+      "group": "demo",
+      "title": "Live CLI demo of Name Your Address",
+      "persona": "the demo audience",
+      "want": "to watch a policy id chosen, a registry set up, Alice register, set and rotate her address, Bob find and lock funds at it, and the quorum request Over",
+      "benefit": "the security story is one hash and a policy id, shown live",
+      "kind": "outcome",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#141 Live CLI demo of Name Your Address (epic)",
+            "url": "https://github.com/lambdasistemi/singular/issues/141"
+          },
+          {
+            "label": "#133–#140, #142, #145 demo steps",
+            "url": "https://github.com/lambdasistemi/singular/milestone/1"
+          }
+        ],
+        "note": "Filed by the operator on 2026-09-15 into the M1 milestone after the outcome test was met. Not yet staffed; whether it closes M1 or follows it is the operator's call."
+      },
+      "owner": "paolino (operator); no lane yet",
+      "state": "planned",
+      "summary": "Twelve tickets written by the operator: the policy id, registry setup, Alice registration, payment address, rotation to the precommitted address, Bob finding and locking funds, the quorum requesting Over, minting under the Name Your Address policy, and a play introducing every CLI command. Depends on the naming CLI (#114/#115, milestone 4) and the preprod deployment.",
+      "acceptance": "Per ticket, as written by the operator.",
+      "next": "Operator decides milestone placement; then one lane per ticket, spec first, audited.",
+      "dependencies": [
+        "m1-preprod-close"
+      ],
       "evidence": []
     }
   ]
