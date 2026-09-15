@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-15T07:41:49.000Z",
+  "updatedAt": "2026-09-15T10:17:12.000Z",
   "operationalState": "running",
   "summary": "Re-scoped on 2026-09-13 to product first. v0.6.0 (2026-09-14) carries one deployed registry per manifest and names whose NFT is blake2b_256(spelling) under the registry's policy id; the registry is deployed on preprod. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256(\"alice\") under the registry's policy id) are on main. The registry is deployed on preprod; the first fold was lost in the mempool and the claim is pending. What remains is one lane: a runner fix (resume a pending claim, poll to the validity bound), the three journeys, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
   "groups": [
@@ -1453,9 +1453,9 @@
       },
       "owner": "paolino (desk); GLM 5.3 close lane (Codex lane retired on its usage limit)",
       "state": "in-progress",
-      "summary": "v0.6.0 (tag 44494adf) carries the persistent deployment and the spelling-derived names; #122 (funding from live parameters) merged 6ab1093. The registry is deployed on preprod (registry e82f5e34…, representative policy e457c864…, 13/13 verifier claims). First attached register run: claim and registry request landed (39abf46b…, 79906007…), the permissionless fold f48b6686… entered the local mempool, was never included and expired after its 11-minute window; the runner had given up at 300 s. Machine-wide pause 2026-09-14 17:38Z to 2026-09-15 07:35Z. Ruling A-001: poll to the validity bound, resume a pending claim by folding it, Koios submit diagnostics. Then journeys, docs/preprod.md (closes #102, #18), release 0.6.1, downloaded verifier.",
+      "summary": "alice is ACTIVE on preprod (2026-09-15 10:06Z): the aged claim from the lost fold was rejected by a permissionless fold (f691525d…), a fresh claim was folded (8229fa5d…) minting the representative blake2b_256(\"alice\") under the deployment policy e457c864…, now held at the application address with its checkpoint datum. Runner fixes on the way there, each audited before merge: #122 funding from live parameters, #124 poll to the validity bound + resume a pending claim, #125 phase-aware resume (accept / retract / reject-then-reclaim). Recovery and retirement journeys running; then docs/preprod.md (closes #102, #18), release 0.6.1, downloaded verifier.",
       "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
-      "next": "fix/resume-pending-claim PR (audited before merge), rerun the three journeys, docs PR, 0.6.1, downloaded verifier.",
+      "next": "Recovery and retirement on preprod, docs PR, 0.6.1, downloaded verifier, close.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
@@ -1480,6 +1480,14 @@
         {
           "label": "pending alice claim on preprod: request 79906007…#0 live, fold f48b6686… expired unincluded",
           "url": "https://preprod.cardanoscan.io/transaction/799060074593b35577ffa5840fa1cfc59317d12da92082f5f5d4c56824902e86"
+        },
+        {
+          "label": "alice fold on preprod 8229fa5d… (mint of e11d8149… under e457c864…)",
+          "url": "https://preprod.cardanoscan.io/transaction/8229fa5ddc673d01c09eca15870b71f6a3b1e9ab068fd239f896d338f2cd164e"
+        },
+        {
+          "label": "PR #124 (validity-bound polling, resume pending claim) and PR #125 (phase-aware resume), both audited",
+          "url": "https://github.com/lambdasistemi/singular/pull/125"
         }
       ]
     },
@@ -1667,9 +1675,9 @@
       },
       "owner": "paolino (desk); Grok 4.6 blind auditor",
       "state": "standing",
-      "summary": "A blind commit auditor reads every close-lane PR before merge (READY-FOR-AUDIT gate) and audits the five PRs merged unaudited on 2026-09-14, filing defects as signed bug reports.",
+      "summary": "A blind commit auditor (Grok) reads every close-lane and specs PR before merge; retroactive audits of #122 #112 #106 #121 #109 all PASS with no findings. The live gate failed #124 and #123 once each with real findings, both repaired and passed. Specs #123 and #126 merged/passing.",
       "acceptance": "No PR in this milestone merges without an audit-<N>-PASS report; five retroactive reports exist.",
-      "next": "Retroactive audit of #122 in progress.",
+      "next": "Gate #127+ as they come; three retroactive specs to go.",
       "dependencies": [],
       "evidence": []
     }
