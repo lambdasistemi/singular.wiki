@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-14T16:35:06.000Z",
+  "updatedAt": "2026-09-15T07:41:49.000Z",
   "operationalState": "running",
-  "summary": "Re-scoped on 2026-09-13 to product first. v0.6.0 (2026-09-14) carries one deployed registry per manifest and names whose NFT is blake2b_256(spelling) under the registry's policy id; the registry is deployed on preprod. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256(\"alice\") under the registry's policy id) are on main. What remains is one lane: deploy and run the naming journeys on preprod, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
+  "summary": "Re-scoped on 2026-09-13 to product first. v0.6.0 (2026-09-14) carries one deployed registry per manifest and names whose NFT is blake2b_256(spelling) under the registry's policy id; the registry is deployed on preprod. The naming journeys — claim, withdrawal, maintenance, recovery, retirement by controller or quorum, permissionless completion to permanent Over — are delivered on a devnet, and the registry is renamed singular-registry. Operator instruction 2026-09-14: finish M1. #106 (persistent deployment) and #110 (the NFT is blake2b_256(\"alice\") under the registry's policy id) are on main. The registry is deployed on preprod; the first fold was lost in the mempool and the claim is pending. What remains is one lane: a runner fix (resume a pending claim, poll to the validity bound), the three journeys, merge docs/preprod.md (closes #102 and #18), release and verify the download. #108 is a side fix to the rename script. Assurance (#87, #80, #92) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2. None gates the close.",
   "groups": [
     {
       "id": "consumer",
@@ -1451,11 +1451,11 @@
         ],
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
-      "owner": "paolino (desk); the Codex gpt-6-astra lane owns the close end to end",
+      "owner": "paolino (desk); GLM 5.3 close lane (Codex lane retired on its usage limit)",
       "state": "in-progress",
-      "summary": "v0.6.0 (2026-09-14, tag 44494adf) carries the persistent deployment and the spelling-derived names. The registry is deployed on preprod from b4a36ea (registry e82f5e34…, representative policy e457c864…, 13/13 verifier claims). The three attached journeys are blocked on a runner defect: attached runs still demand devnet fixture funding (26k/160k/160k tADA); ruling A-004 sizes funding from live protocol parameters. Then journeys, docs/preprod.md (closes #102, #18), downloaded verifier.",
+      "summary": "v0.6.0 (tag 44494adf) carries the persistent deployment and the spelling-derived names; #122 (funding from live parameters) merged 6ab1093. The registry is deployed on preprod (registry e82f5e34…, representative policy e457c864…, 13/13 verifier claims). First attached register run: claim and registry request landed (39abf46b…, 79906007…), the permissionless fold f48b6686… entered the local mempool, was never included and expired after its 11-minute window; the runner had given up at 300 s. Machine-wide pause 2026-09-14 17:38Z to 2026-09-15 07:35Z. Ruling A-001: poll to the validity bound, resume a pending claim by folding it, Koios submit diagnostics. Then journeys, docs/preprod.md (closes #102, #18), release 0.6.1, downloaded verifier.",
       "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
-      "next": "Funding fix PR, then the journeys, docs PR, downloaded 0.6.0 verifier against the manifest.",
+      "next": "fix/resume-pending-claim PR (audited before merge), rerun the three journeys, docs PR, 0.6.1, downloaded verifier.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
@@ -1476,6 +1476,10 @@
         {
           "label": "preprod bootstrap transaction b0838299…",
           "url": "https://preprod.cardanoscan.io/transaction/b08382995ad98a433a81822e4efdd588a61e34ad4e0399a1575fd21a653616b2"
+        },
+        {
+          "label": "pending alice claim on preprod: request 79906007…#0 live, fold f48b6686… expired unincluded",
+          "url": "https://preprod.cardanoscan.io/transaction/799060074593b35577ffa5840fa1cfc59317d12da92082f5f5d4c56824902e86"
         }
       ]
     },
@@ -1647,6 +1651,27 @@
           "url": "https://github.com/lambdasistemi/singular/pull/112"
         }
       ]
+    },
+    {
+      "id": "commit-audit-gate",
+      "group": "assurance",
+      "title": "Every pull request is audited blind before it merges",
+      "persona": "the operator",
+      "want": "no code reaches main without an independent reader from another model family",
+      "benefit": "small horizons stay small because each diff is checked, not trusted",
+      "kind": "operation",
+      "tracking": {
+        "kind": "standing",
+        "tickets": [],
+        "note": "Operator ruling 2026-09-15 reverting the 2026-09-14 practice of merging unaudited (product-first does not drop the audit). Retroactive audits of #122 #112 #106 #121 #109 run now; defects become fix tickets."
+      },
+      "owner": "paolino (desk); Grok 4.6 blind auditor",
+      "state": "standing",
+      "summary": "A blind commit auditor reads every close-lane PR before merge (READY-FOR-AUDIT gate) and audits the five PRs merged unaudited on 2026-09-14, filing defects as signed bug reports.",
+      "acceptance": "No PR in this milestone merges without an audit-<N>-PASS report; five retroactive reports exist.",
+      "next": "Retroactive audit of #122 in progress.",
+      "dependencies": [],
+      "evidence": []
     }
   ]
 }
