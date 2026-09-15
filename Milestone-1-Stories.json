@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-15T14:39:41.000Z",
+  "updatedAt": "2026-09-15T15:56:47.000Z",
   "operationalState": "running",
   "summary": "M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. The operator has since filed a live-demo epic (#141) into the milestone; its placement is pending. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.",
   "groups": [
@@ -1695,11 +1695,16 @@
       },
       "owner": "paolino (desk); Grok 4.6 blind auditor",
       "state": "standing",
-      "summary": "A blind commit auditor (Grok) read every close-lane and specs PR before merge today: #124 #125 #127 #131 and specs #123 #126 #128 #129 #132; two first-round FAILs with real findings, all repaired. Retroactive audits of #122 #112 #106 #121 #109: PASS, no findings. All five retroactive specs merged.",
+      "summary": "A blind commit auditor (Grok) read every close-lane and specs PR before merge today: #124 #125 #127 #131 and specs #123 #126 #128 #129 #132; two first-round FAILs with real findings, all repaired. Retroactive audits of #122 #112 #106 #121 #109: PASS, no findings. All five retroactive specs merged. #146 (a second asset in a record disabled recover/retire) fixed in PR #147 the same day: spec first, permanent reproduction tests, audited PASS, merged 1bee7ca.",
       "acceptance": "No PR in this milestone merges without an audit-<N>-PASS report; five retroactive reports exist.",
-      "next": "Gate the docs PR and the 0.6.1 release PR.",
+      "next": "No PR pending; the gate is re-armed for the next lane.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #147 record single-asset invariant (audited)",
+          "url": "https://github.com/lambdasistemi/singular/pull/147"
+        }
+      ]
     },
     {
       "id": "demo-name-your-address",
