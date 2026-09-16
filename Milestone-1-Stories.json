@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-15T15:56:47.000Z",
+  "updatedAt": "2026-09-16T07:36:48.000Z",
   "operationalState": "running",
-  "summary": "M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. The operator has since filed a live-demo epic (#141) into the milestone; its placement is pending. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.",
+  "summary": "M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. Operator ruling 2026-09-16: M1 includes the live demo (#141) and is blocked by #154 (Over witnesses), whose epic lane runs under the operator's own desk. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.",
   "groups": [
     {
       "id": "consumer",
@@ -1709,7 +1709,7 @@
     {
       "id": "demo-name-your-address",
       "group": "demo",
-      "title": "Live CLI demo of Name Your Address",
+      "title": "Locked for Alice: the live demo of Name Your Address",
       "persona": "the demo audience",
       "want": "to watch a policy id chosen, a registry set up, Alice register, set and rotate her address, Bob find and lock funds at it, and the quorum request Over",
       "benefit": "the security story is one hash and a policy id, shown live",
@@ -1718,21 +1718,66 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#141 Live CLI demo of Name Your Address (epic)",
+            "label": "#141 Locked for Alice: the live demo of Name Your Address (epic)",
             "url": "https://github.com/lambdasistemi/singular/issues/141"
           },
           {
             "label": "#133–#140, #142, #145 demo steps",
             "url": "https://github.com/lambdasistemi/singular/milestone/1"
+          },
+          {
+            "label": "#152 Escrow validator: pay the first name on the list that has not ended",
+            "url": "https://github.com/lambdasistemi/singular/issues/152"
           }
         ],
-        "note": "Filed by the operator on 2026-09-15 into the M1 milestone after the outcome test was met. Not yet staffed; whether it closes M1 or follows it is the operator's call."
+        "note": "Operator ruling 2026-09-16: M1 includes the demo. The demo needs Over to be witnessable without reading the map root at use time (#154), which blocks it and M1."
       },
-      "owner": "paolino (operator); no lane yet",
-      "state": "planned",
-      "summary": "Twelve tickets written by the operator: the policy id, registry setup, Alice registration, payment address, rotation to the precommitted address, Bob finding and locking funds, the quorum requesting Over, minting under the Name Your Address policy, and a play introducing every CLI command. Depends on the naming CLI (#114/#115, milestone 4) and the preprod deployment.",
+      "owner": "paolino (operator desk %1557); lanes founded by the operator",
+      "state": "in-progress",
+      "summary": "Twelve demo steps plus the escrow validator (#152: pay the first name on the list that has not ended). Working on the escrow surfaced the defect that a consumer proving Over inside its own transaction races the registry on every fold; #154 answers it with a witness token.",
       "acceptance": "Per ticket, as written by the operator.",
-      "next": "Operator decides milestone placement; then one lane per ticket, spec first, audited.",
+      "next": "#154 first; then the escrow (#152) and the demo steps.",
+      "dependencies": [
+        "m1-preprod-close",
+        "over-witness"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "over-witness",
+      "group": "demo",
+      "title": "Over becomes witnessable: a permanent token any consumer can hold",
+      "persona": "a consumer (the escrow, cardano-keri) that must act on a key being Over",
+      "want": "a token minted against the registry map proving the key is Over, so I never read the map root at the moment I use the fact",
+      "benefit": "consumers stop racing the registry: a proof is built once, at mint, never rebuilt after every fold",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#154 Over witnesses (epic)",
+            "url": "https://github.com/lambdasistemi/singular/issues/154"
+          },
+          {
+            "label": "#156 Lean: witness of a terminal key state",
+            "url": "https://github.com/lambdasistemi/singular/issues/156"
+          },
+          {
+            "label": "#157 on-chain witness request and policy",
+            "url": "https://github.com/lambdasistemi/singular/issues/157"
+          },
+          {
+            "label": "#158 runner and docs: witness-rows from the released archive",
+            "url": "https://github.com/lambdasistemi/singular/issues/158"
+          }
+        ],
+        "note": "Epic lane founded 2026-09-16 by the operator desk: Codex gpt-5.6-sol epic owner; ticket owners Opus, commit owners GLM/Muse, auditors Opus (operator staffing ruling). Serial: Lean first, then on-chain coded to it, then the runner. Blocks #152 and M1."
+      },
+      "owner": "operator desk %1557; epic owner pane %1642",
+      "state": "in-progress",
+      "summary": "Over stays in the map; the witness proves map(key) = prefix ‖ key against the referenced registry state and never spends it. Non-unique, unburnable-by-rule (burn is free and unvalidated), sound only because Over is never retracted; that rule is proved first in Lean (#156). Value shape prefix ‖ key so the same policy can serve cardano-keri's convicted (#155).",
+      "acceptance": "#156 merged with the soundness/stability/free-burn statements proved; #157 merged with the policy coded to the Lean design and rows; #158 merged with witness-rows running from the released archive on a devnet; each PR audited; release.",
+      "next": "#156 in progress (Lean).",
       "dependencies": [
         "m1-preprod-close"
       ],

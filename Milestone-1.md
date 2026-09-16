@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-15T15:56:47.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-16T07:36:48.000Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. The operator has since filed a live-demo epic (#141) into the milestone; its placement is pending. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.
+M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. Operator ruling 2026-09-16: M1 includes the live demo (#141) and is blocked by #154 (Over witnesses), whose epic lane runs under the operator's own desk. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -66,7 +66,8 @@ gantt
     t108-rename-script The rename script re-runs cleanly on any branch [delivered] :done, t108-rename-script, 2025-01-04, 1d
     t-rep-name-from-spelling The representative NFT is computable from the name [delivered] :done, t-rep-name-from-spelling, 2025-01-04, 1d
     section Live demo — Name Your Address (operator epic 141)
-    demo-name-your-address Live CLI demo of Name Your Address [planned] :demo-name-your-address, 2025-01-06, 1d
+    demo-name-your-address Locked for Alice the live demo of Name Your Address [in-progress] :active, demo-name-your-address, 2025-01-07, 1d
+    over-witness Over becomes witnessable a permanent token any consumer can hold [in-progress] :active, over-witness, 2025-01-06, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -756,21 +757,38 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [demo-name-your-address Live CLI demo of Name Your Address](#demo-name-your-address) | outcome | Ticketed — [#141 Live CLI demo of Name Your Address (epic)](https://github.com/lambdasistemi/singular/issues/141), [#133–#140, #142, #145 demo steps](https://github.com/lambdasistemi/singular/milestone/1) | planned | paolino (operator); no lane yet |
+| [demo-name-your-address Locked for Alice: the live demo of Name Your Address](#demo-name-your-address) | outcome | Ticketed — [#141 Locked for Alice: the live demo of Name Your Address (epic)](https://github.com/lambdasistemi/singular/issues/141), [#133–#140, #142, #145 demo steps](https://github.com/lambdasistemi/singular/milestone/1), [#152 Escrow validator: pay the first name on the list that has not ended](https://github.com/lambdasistemi/singular/issues/152) | in-progress | paolino (operator desk %1557); lanes founded by the operator |
+| [over-witness Over becomes witnessable: a permanent token any consumer can hold](#over-witness) | product | Ticketed — [#154 Over witnesses (epic)](https://github.com/lambdasistemi/singular/issues/154), [#156 Lean: witness of a terminal key state](https://github.com/lambdasistemi/singular/issues/156), [#157 on-chain witness request and policy](https://github.com/lambdasistemi/singular/issues/157), [#158 runner and docs: witness-rows from the released archive](https://github.com/lambdasistemi/singular/issues/158) | in-progress | operator desk %1557; epic owner pane %1642 |
 
 ### demo-name-your-address
 
 **As the demo audience, I want to watch a policy id chosen, a registry set up, Alice register, set and rotate her address, Bob find and lock funds at it, and the quorum request Over, so that the security story is one hash and a policy id, shown live.**
 
-**Tracking:** Ticketed. Filed by the operator on 2026-09-15 into the M1 milestone after the outcome test was met. Not yet staffed; whether it closes M1 or follows it is the operator's call. [#141 Live CLI demo of Name Your Address (epic)](https://github.com/lambdasistemi/singular/issues/141), [#133–#140, #142, #145 demo steps](https://github.com/lambdasistemi/singular/milestone/1).
+**Tracking:** Ticketed. Operator ruling 2026-09-16: M1 includes the demo. The demo needs Over to be witnessable without reading the map root at use time (#154), which blocks it and M1. [#141 Locked for Alice: the live demo of Name Your Address (epic)](https://github.com/lambdasistemi/singular/issues/141), [#133–#140, #142, #145 demo steps](https://github.com/lambdasistemi/singular/milestone/1), [#152 Escrow validator: pay the first name on the list that has not ended](https://github.com/lambdasistemi/singular/issues/152).
 
-**Now — planned:** Twelve tickets written by the operator: the policy id, registry setup, Alice registration, payment address, rotation to the precommitted address, Bob finding and locking funds, the quorum requesting Over, minting under the Name Your Address policy, and a play introducing every CLI command. Depends on the naming CLI (#114/#115, milestone 4) and the preprod deployment.
+**Now — in-progress:** Twelve demo steps plus the escrow validator (#152: pay the first name on the list that has not ended). Working on the escrow surfaced the defect that a consumer proving Over inside its own transaction races the registry on every fold; #154 answers it with a witness token.
 
 **Acceptance:** Per ticket, as written by the operator.
 
+**Dependencies:** [m1-preprod-close: M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close); [over-witness: Over becomes witnessable: a permanent token any consumer can hold](#over-witness)
+
+**Next:** #154 first; then the escrow (#152) and the demo steps.
+
+**Evidence:** No completion evidence claimed.
+
+### over-witness
+
+**As a consumer (the escrow, cardano-keri) that must act on a key being Over, I want a token minted against the registry map proving the key is Over, so I never read the map root at the moment I use the fact, so that consumers stop racing the registry: a proof is built once, at mint, never rebuilt after every fold.**
+
+**Tracking:** Ticketed. Epic lane founded 2026-09-16 by the operator desk: Codex gpt-5.6-sol epic owner; ticket owners Opus, commit owners GLM/Muse, auditors Opus (operator staffing ruling). Serial: Lean first, then on-chain coded to it, then the runner. Blocks #152 and M1. [#154 Over witnesses (epic)](https://github.com/lambdasistemi/singular/issues/154), [#156 Lean: witness of a terminal key state](https://github.com/lambdasistemi/singular/issues/156), [#157 on-chain witness request and policy](https://github.com/lambdasistemi/singular/issues/157), [#158 runner and docs: witness-rows from the released archive](https://github.com/lambdasistemi/singular/issues/158).
+
+**Now — in-progress:** Over stays in the map; the witness proves map(key) = prefix ‖ key against the referenced registry state and never spends it. Non-unique, unburnable-by-rule (burn is free and unvalidated), sound only because Over is never retracted; that rule is proved first in Lean (#156). Value shape prefix ‖ key so the same policy can serve cardano-keri's convicted (#155).
+
+**Acceptance:** #156 merged with the soundness/stability/free-burn statements proved; #157 merged with the policy coded to the Lean design and rows; #158 merged with witness-rows running from the released archive on a devnet; each PR audited; release.
+
 **Dependencies:** [m1-preprod-close: M1 closes on a recorded preprod run of the registry and the naming application](#m1-preprod-close)
 
-**Next:** Operator decides milestone placement; then one lane per ticket, spec first, audited.
+**Next:** #156 in progress (Lean).
 
 **Evidence:** No completion evidence claimed.
 
@@ -778,6 +796,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `bd1de85e9d2214fb2af24a92a466ca3fdcb2aba3f5e48bb063b0056fd0fc2176`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `93a6282650d5136fc5865c49113519b54e1dbd1f368284250396ccf522d6100b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
