@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-16T07:36:48.000Z",
+  "updatedAt": "2026-09-21T10:43:11.864Z",
   "operationalState": "running",
-  "summary": "M1 outcome test met on 2026-09-15: from the downloaded v0.6.1 archive the verifier agrees with the preprod deployment, and a name was registered, recovered, retired and completed to Over on preprod from the released code path. #102 and #18 closed. Every PR since the morning was audited blind before merge; the five unaudited merges of 2026-09-14 were audited retroactively (all PASS) and given retroactive specs. Operator ruling 2026-09-16: M1 includes the live demo (#141) and is blocked by #154 (Over witnesses), whose epic lane runs under the operator's own desk. Assurance (#87, #80, #92, #130, #146) lives in milestone M1 assurance; #104 and #107 in Off-chain optimizations; #97 in M2.",
+  "summary": "M1 remains open for the Name Your Address outcome: Bob locks funds to an ordered list of names; payment follows the first name that has not ended, including after recovery, and advances only after permanent retirement. The earlier v0.6.1 preprod lifecycle demonstration remains historical delivered evidence, not acceptance of this expanded outcome. v0.7.0 was published on 2026-09-21. The two in-flight epics are registry mode (#154) and test quality beyond conformance (#199); both owners have resumed after the session crash and are recovering their existing work. #190 and #195 have draft PRs; #196 and #197 are unaccepted work. #198 waits for accepted merged #190. Earlier delivered rows retain their recorded evidence; no new outcome audit is claimed by this recovery sweep.",
   "groups": [
     {
       "id": "consumer",
@@ -1440,7 +1440,7 @@
     {
       "id": "m1-preprod-close",
       "group": "finish",
-      "title": "M1 closes on a recorded preprod run of the registry and the naming application",
+      "title": "Run the original registry and naming lifecycle on preprod",
       "persona": "a cardano-keri integrator",
       "want": "to register, resolve, recover and retire a key on preprod from the downloaded release",
       "benefit": "M1 is proven on the network I will use",
@@ -1459,7 +1459,7 @@
       "state": "delivered",
       "summary": "DELIVERED 2026-09-15. On the redeployed preprod registry bb41081f… (10-min process window): alice claimed and folded (03933597…), recovery with the committed next key (99afbeff…), retirement and permissionless completion to Over with the representative burned (c8c5be03…). docs/preprod.md, docs/preprod.json and the mirror are on main (PR #144, audited); v0.6.1 published (tag 41861a66, publish run green); the downloaded archive verifies (sha256, identities) and its own deployment verifier agrees with docs/preprod.json 14/14 on the preprod node. Runner fixes on the way, each audited before merge: #122, #124, #125, #127, #131. The first registry (e82f5e34…, 120 s window) remains as history with one stranded retirement, filed as #130. Desk re-derived alice/rc-main active and rt-over Over via Koios before closing #18.",
       "acceptance": "docs/preprod.md merged with the recorded values; register, recovery and retirement complete on preprod attached to the recorded deployment; the released archive verifier agrees with docs/preprod.json on the preprod node.",
-      "next": "Done: #102 and #18 closed 2026-09-15. Preprod window handed to milestone 4.",
+      "next": "Historical outcome delivered in v0.6.1; the expanded ordered-name escrow outcome remains open.",
       "dependencies": [
         "t91-archive-replay",
         "t81-fork-absence",
@@ -1718,25 +1718,77 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#141 Locked for Alice: the live demo of Name Your Address (epic)",
+            "label": "#141",
             "url": "https://github.com/lambdasistemi/singular/issues/141"
           },
           {
-            "label": "#133–#140, #142, #145 demo steps",
-            "url": "https://github.com/lambdasistemi/singular/milestone/1"
+            "label": "#145",
+            "url": "https://github.com/lambdasistemi/singular/issues/145"
           },
           {
-            "label": "#152 Escrow validator: pay the first name on the list that has not ended",
+            "label": "#133",
+            "url": "https://github.com/lambdasistemi/singular/issues/133"
+          },
+          {
+            "label": "#142",
+            "url": "https://github.com/lambdasistemi/singular/issues/142"
+          },
+          {
+            "label": "#149",
+            "url": "https://github.com/lambdasistemi/singular/issues/149"
+          },
+          {
+            "label": "#134",
+            "url": "https://github.com/lambdasistemi/singular/issues/134"
+          },
+          {
+            "label": "#150",
+            "url": "https://github.com/lambdasistemi/singular/issues/150"
+          },
+          {
+            "label": "#135",
+            "url": "https://github.com/lambdasistemi/singular/issues/135"
+          },
+          {
+            "label": "#136",
+            "url": "https://github.com/lambdasistemi/singular/issues/136"
+          },
+          {
+            "label": "#137",
+            "url": "https://github.com/lambdasistemi/singular/issues/137"
+          },
+          {
+            "label": "#138",
+            "url": "https://github.com/lambdasistemi/singular/issues/138"
+          },
+          {
+            "label": "#151",
+            "url": "https://github.com/lambdasistemi/singular/issues/151"
+          },
+          {
+            "label": "#140",
+            "url": "https://github.com/lambdasistemi/singular/issues/140"
+          },
+          {
+            "label": "#152",
             "url": "https://github.com/lambdasistemi/singular/issues/152"
+          },
+          {
+            "label": "#139",
+            "url": "https://github.com/lambdasistemi/singular/issues/139"
+          },
+          {
+            "label": "#153",
+            "url": "https://github.com/lambdasistemi/singular/issues/153"
           }
         ],
-        "note": "Operator ruling 2026-09-16: M1 includes the demo. The demo needs Over to be witnessable without reading the map root at use time (#154), which blocks it and M1."
+        "note": "All listed demo requirements remain in scope; #174 tracks the subsequent naming application on registry mode and does not erase these requirements."
       },
-      "owner": "paolino (operator desk %1557); lanes founded by the operator",
-      "state": "in-progress",
-      "summary": "Twelve demo steps plus the escrow validator (#152: pay the first name on the list that has not ended). Working on the escrow surfaced the defect that a consumer proving Over inside its own transaction races the registry on every fold; #154 answers it with a witness token.",
-      "acceptance": "Per ticket, as written by the operator.",
-      "next": "#154 first; then the escrow (#152) and the demo steps.",
+      "owner": "Singular M1 desk",
+      "state": "blocked",
+      "summary": "Blocked on registry mode and the remaining naming, escrow and deployment work. The accepted milestone outcome requires payment to the first non-terminal name in an ordered list, including after key recovery, with no clock or refund route.",
+      "acceptance": "Run the ordered-name escrow demonstration from the downloaded release archive on preprod, covering current-address payment, recovery and succession after permanent retirement; record deployed registry, naming and escrow identities.",
+      "next": "Complete the registry prerequisites, then the naming and escrow steps and the preprod deployment; ticket order alone is not acceptance.",
       "dependencies": [
         "m1-preprod-close",
         "over-witness"
@@ -1746,7 +1798,7 @@
     {
       "id": "over-witness",
       "group": "demo",
-      "title": "Over becomes witnessable: a permanent token any consumer can hold",
+      "title": "Use registry states and witness tokens across applications",
       "persona": "a consumer (the escrow, cardano-keri) that must act on a key being Over",
       "want": "a token minted against the registry map proving the key is Over, so I never read the map root at the moment I use the fact",
       "benefit": "consumers stop racing the registry: a proof is built once, at mint, never rebuilt after every fold",
@@ -1755,32 +1807,174 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#154 Over witnesses (epic)",
+            "label": "#154",
             "url": "https://github.com/lambdasistemi/singular/issues/154"
           },
           {
-            "label": "#156 Lean: witness of a terminal key state",
+            "label": "#156",
             "url": "https://github.com/lambdasistemi/singular/issues/156"
           },
           {
-            "label": "#157 on-chain witness request and policy",
+            "label": "#157",
             "url": "https://github.com/lambdasistemi/singular/issues/157"
           },
           {
-            "label": "#158 runner and docs: witness-rows from the released archive",
+            "label": "#158",
             "url": "https://github.com/lambdasistemi/singular/issues/158"
+          },
+          {
+            "label": "#173",
+            "url": "https://github.com/lambdasistemi/singular/issues/173"
+          },
+          {
+            "label": "#177",
+            "url": "https://github.com/lambdasistemi/singular/issues/177"
+          },
+          {
+            "label": "#178",
+            "url": "https://github.com/lambdasistemi/singular/issues/178"
+          },
+          {
+            "label": "#179",
+            "url": "https://github.com/lambdasistemi/singular/issues/179"
+          },
+          {
+            "label": "#183",
+            "url": "https://github.com/lambdasistemi/singular/issues/183"
+          },
+          {
+            "label": "#190",
+            "url": "https://github.com/lambdasistemi/singular/issues/190"
+          },
+          {
+            "label": "#194",
+            "url": "https://github.com/lambdasistemi/singular/issues/194"
+          },
+          {
+            "label": "#195",
+            "url": "https://github.com/lambdasistemi/singular/issues/195"
           }
         ],
-        "note": "Epic lane founded 2026-09-16 by the operator desk: Codex gpt-5.6-sol epic owner; ticket owners Opus, commit owners GLM/Muse, auditors Opus (operator staffing ruling). Serial: Lean first, then on-chain coded to it, then the runner. Blocks #152 and M1."
+        "note": "Registry mode and its current delivery children. The epic retains its own accepted decisions and bounded runs."
       },
-      "owner": "operator desk %1557; epic owner pane %1642",
+      "owner": "Epic #154 owner",
       "state": "in-progress",
-      "summary": "Over stays in the map; the witness proves map(key) = prefix ‖ key against the referenced registry state and never spends it. Non-unique, unburnable-by-rule (burn is free and unvalidated), sound only because Over is never retracted; that rule is proved first in Lean (#156). Value shape prefix ‖ key so the same policy can serve cardano-keri's convicted (#155).",
-      "acceptance": "#156 merged with the soundness/stability/free-burn statements proved; #157 merged with the policy coded to the Lean design and rows; #158 merged with witness-rows running from the released archive on a devnet; each PR audited; release.",
-      "next": "#156 in progress (Lean).",
+      "summary": "The registry-mode epic remains open. v0.7.0 is published; draft PR #193 carries the shared boot-and-fold driver (#190), while draft PR #200 addresses commit subjects (#195). Completion still requires the remaining edges and witness-rows acceptance.",
+      "acceptance": "Verify the registry-mode epic acceptance and its cross-ticket contracts, including witness-rows from the released archive; a release alone does not close the epic.",
+      "next": "Reconcile #190 and #195 checkpoints after recovery. Recorded sequence: #190, #194, #178, #179; preserve the pause-after-#190 ruling pending a later explicit decision. #158 remains open.",
       "dependencies": [
         "m1-preprod-close"
       ],
+      "evidence": [
+        {
+          "label": "v0.7.0 published",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.7.0"
+        },
+        {
+          "label": "Shared driver draft PR #193",
+          "url": "https://github.com/lambdasistemi/singular/pull/193"
+        }
+      ]
+    },
+    {
+      "id": "test-quality",
+      "group": "assurance",
+      "title": "Make existing tests fail for missing execution and wrong effects",
+      "persona": "a Singular contributor",
+      "want": "precise assertions and honest coverage reports",
+      "benefit": "green checks establish the behavior they claim",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#199",
+            "url": "https://github.com/lambdasistemi/singular/issues/199"
+          },
+          {
+            "label": "#196",
+            "url": "https://github.com/lambdasistemi/singular/issues/196"
+          },
+          {
+            "label": "#197",
+            "url": "https://github.com/lambdasistemi/singular/issues/197"
+          },
+          {
+            "label": "#198",
+            "url": "https://github.com/lambdasistemi/singular/issues/198"
+          }
+        ],
+        "note": "Active maintenance epic coordinated alongside registry mode. #196 and #197 are independent; #198 depends on accepted merged #190. This does not add a release-wide assurance blocker."
+      },
+      "owner": "Epic #199 owner",
+      "state": "in-progress",
+      "summary": "Two existing GLM workers are being recovered. #196 has a local unaccepted commit; #197 was interrupted during a negative-control mutation. No merge or audit acceptance is claimed.",
+      "acceptance": "Land the bounded repairs with rejecting controls and preserved case mappings through the existing entry points; reports name their evidence boundary and gaps.",
+      "next": "Recover the two existing workers and their limits. Audit and merge remain deferred; keep #198 undispatched until #190 is accepted and merged.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#199",
+          "url": "https://github.com/lambdasistemi/singular/issues/199"
+        }
+      ]
+    },
+    {
+      "id": "registry-interface-docs",
+      "group": "consumer",
+      "title": "Read the settled registry interface consistently across the site",
+      "persona": "an application integrator",
+      "want": "current registry interface documentation",
+      "benefit": "consumer code follows the implemented contract",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#159",
+            "url": "https://github.com/lambdasistemi/singular/issues/159"
+          },
+          {
+            "label": "#162",
+            "url": "https://github.com/lambdasistemi/singular/issues/162"
+          }
+        ],
+        "note": "Open interface-page and site-alignment work."
+      },
+      "owner": "Singular M1 desk",
+      "state": "planned",
+      "summary": "Both documentation tickets remain open; no active delivery lane was found in recovery.",
+      "acceptance": "The interface page and site agree with the settled registry model and accepted implementation.",
+      "next": "Keep the documentation work mapped and obtain its owning lane when it is scheduled.",
+      "dependencies": [
+        "over-witness"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "retirement-completion-window",
+      "group": "naming",
+      "title": "Complete retirement after a missed processing window",
+      "persona": "a name owner",
+      "want": "retirement completion to remain reachable after a missed window",
+      "benefit": "the lifecycle cannot strand a record in custody",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#130",
+            "url": "https://github.com/lambdasistemi/singular/issues/130"
+          }
+        ],
+        "note": "The live M1 issue inventory includes this defect; historical placement in assurance is stale."
+      },
+      "owner": "Singular M1 desk",
+      "state": "planned",
+      "summary": "Issue #130 remains open. Earlier preprod success with longer windows does not close the missed-window defect.",
+      "acceptance": "Verify the corrected completion path and a control for the missed-window case against the accepted model.",
+      "next": "Reconcile the defect with the registry-mode implementation before claiming its closure.",
+      "dependencies": [],
       "evidence": []
     }
   ]
