@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-22T07:15:48.864Z",
+  "updatedAt": "2026-09-23T11:01:06.885Z",
   "operationalState": "running",
-  "summary": "M1 remains open for the ordered-name escrow demonstration on preprod. The dated 2026-09-22 release permits existing M1 work after retained-state and recovery preservation checks; M4 and the Scala experiment remain paused. Registry mode (#154) and test quality (#199) remain the two active epics. The shared driver (#190), simulator checks (#196) and Aiken test restructuring (#197) have landed. Remaining #178, #209 and #198 work is unaccepted. Historical delivery rows retain their dated evidence; this scoped operational refresh is not a new outcome audit or a current replay of those older receipts.",
+  "summary": "Scoped demo-path reconciliation on 2026-09-23: the original naming lifecycle is delivered on preprod from v0.6.1, while registry mode #154 remains in progress and the expanded ordered-name escrow demo #141 remains blocked. #158, #178, #179 and #209 remain open; naming #174 follows the accepted registry interface, then #130, #152, #139 and #153 remain to demonstrate and deploy the full escrow journey. The proposed 8 October registry handoff and 30 October naming preprod demo are target reviews, not acceptance. Cardano KERI can consume an accepted registry independently of naming. See https://github.com/lambdasistemi/singular/wiki/Demo-Path-2026-2027 and https://github.com/orgs/lambdasistemi/projects/4. Other rows retain their earlier dated evidence; this is not a full outcome re-audit.",
   "groups": [
     {
       "id": "consumer",
@@ -1780,15 +1780,27 @@
           {
             "label": "#153",
             "url": "https://github.com/lambdasistemi/singular/issues/153"
+          },
+          {
+            "label": "#174 naming on registry mode",
+            "url": "https://github.com/lambdasistemi/singular/issues/174"
+          },
+          {
+            "label": "#130 late retirement completion",
+            "url": "https://github.com/lambdasistemi/singular/issues/130"
+          },
+          {
+            "label": "#154 registry-mode prerequisite",
+            "url": "https://github.com/lambdasistemi/singular/issues/154"
           }
         ],
-        "note": "All listed demo requirements remain in scope; #174 tracks the subsequent naming application on registry mode and does not erase these requirements."
+        "note": "All listed demo requirements remain in scope. #154 is the registry prerequisite; #174 tracks naming after registry acceptance; #130 is the missed-window repair. The demo date does not override issue or release acceptance."
       },
       "owner": "Singular M1 desk",
       "state": "blocked",
-      "summary": "Blocked on registry mode and the remaining naming, escrow and deployment work. The accepted milestone outcome requires payment to the first non-terminal name in an ordered list, including after key recovery, with no clock or refund route.",
+      "summary": "Blocked on accepted registry mode #154 and the naming, retirement-completion, escrow, command and preprod steps. The proposed 23 October devnet review and extra 30 October preprod demonstration are targets; the full ordered-name payment, recovery and succession journey is not yet accepted. Cardano KERI identity integration does not depend on naming or escrow.",
       "acceptance": "Run the ordered-name escrow demonstration from the downloaded release archive on preprod, covering current-address payment, recovery and succession after permanent retirement; record deployed registry, naming and escrow identities.",
-      "next": "Complete the registry prerequisites, then the naming and escrow steps and the preprod deployment; ticket order alone is not acceptance.",
+      "next": "After #154 acceptance, complete #174, the missed-window repair #130, escrow #152, lock/claim #139 and preprod deployment #153; replay the full connected journey from the downloaded release archive before claiming #141.",
       "dependencies": [
         "m1-preprod-close",
         "over-witness"
@@ -1883,9 +1895,9 @@
       },
       "owner": "Epic #154 owner",
       "state": "in-progress",
-      "summary": "Registry mode remains open. The shared boot-and-fold driver landed in PR #193. Constitution 1.1.0 landed in PR #216. #178 has a preserved draft candidate and one authorized generated-identity repair followed by an unchanged CG03 rerun; the prior failure stopped at setup and did not observe the naming boundary. #209 draft PR #217 remains unaccepted under direct operator work.",
+      "summary": "Registry mode remains in progress. v0.7.0 publishes foundations, and #156, #157, #173, #177 and #163 are closed. Terminal witness #158, absent custody #178, activation #179 and reader-facing conformance #209 remain open. No connected released-archive registry handoff is claimed from the release tag alone.",
       "acceptance": "Verify the registry-mode epic acceptance and its cross-ticket contracts, including witness-rows from the released archive; a release alone does not close the epic.",
-      "next": "Observe #178 repair/rerun and checkpoint audit; preserve S2 hold until #209 merges. Reconcile #209 acceptance ownership before claiming epic acceptance; #158 remains independent.",
+      "next": "Target the 8 October review with the exact released artifact, positive and refused edge replay, token and custody effects, and the accepted consumer interface. A missed gate stays open; Cardano KERI mapping is a separate consumer acceptance.",
       "dependencies": [
         "m1-preprod-close"
       ],
