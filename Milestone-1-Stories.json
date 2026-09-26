@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-23T11:01:06.885Z",
+  "updatedAt": "2026-09-26T07:37:20.709Z",
   "operationalState": "running",
-  "summary": "Scoped demo-path reconciliation on 2026-09-23: the original naming lifecycle is delivered on preprod from v0.6.1, while registry mode #154 remains in progress and the expanded ordered-name escrow demo #141 remains blocked. #158, #178, #179 and #209 remain open; naming #174 follows the accepted registry interface, then #130, #152, #139 and #153 remain to demonstrate and deploy the full escrow journey. The proposed 8 October registry handoff and 30 October naming preprod demo are target reviews, not acceptance. Cardano KERI can consume an accepted registry independently of naming. See https://github.com/lambdasistemi/singular/wiki/Demo-Path-2026-2027 and https://github.com/orgs/lambdasistemi/projects/4. Other rows retain their earlier dated evidence; this is not a full outcome re-audit.",
+  "summary": "Scoped 2026-09-26 release permits the existing Singular M1 desk and named owners to resume after fresh retained-state declarations; M4 and all other sessions remain paused. GitHub M1 is open with 21 open issues. Registry mode #154 remains open (#156 and #157 closed; #158 open), and the expanded ordered-name escrow demo #141, escrow #152 and preprod deployment #153 are not accepted. Assurance epic #199 is in progress after #198 PR219 merged; #205 has no PR and awaits the operator constitutional Q-003 ruling. Epic #209 has 13 merged PRs but remains parked until #199 and #272 close. The #265 Flash worker is parked and disqualified from further product work; its candidate is preserved while an existing auditor reviews reasoning against Haskell/API semantics. No merged assurance PR, scoped release or historical tag establishes the connected archive-only preprod outcome.",
   "groups": [
     {
       "id": "consumer",
@@ -779,9 +779,9 @@
       },
       "owner": "Singular milestone owner",
       "state": "standing",
-      "summary": "M1 resumed under the scoped 2026-09-22 release. Owners must preserve retained work and evidence outside temporary storage and reconcile their own children before substantive resumption. Acceptance, staffing and provider holds persist; M4 and the Scala experiment stay paused.",
+      "summary": "M1 desk resumed under the 2026-09-26 singular-only release after five fresh retained-state declarations. M4 and other sessions remain paused. E199 and E209 changed owner seats without changing their holds; E272 preserves a dirty #265 Flash candidate while an existing auditor reviews its reasoning. Operational release and issue status do not establish product acceptance.",
       "acceptance": "Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.",
-      "next": "Collect every retained-state receipt and resolve recorded gaps through the existing owners; accept no product outcome from operational release alone.",
+      "next": "Keep the #265 Flash hold and Q-003 constitutional hold visible; bind any later acceptance to the exact reviewed candidate and the complete archive-only preprod outcome. Reconcile all open M1 issues before closing.",
       "dependencies": [],
       "evidence": [
         {
@@ -1893,11 +1893,11 @@
         ],
         "note": "Registry mode and its current delivery children. The epic retains its own accepted decisions and bounded runs."
       },
-      "owner": "Epic #154 owner",
-      "state": "in-progress",
-      "summary": "Registry mode remains in progress. v0.7.0 publishes foundations, and #156, #157, #173, #177 and #163 are closed. Terminal witness #158, absent custody #178, activation #179 and reader-facing conformance #209 remain open. No connected released-archive registry handoff is claimed from the release tag alone.",
+      "owner": "Singular M1 desk; no current #154 owner pane",
+      "state": "blocked",
+      "summary": "Registry-mode epic #154 remains open without a current owner pane. #156 and #157 are closed; terminal witness #158 remains open, as do associated assurance and custody obligations. Conformance epic #209 has 13 merged PRs but is parked until #199 and #272 close. No connected released-archive registry handoff or full M1 demo acceptance is claimed.",
       "acceptance": "Verify the registry-mode epic acceptance and its cross-ticket contracts, including witness-rows from the released archive; a release alone does not close the epic.",
-      "next": "Target the 8 October review with the exact released artifact, positive and refused edge replay, token and custody effects, and the accepted consumer interface. A missed gate stays open; Cardano KERI mapping is a separate consumer acceptance.",
+      "next": "Reconcile current #154 ownership before new epic work; complete and independently verify #158 and the outstanding custody/conformance obligations against the exact released artifact. A review target or a release tag does not close #154.",
       "dependencies": [
         "m1-preprod-close"
       ],
@@ -1956,9 +1956,9 @@
       },
       "owner": "Epic #199 owner",
       "state": "in-progress",
-      "summary": "Simulator delivery checks (#196, PR #201) and Aiken restructuring (#197, PR #206) are merged. #198 remains open with a preserved local planning commit, a frozen gate and no implementation acceptance. The owner holds ticket coordination under the operator compact-team ruling; #205 remains undispatched.",
+      "summary": "Simulator checks (#196, PR #201) and Aiken restructuring (#197, PR #206) remain merged. Off-chain effects #198 PR #219 merged on 2026-09-25. #205 has no PR: three local commits remain unpushed, T3 is held for the operator Q-003 constitution ruling, and no ticket acceptance is claimed. Project 4 marks epic #199 In Progress.",
       "acceptance": "Land the bounded repairs with rejecting controls and preserved case mappings through the existing entry points; reports name their evidence boundary and gaps.",
-      "next": "Continue #198 under its existing operator team grant, serialized devnet conditions and bounded conformance-file exception. Planning and green ROOT CI do not establish off-chain behavioral acceptance.",
+      "next": "Await the operator Q-003 ruling before #205 T3 continuation, then review the exact candidate and its rejecting controls under the existing owner and auditor gates. The merged #198 component is not release-wide assurance acceptance.",
       "dependencies": [],
       "evidence": [
         {
@@ -1972,6 +1972,10 @@
         {
           "label": "Aiken restructuring merged",
           "url": "https://github.com/lambdasistemi/singular/pull/206"
+        },
+        {
+          "label": "Off-chain effects PR #219 merged",
+          "url": "https://github.com/lambdasistemi/singular/pull/219"
         }
       ]
     },

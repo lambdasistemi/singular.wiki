@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-22T07:15:48.864Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-26T07:37:20.709Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-M1 remains open for the ordered-name escrow demonstration on preprod. The dated 2026-09-22 release permits existing M1 work after retained-state and recovery preservation checks; M4 and the Scala experiment remain paused. Registry mode (#154) and test quality (#199) remain the two active epics. The shared driver (#190), simulator checks (#196) and Aiken test restructuring (#197) have landed. Remaining #178, #209 and #198 work is unaccepted. Historical delivery rows retain their dated evidence; this scoped operational refresh is not a new outcome audit or a current replay of those older receipts.
+Scoped 2026-09-26 release permits the existing Singular M1 desk and named owners to resume after fresh retained-state declarations; M4 and all other sessions remain paused. GitHub M1 is open with 21 open issues. Registry mode #154 remains open (#156 and #157 closed; #158 open), and the expanded ordered-name escrow demo #141, escrow #152 and preprod deployment #153 are not accepted. Assurance epic #199 is in progress after #198 PR219 merged; #205 has no PR and awaits the operator constitutional Q-003 ruling. Epic #209 has 13 merged PRs but remains parked until #199 and #272 close. The #265 Flash worker is parked and disqualified from further product work; its candidate is preserved while an existing auditor reviews reasoning against Haskell/API semantics. No merged assurance PR, scoped release or historical tag establishes the connected archive-only preprod outcome.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -70,7 +70,7 @@ gantt
     t-rep-name-from-spelling The representative NFT is computable from the name [delivered] :done, t-rep-name-from-spelling, 2025-01-04, 1d
     section Live demo — Name Your Address (operator epic 141)
     demo-name-your-address Locked for Alice the live demo of Name Your Address [blocked] :crit, demo-name-your-address, 2025-01-07, 1d
-    over-witness Use registry states and witness tokens across applications [in-progress] :active, over-witness, 2025-01-06, 1d
+    over-witness Use registry states and witness tokens across applications [blocked] :crit, over-witness, 2025-01-06, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -481,13 +481,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Standing obligation. Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey.
 
-**Now — standing:** M1 resumed under the scoped 2026-09-22 release. Owners must preserve retained work and evidence outside temporary storage and reconcile their own children before substantive resumption. Acceptance, staffing and provider holds persist; M4 and the Scala experiment stay paused.
+**Now — standing:** M1 desk resumed under the 2026-09-26 singular-only release after five fresh retained-state declarations. M4 and other sessions remain paused. E199 and E209 changed owner seats without changing their holds; E272 preserves a dirty #265 Flash candidate while an existing auditor reviews its reasoning. Operational release and issue status do not establish product acceptance.
 
 **Acceptance:** Map every open milestone issue or explain its exclusion; preserve scope rulings and operator-owned work; independently assess the product outcome before closing the milestone.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Collect every retained-state receipt and resolve recorded gaps through the existing owners; accept no product outcome from operational release alone.
+**Next:** Keep the #265 Flash hold and Q-003 constitutional hold visible; bind any later acceptance to the exact reviewed candidate and the complete archive-only preprod outcome. Reconcile all open M1 issues before closing.
 
 **Evidence:** [Merged PR #76](https://github.com/lambdasistemi/singular/pull/76), [Merged PR #83](https://github.com/lambdasistemi/singular/pull/83)
 
@@ -561,15 +561,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Active maintenance epic coordinated alongside registry mode. #196 and #197 are independent; #198 depends on accepted merged #190. This does not add a release-wide assurance blocker. [#199](https://github.com/lambdasistemi/singular/issues/199), [#196](https://github.com/lambdasistemi/singular/issues/196), [#197](https://github.com/lambdasistemi/singular/issues/197), [#198](https://github.com/lambdasistemi/singular/issues/198), [#205](https://github.com/lambdasistemi/singular/issues/205).
 
-**Now — in-progress:** Simulator delivery checks (#196, PR #201) and Aiken restructuring (#197, PR #206) are merged. #198 remains open with a preserved local planning commit, a frozen gate and no implementation acceptance. The owner holds ticket coordination under the operator compact-team ruling; #205 remains undispatched.
+**Now — in-progress:** Simulator checks (#196, PR #201) and Aiken restructuring (#197, PR #206) remain merged. Off-chain effects #198 PR #219 merged on 2026-09-25. #205 has no PR: three local commits remain unpushed, T3 is held for the operator Q-003 constitution ruling, and no ticket acceptance is claimed. Project 4 marks epic #199 In Progress.
 
 **Acceptance:** Land the bounded repairs with rejecting controls and preserved case mappings through the existing entry points; reports name their evidence boundary and gaps.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Continue #198 under its existing operator team grant, serialized devnet conditions and bounded conformance-file exception. Planning and green ROOT CI do not establish off-chain behavioral acceptance.
+**Next:** Await the operator Q-003 ruling before #205 T3 continuation, then review the exact candidate and its rejecting controls under the existing owner and auditor gates. The merged #198 component is not release-wide assurance acceptance.
 
-**Evidence:** [#199](https://github.com/lambdasistemi/singular/issues/199), [Simulator checks merged](https://github.com/lambdasistemi/singular/pull/201), [Aiken restructuring merged](https://github.com/lambdasistemi/singular/pull/206)
+**Evidence:** [#199](https://github.com/lambdasistemi/singular/issues/199), [Simulator checks merged](https://github.com/lambdasistemi/singular/pull/201), [Aiken restructuring merged](https://github.com/lambdasistemi/singular/pull/206), [Off-chain effects PR #219 merged](https://github.com/lambdasistemi/singular/pull/219)
 
 ## Delivery scope
 
@@ -811,22 +811,22 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [demo-name-your-address Locked for Alice: the live demo of Name Your Address](#demo-name-your-address) | outcome | Ticketed — [#141](https://github.com/lambdasistemi/singular/issues/141), [#145](https://github.com/lambdasistemi/singular/issues/145), [#133](https://github.com/lambdasistemi/singular/issues/133), [#142](https://github.com/lambdasistemi/singular/issues/142), [#149](https://github.com/lambdasistemi/singular/issues/149), [#134](https://github.com/lambdasistemi/singular/issues/134), [#150](https://github.com/lambdasistemi/singular/issues/150), [#135](https://github.com/lambdasistemi/singular/issues/135), [#136](https://github.com/lambdasistemi/singular/issues/136), [#137](https://github.com/lambdasistemi/singular/issues/137), [#138](https://github.com/lambdasistemi/singular/issues/138), [#151](https://github.com/lambdasistemi/singular/issues/151), [#140](https://github.com/lambdasistemi/singular/issues/140), [#152](https://github.com/lambdasistemi/singular/issues/152), [#139](https://github.com/lambdasistemi/singular/issues/139), [#153](https://github.com/lambdasistemi/singular/issues/153) | blocked | Singular M1 desk |
-| [over-witness Use registry states and witness tokens across applications](#over-witness) | product | Ticketed — [#154](https://github.com/lambdasistemi/singular/issues/154), [#156](https://github.com/lambdasistemi/singular/issues/156), [#157](https://github.com/lambdasistemi/singular/issues/157), [#158](https://github.com/lambdasistemi/singular/issues/158), [#173](https://github.com/lambdasistemi/singular/issues/173), [#177](https://github.com/lambdasistemi/singular/issues/177), [#178](https://github.com/lambdasistemi/singular/issues/178), [#179](https://github.com/lambdasistemi/singular/issues/179), [#183](https://github.com/lambdasistemi/singular/issues/183), [#190](https://github.com/lambdasistemi/singular/issues/190), [#194](https://github.com/lambdasistemi/singular/issues/194), [#195](https://github.com/lambdasistemi/singular/issues/195), [#202](https://github.com/lambdasistemi/singular/issues/202), [#209](https://github.com/lambdasistemi/singular/issues/209), [#211](https://github.com/lambdasistemi/singular/issues/211), [#213](https://github.com/lambdasistemi/singular/issues/213), [#214](https://github.com/lambdasistemi/singular/issues/214), [#218](https://github.com/lambdasistemi/singular/issues/218) | in-progress | Epic #154 owner |
+| [demo-name-your-address Locked for Alice: the live demo of Name Your Address](#demo-name-your-address) | outcome | Ticketed — [#141](https://github.com/lambdasistemi/singular/issues/141), [#145](https://github.com/lambdasistemi/singular/issues/145), [#133](https://github.com/lambdasistemi/singular/issues/133), [#142](https://github.com/lambdasistemi/singular/issues/142), [#149](https://github.com/lambdasistemi/singular/issues/149), [#134](https://github.com/lambdasistemi/singular/issues/134), [#150](https://github.com/lambdasistemi/singular/issues/150), [#135](https://github.com/lambdasistemi/singular/issues/135), [#136](https://github.com/lambdasistemi/singular/issues/136), [#137](https://github.com/lambdasistemi/singular/issues/137), [#138](https://github.com/lambdasistemi/singular/issues/138), [#151](https://github.com/lambdasistemi/singular/issues/151), [#140](https://github.com/lambdasistemi/singular/issues/140), [#152](https://github.com/lambdasistemi/singular/issues/152), [#139](https://github.com/lambdasistemi/singular/issues/139), [#153](https://github.com/lambdasistemi/singular/issues/153), [#174 naming on registry mode](https://github.com/lambdasistemi/singular/issues/174), [#130 late retirement completion](https://github.com/lambdasistemi/singular/issues/130), [#154 registry-mode prerequisite](https://github.com/lambdasistemi/singular/issues/154) | blocked | Singular M1 desk |
+| [over-witness Use registry states and witness tokens across applications](#over-witness) | product | Ticketed — [#154](https://github.com/lambdasistemi/singular/issues/154), [#156](https://github.com/lambdasistemi/singular/issues/156), [#157](https://github.com/lambdasistemi/singular/issues/157), [#158](https://github.com/lambdasistemi/singular/issues/158), [#173](https://github.com/lambdasistemi/singular/issues/173), [#177](https://github.com/lambdasistemi/singular/issues/177), [#178](https://github.com/lambdasistemi/singular/issues/178), [#179](https://github.com/lambdasistemi/singular/issues/179), [#183](https://github.com/lambdasistemi/singular/issues/183), [#190](https://github.com/lambdasistemi/singular/issues/190), [#194](https://github.com/lambdasistemi/singular/issues/194), [#195](https://github.com/lambdasistemi/singular/issues/195), [#202](https://github.com/lambdasistemi/singular/issues/202), [#209](https://github.com/lambdasistemi/singular/issues/209), [#211](https://github.com/lambdasistemi/singular/issues/211), [#213](https://github.com/lambdasistemi/singular/issues/213), [#214](https://github.com/lambdasistemi/singular/issues/214), [#218](https://github.com/lambdasistemi/singular/issues/218) | blocked | Singular M1 desk; no current #154 owner pane |
 
 ### demo-name-your-address
 
 **As the demo audience, I want to watch a policy id chosen, a registry set up, Alice register, set and rotate her address, Bob find and lock funds at it, and the quorum request Over, so that the security story is one hash and a policy id, shown live.**
 
-**Tracking:** Ticketed. All listed demo requirements remain in scope; #174 tracks the subsequent naming application on registry mode and does not erase these requirements. [#141](https://github.com/lambdasistemi/singular/issues/141), [#145](https://github.com/lambdasistemi/singular/issues/145), [#133](https://github.com/lambdasistemi/singular/issues/133), [#142](https://github.com/lambdasistemi/singular/issues/142), [#149](https://github.com/lambdasistemi/singular/issues/149), [#134](https://github.com/lambdasistemi/singular/issues/134), [#150](https://github.com/lambdasistemi/singular/issues/150), [#135](https://github.com/lambdasistemi/singular/issues/135), [#136](https://github.com/lambdasistemi/singular/issues/136), [#137](https://github.com/lambdasistemi/singular/issues/137), [#138](https://github.com/lambdasistemi/singular/issues/138), [#151](https://github.com/lambdasistemi/singular/issues/151), [#140](https://github.com/lambdasistemi/singular/issues/140), [#152](https://github.com/lambdasistemi/singular/issues/152), [#139](https://github.com/lambdasistemi/singular/issues/139), [#153](https://github.com/lambdasistemi/singular/issues/153).
+**Tracking:** Ticketed. All listed demo requirements remain in scope. #154 is the registry prerequisite; #174 tracks naming after registry acceptance; #130 is the missed-window repair. The demo date does not override issue or release acceptance. [#141](https://github.com/lambdasistemi/singular/issues/141), [#145](https://github.com/lambdasistemi/singular/issues/145), [#133](https://github.com/lambdasistemi/singular/issues/133), [#142](https://github.com/lambdasistemi/singular/issues/142), [#149](https://github.com/lambdasistemi/singular/issues/149), [#134](https://github.com/lambdasistemi/singular/issues/134), [#150](https://github.com/lambdasistemi/singular/issues/150), [#135](https://github.com/lambdasistemi/singular/issues/135), [#136](https://github.com/lambdasistemi/singular/issues/136), [#137](https://github.com/lambdasistemi/singular/issues/137), [#138](https://github.com/lambdasistemi/singular/issues/138), [#151](https://github.com/lambdasistemi/singular/issues/151), [#140](https://github.com/lambdasistemi/singular/issues/140), [#152](https://github.com/lambdasistemi/singular/issues/152), [#139](https://github.com/lambdasistemi/singular/issues/139), [#153](https://github.com/lambdasistemi/singular/issues/153), [#174 naming on registry mode](https://github.com/lambdasistemi/singular/issues/174), [#130 late retirement completion](https://github.com/lambdasistemi/singular/issues/130), [#154 registry-mode prerequisite](https://github.com/lambdasistemi/singular/issues/154).
 
-**Now — blocked:** Blocked on registry mode and the remaining naming, escrow and deployment work. The accepted milestone outcome requires payment to the first non-terminal name in an ordered list, including after key recovery, with no clock or refund route.
+**Now — blocked:** Blocked on accepted registry mode #154 and the naming, retirement-completion, escrow, command and preprod steps. The proposed 23 October devnet review and extra 30 October preprod demonstration are targets; the full ordered-name payment, recovery and succession journey is not yet accepted. Cardano KERI identity integration does not depend on naming or escrow.
 
 **Acceptance:** Run the ordered-name escrow demonstration from the downloaded release archive on preprod, covering current-address payment, recovery and succession after permanent retirement; record deployed registry, naming and escrow identities.
 
 **Dependencies:** [m1-preprod-close: Run the original registry and naming lifecycle on preprod](#m1-preprod-close); [over-witness: Use registry states and witness tokens across applications](#over-witness)
 
-**Next:** Complete the registry prerequisites, then the naming and escrow steps and the preprod deployment; ticket order alone is not acceptance.
+**Next:** After #154 acceptance, complete #174, the missed-window repair #130, escrow #152, lock/claim #139 and preprod deployment #153; replay the full connected journey from the downloaded release archive before claiming #141.
 
 **Evidence:** No completion evidence claimed.
 
@@ -836,13 +836,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Registry mode and its current delivery children. The epic retains its own accepted decisions and bounded runs. [#154](https://github.com/lambdasistemi/singular/issues/154), [#156](https://github.com/lambdasistemi/singular/issues/156), [#157](https://github.com/lambdasistemi/singular/issues/157), [#158](https://github.com/lambdasistemi/singular/issues/158), [#173](https://github.com/lambdasistemi/singular/issues/173), [#177](https://github.com/lambdasistemi/singular/issues/177), [#178](https://github.com/lambdasistemi/singular/issues/178), [#179](https://github.com/lambdasistemi/singular/issues/179), [#183](https://github.com/lambdasistemi/singular/issues/183), [#190](https://github.com/lambdasistemi/singular/issues/190), [#194](https://github.com/lambdasistemi/singular/issues/194), [#195](https://github.com/lambdasistemi/singular/issues/195), [#202](https://github.com/lambdasistemi/singular/issues/202), [#209](https://github.com/lambdasistemi/singular/issues/209), [#211](https://github.com/lambdasistemi/singular/issues/211), [#213](https://github.com/lambdasistemi/singular/issues/213), [#214](https://github.com/lambdasistemi/singular/issues/214), [#218](https://github.com/lambdasistemi/singular/issues/218).
 
-**Now — in-progress:** Registry mode remains open. The shared boot-and-fold driver landed in PR #193. Constitution 1.1.0 landed in PR #216. #178 has a preserved draft candidate and one authorized generated-identity repair followed by an unchanged CG03 rerun; the prior failure stopped at setup and did not observe the naming boundary. #209 draft PR #217 remains unaccepted under direct operator work.
+**Now — blocked:** Registry-mode epic #154 remains open without a current owner pane. #156 and #157 are closed; terminal witness #158 remains open, as do associated assurance and custody obligations. Conformance epic #209 has 13 merged PRs but is parked until #199 and #272 close. No connected released-archive registry handoff or full M1 demo acceptance is claimed.
 
 **Acceptance:** Verify the registry-mode epic acceptance and its cross-ticket contracts, including witness-rows from the released archive; a release alone does not close the epic.
 
 **Dependencies:** [m1-preprod-close: Run the original registry and naming lifecycle on preprod](#m1-preprod-close)
 
-**Next:** Observe #178 repair/rerun and checkpoint audit; preserve S2 hold until #209 merges. Reconcile #209 acceptance ownership before claiming epic acceptance; #158 remains independent.
+**Next:** Reconcile current #154 ownership before new epic work; complete and independently verify #158 and the outstanding custody/conformance obligations against the exact released artifact. A review target or a release tag does not close #154.
 
 **Evidence:** [v0.7.0 published](https://github.com/lambdasistemi/singular/releases/tag/v0.7.0), [Shared driver draft PR #193](https://github.com/lambdasistemi/singular/pull/193), [Shared driver landed in PR #193](https://github.com/lambdasistemi/singular/pull/193), [Constitution 1.1.0 landed in PR #216](https://github.com/lambdasistemi/singular/pull/216)
 
@@ -850,6 +850,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `93bb99c5aa37612ffcbe5e3463ebabe984918517e4b6422f0817b16555897fa7`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `6f788eb6009dffaf0b3338fe24c13948c52ea2a7c347f5a2f24b72947c44bd29`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
