@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-28T09:22:20.120Z",
+  "updatedAt": "2026-09-28T09:53:35.375Z",
   "operationalState": "running",
-  "summary": "Operator priority, 28 September: Demo 1 (#301) is the first October8 target — one caller-selected key in one identified fresh open preprod registry becomes Active and then Terminal, from a pinned downloadable artifact with confirmed transactions and bound fresh state observations. Command/archive child #299 and delivery/preprod-evidence child #300 are founded on Project 4 and GitHub M1; a clean issue-backed lane is prepared, but no new command, release or preprod run exists yet. ckeri, Absent activation, terminal witnesses, naming/escrow and full registry/conformance acceptance remain later, not complete. #209 and #272 continue independently; M4 remains paused. #199/#205/#265 are closed and their former Flash/constitution holds are historical. Demo 1 does not close #154, #141 or M1.",
+  "summary": "Operator priority, 28 September: Demo 1 (#301) is the first October8 target — one caller-selected key in one identified fresh open preprod registry becomes Active and then Terminal, from a pinned downloadable artifact with confirmed transactions and bound fresh state observations. Command/archive child #299 and delivery/preprod-evidence child #300 are founded on Project 4 and GitHub M1; a clean issue-backed lane is prepared, but the product CLI, release and preprod run are not delivered. ckeri, Absent activation, terminal witnesses, naming/escrow and full registry/conformance acceptance remain later, not complete. #209 and #272 continue independently; M4 remains paused. #199/#205/#265 are closed and their former Flash/constitution holds are historical. Demo 1 does not close #154, #141 or M1.",
   "groups": [
     {
       "id": "consumer",
@@ -46,7 +46,7 @@
       "group": "demo",
       "title": "Demo 1: insert and terminate one preprod registry entry",
       "persona": "a demo reviewer",
-      "want": "to download the pinned artifact and observe one chosen key in one identified registry become Active then Terminal",
+      "want": "to run ordinary Singular CLI commands from the pinned artifact and observe one chosen key in one identified registry become Active then Terminal",
       "benefit": "the first presentation shows two actual ledger effects without overstating wider registry or KERI readiness",
       "kind": "outcome",
       "tracking": {
@@ -57,7 +57,7 @@
             "url": "https://github.com/lambdasistemi/singular/issues/301"
           },
           {
-            "label": "#299 command and archive proof",
+            "label": "#299 reusable product CLI and archive proof",
             "url": "https://github.com/lambdasistemi/singular/issues/299"
           },
           {
@@ -73,9 +73,9 @@
       },
       "owner": "Singular M1 desk for founding; implementation roster pending operator assignment",
       "state": "in-progress",
-      "summary": "Founding/tracking and a clean #299 lane at main b3cbe15 are complete. Current commands are independent fixed-key scenarios; the new same-registry/key demo1 app, artifact and authorized preprod observations have not been delivered. Existing open application demonstrates mechanics, not identity authorization.",
-      "acceptance": "From a pinned downloadable artifact, confirm one key Active and then Terminal in the same identified preprod registry; retain actual txids, script/policy/registry/key bindings, fresh on-chain state/token/custody observations and chain-point/freshness. Pass the archive and relevant refusal controls and the concrete execution checkpoint before recording.",
-      "next": "Deliver #299 under the operator-selected roster and exact PR297/Cabal overlap disposition, then #300 binds the artifact/public inputs and obtains live execution approval. No new seat or transaction from founding alone.",
+      "summary": "Operator correction: #299 delivers reusable singular registry create/insert/terminate/inspect commands, not a demo-only executable. Separate CLI processes share a saved public registry configuration and validated authenticated state; inspect is read-only. #270 has merged and provides the required component structure. The prepared lane is clean; product CLI/artifact/preprod evidence are not delivered and implementation staffing remains pending.",
+      "acceptance": "From the pinned artifact run create, insert, inspect (Active), terminate, inspect (Terminal) as ordinary independent CLI processes on the same identified registry/key. Validate persisted identities/state against fresh chain commitments and retain confirmed txids and token/custody effects with chain-point/freshness. Pass archive/refusal controls and the concrete preprod execution checkpoint.",
+      "next": "Agree the implementation roster and deliver #299 on the accepted post-#270 layout, then #300 binds the CLI artifact and obtains live execution approval. No special lifecycle implementation in the demo script.",
       "dependencies": [],
       "evidence": []
     },
