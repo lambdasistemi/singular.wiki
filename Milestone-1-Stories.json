@@ -3,7 +3,7 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-28T09:53:35.375Z",
+  "updatedAt": "2026-09-28T15:26:13.629Z",
   "operationalState": "running",
   "summary": "Operator priority, 28 September: Demo 1 (#301) is the first October8 target — one caller-selected key in one identified fresh open preprod registry becomes Active and then Terminal, from a pinned downloadable artifact with confirmed transactions and bound fresh state observations. Command/archive child #299 and delivery/preprod-evidence child #300 are founded on Project 4 and GitHub M1; a clean issue-backed lane is prepared, but the product CLI, release and preprod run are not delivered. ckeri, Absent activation, terminal witnesses, naming/escrow and full registry/conformance acceptance remain later, not complete. #209 and #272 continue independently; M4 remains paused. #199/#205/#265 are closed and their former Flash/constitution holds are historical. Demo 1 does not close #154, #141 or M1.",
   "groups": [
@@ -71,11 +71,11 @@
         ],
         "note": "Operator-founded minimum on 28 September. Two serial boundaries; larger #154/#141 legs remain later/open. No full-#209/#272 or #107 dependency by default."
       },
-      "owner": "Singular M1 desk for founding; implementation roster pending operator assignment",
+      "owner": "Epic #301 owner",
       "state": "in-progress",
-      "summary": "Operator correction: #299 delivers reusable singular registry create/insert/terminate/inspect commands, not a demo-only executable. Separate CLI processes share a saved public registry configuration and validated authenticated state; inspect is read-only. #270 has merged and provides the required component structure. The prepared lane is clean; product CLI/artifact/preprod evidence are not delivered and implementation staffing remains pending.",
+      "summary": "Operator correction: #299 delivers reusable singular registry create/insert/terminate/inspect commands, not a demo-only executable. Separate CLI processes share a saved public registry configuration and validated authenticated state; inspect is read-only. #270 has merged and provides the required component structure. The prepared lane is clean; product CLI/artifact/preprod evidence are not delivered and the epic owner has started under the approved implementation/audit team; implementation and artifact evidence remain pending.",
       "acceptance": "From the pinned artifact run create, insert, inspect (Active), terminate, inspect (Terminal) as ordinary independent CLI processes on the same identified registry/key. Validate persisted identities/state against fresh chain commitments and retain confirmed txids and token/custody effects with chain-point/freshness. Pass archive/refusal controls and the concrete preprod execution checkpoint.",
-      "next": "Agree the implementation roster and deliver #299 on the accepted post-#270 layout, then #300 binds the CLI artifact and obtains live execution approval. No special lifecycle implementation in the demo script.",
+      "next": "Epic #301 delivers #299 through the approved implementer and independent auditor, then #300 binds the actual CLI artifact and seeks the live execution checkpoint. Preserve separate-process state/readback gates; no special lifecycle implementation in the demo script.",
       "dependencies": [],
       "evidence": []
     },
