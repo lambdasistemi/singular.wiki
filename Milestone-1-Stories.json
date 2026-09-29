@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-29T16:02:58.446Z",
+  "updatedAt": "2026-09-29T16:04:48.424Z",
   "operationalState": "running",
-  "summary": "29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while current-root datum/codec/proof/control/lint verification is now released. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 source diagnosis complete and implementation awaiting an explicit role amendment. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
+  "summary": "29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while current-root datum/codec/proof/control/lint verification is now released. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 source diagnosis complete and implementation staffing now explicitly authorized. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
   "groups": [
     {
       "id": "consumer",
@@ -2263,9 +2263,9 @@
       },
       "owner": "Epic #209 owner",
       "state": "in-progress",
-      "summary": "#288/#304 landed through PR #313 and their scoped delivery-team/worktree/ref cleanup is complete with evidence retained. Independent Lean statement readback, final format-controls review and application current-root compatibility remain carried-forward obligations. #281 source diagnosis identifies an unbounded submission verdict wait and tip-only confirmation loop. The proposed local bounded-submit wrapper and negative controls require production/test authorship; the existing diagnosis-only seat awaits an explicit operator role amendment. No subject tests, edits or implementation result accepted.",
+      "summary": "#288/#304 landed through PR #313 and their scoped delivery-team/worktree/ref cleanup is complete with evidence retained. Independent Lean statement readback, final format-controls review and application current-root compatibility remain carried-forward obligations. #281 source diagnosis identifies an unbounded submission verdict wait and tip-only confirmation loop. The operator authorized one GLM coder under the existing Opus ticket owner/final auditor for the shared local bounded-submit wrapper and negative controls; the staffing question is resolved. No subject tests, edits or implementation result accepted.",
       "acceptance": "Close remaining conformance requirements with intended positive/refusal controls, actual elapsed-time/budget/reason observations, shared description consumers and receipt-derived reporting. Resolve carried review obligations before dependent acceptance.",
-      "next": "Obtain the #281 role amendment before implementation; preserve finite elapsed bounds for the whole wait and blocking tip queries, infrastructure classification and successful-path behavior. Then budget CI, refusal agreement and shared-program/receipt migrations remain.",
+      "next": "E209 dispatches and supervises the authorized #281 coder; preserve finite elapsed bounds for the whole wait and blocking tip queries, infrastructure classification and successful-path behavior. Then budget CI, refusal agreement and shared-program/receipt migrations remain.",
       "dependencies": [],
       "evidence": [
         {

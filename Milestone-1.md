@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-29T16:02:58.446Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-29T16:04:48.424Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while current-root datum/codec/proof/control/lint verification is now released. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 source diagnosis complete and implementation awaiting an explicit role amendment. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
+29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while current-root datum/codec/proof/control/lint verification is now released. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 source diagnosis complete and implementation staffing now explicitly authorized. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -617,13 +617,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. #288/#304 merged and cleaned; ten mapped follow-ups remain. This is separate from E301 implementation ownership. [#209](https://github.com/lambdasistemi/singular/issues/209), [#281](https://github.com/lambdasistemi/singular/issues/281), [#280](https://github.com/lambdasistemi/singular/issues/280), [#287](https://github.com/lambdasistemi/singular/issues/287), [#232](https://github.com/lambdasistemi/singular/issues/232), [#233](https://github.com/lambdasistemi/singular/issues/233), [#224](https://github.com/lambdasistemi/singular/issues/224), [#230](https://github.com/lambdasistemi/singular/issues/230), [#231](https://github.com/lambdasistemi/singular/issues/231), [#225](https://github.com/lambdasistemi/singular/issues/225), [#291](https://github.com/lambdasistemi/singular/issues/291), [#288](https://github.com/lambdasistemi/singular/issues/288), [#304](https://github.com/lambdasistemi/singular/issues/304).
 
-**Now — in-progress:** #288/#304 landed through PR #313 and their scoped delivery-team/worktree/ref cleanup is complete with evidence retained. Independent Lean statement readback, final format-controls review and application current-root compatibility remain carried-forward obligations. #281 source diagnosis identifies an unbounded submission verdict wait and tip-only confirmation loop. The proposed local bounded-submit wrapper and negative controls require production/test authorship; the existing diagnosis-only seat awaits an explicit operator role amendment. No subject tests, edits or implementation result accepted.
+**Now — in-progress:** #288/#304 landed through PR #313 and their scoped delivery-team/worktree/ref cleanup is complete with evidence retained. Independent Lean statement readback, final format-controls review and application current-root compatibility remain carried-forward obligations. #281 source diagnosis identifies an unbounded submission verdict wait and tip-only confirmation loop. The operator authorized one GLM coder under the existing Opus ticket owner/final auditor for the shared local bounded-submit wrapper and negative controls; the staffing question is resolved. No subject tests, edits or implementation result accepted.
 
 **Acceptance:** Close remaining conformance requirements with intended positive/refusal controls, actual elapsed-time/budget/reason observations, shared description consumers and receipt-derived reporting. Resolve carried review obligations before dependent acceptance.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Obtain the #281 role amendment before implementation; preserve finite elapsed bounds for the whole wait and blocking tip queries, infrastructure classification and successful-path behavior. Then budget CI, refusal agreement and shared-program/receipt migrations remain.
+**Next:** E209 dispatches and supervises the authorized #281 coder; preserve finite elapsed bounds for the whole wait and blocking tip queries, infrastructure classification and successful-path behavior. Then budget CI, refusal agreement and shared-program/receipt migrations remain.
 
 **Evidence:** [Merged observer/root integration PR #313](https://github.com/lambdasistemi/singular/pull/313)
 
@@ -940,6 +940,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4267a626f0935293dd0e45575266e5600e44b2a960b23157401520f12bf3c23b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8a65efe9f2f4da7229a909ee07fba95aaca5f118848d796a16096c30dfc3777b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
