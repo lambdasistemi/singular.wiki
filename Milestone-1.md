@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-29T16:42:36.944Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-29T16:46:19.659Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while independent current-root model/proof/codec checks passed (35 statements), but the correction for the sole source-pin documentation finding is submitted for independent review; complete candidate acceptance remains pending. The bounded #299 boot-seed publication API/test slice is submitted as draft PR #315; independent audit and exact-head CI remain pending. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
+29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while independent current-root model/proof/codec checks passed (35 statements), but the correction for the sole source-pin documentation finding is submitted for independent review; complete candidate acceptance remains pending. The bounded #299 boot-seed publication API/test slice is submitted as draft PR #315; independent audit approved the narrow funding-preparation candidate, while final exact-head CI and merge guard remain pending. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -944,20 +944,20 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Bounded reference-publication API and regression-test slice; full CLI and archive remain open. Existing draft PR #308 is still planning-only. [#299 preparation API slice](https://github.com/lambdasistemi/singular/issues/299).
 
-**Now — review:** A clean current-main vertical API/test candidate is published as draft PR #315. Local focused tests (5), full component tests (255), formatting, lint and the Nix-built 255-test component passed. Independent exact-head audit and complete CI remain pending; this is not merged or accepted. Historical narrow reviews remain design evidence only. Application-model and historical CLI evidence remain preserved; full ordinary CLI and live boot are not established by this preparation slice.
+**Now — review:** The clean current-main seed-publication API/test candidate in draft PR #315 has independent exact-SHA approval with zero required findings, and the owner accepts that same narrow funding-preparation scope. Reached RED and clean-head focused 5/5, full Cabal and packaged Nix 255/255, formatting and lint evidence were reviewed. Exact-head CI still has a live job; merge guard and owner merge remain pending. This does not establish CLI wiring, boot, lifecycle, archive or chain behavior.
 
 **Acceptance:** Actual publication transaction consumes eligible alternative funding rather than the reserved boot seed; lack of an alternative refuses before submission. Empty reservation preserves existing funding behavior, and an existing matching reference is reused without submission. Execute a meaningful legacy-control regression, component/style/inventory checks and independent exact-head audit; require green CI and merge guard. Map the preserved input to subsequent boot identity derivation without claiming live boot or CLI wiring.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** E301 consumes the independent audit and required exact-head CI, then performs the owner-controlled merge guard. Correct the application source-pin documentation and review the concise full application/CLI plan before production execution.
+**Next:** E301 verifies every required CI job on the unchanged head, then runs its merge guard and decides publication. Keep the full ordinary CLI, application and live journey open.
 
-**Evidence:** [Draft PR #315 — seed publication API/tests, not accepted](https://github.com/lambdasistemi/singular/pull/315)
+**Evidence:** [Draft PR #315 — audit-approved seed preparation, merge pending](https://github.com/lambdasistemi/singular/pull/315)
 
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `0d8ef59ff436b93e5b3b81b68e8096f16a8678196ec3a62ca8088d42f5cf75ad`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `37d254260fafc0f78e0af7983266b07c4065483f59055fc2ee934bf8687e96f5`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
