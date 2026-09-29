@@ -1,6 +1,6 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-29T16:49:57.266Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-29T16:57:43.379Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while the corrected current-root consumer model/proof/codec/docs candidate is independently approved and narrowly owner-accepted (35 statements); draft PR #312 exact-head CI and merge remain pending. The bounded #299 boot-seed publication API/test slice is submitted as draft PR #315; independent audit approved the narrow funding-preparation candidate, while final exact-head CI and merge guard remain pending. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
 
@@ -880,7 +880,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Current revised application story; the open payload does not make token custody or protected fields open. Wider registry/naming/KERI outcomes remain separate. [#301 Demo 1 epic](https://github.com/lambdasistemi/singular/issues/301), [#310 application model/contracts/builders](https://github.com/lambdasistemi/singular/issues/310), [#299 ordinary CLI and archive proof](https://github.com/lambdasistemi/singular/issues/299), [#300 pinned preprod delivery](https://github.com/lambdasistemi/singular/issues/300), [#261 October 8 review card](https://github.com/lambdasistemi/singular/issues/261).
 
-**Now — in-progress:** Historical-root application proofs (33/33) and truthful generated ledger/docs are accepted locally and unpublished. Exact merged main integration is accepted; independent current-root technical checks passed with 35 proved statements, while the corrected current-root consumer model is independently approved and narrowly owner-accepted, with PR #312 CI/merge pending. This is model progress, not delivered contracts, builders, CLI, archive, indexer or preprod acceptance.
+**Now — in-progress:** Historical-root application proofs (33/33) and truthful generated ledger/docs are accepted locally and unpublished. Exact merged main integration is accepted; independent current-root technical checks passed with 35 proved statements, while the corrected current-root consumer model is independently approved and narrowly owner-accepted, with PR #312 CI/merge pending. This is model progress, not delivered contracts, builders, CLI, archive, indexer or preprod acceptance. The full application/ordinary CLI implementation plan is independently approved; no T1–T8 production implementation or connected acceptance has followed.
 
 **Acceptance:** Use one reusable permanent preprod registry and a fresh key through ordinary CLI create/reuse, insert, inspect, arbitrary valid PlutusData payload update inside the protected envelope, inspect, terminate and inspect. Token and original protected deposit stay at the application contract through updates; unauthorized update and early withdrawal refuse. Two independent public indexers find the current token UTxO and exact payload. Same-key duplication and post-Terminal resurrection refuse at the intended script boundaries with accepting controls. Termination confirms burn, Terminal and original deposit return, with request deposits/tips/fees accounted separately. Bind exact artifact, scripts, model, transactions and fresh observations; obtain separate live and publication decisions.
 
@@ -934,7 +934,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [demo1-current-root-model: Bind application proofs and ledger to the current registry](#demo1-current-root-model)
 
-**Next:** Use the accepted current-root consumer definitions. The full validator/codec/builder/ordinary CLI plan is in independent review; owner execution release follows a sound plan verdict. Then implement and independently accept the contracts/builders and their executable correspondence.
+**Next:** Use the accepted current-root consumer definitions. The full validator/codec/builder/ordinary CLI plan has independent approval with zero T1–T8 implementation evidence. Owner execution release remains required. Then implement and independently accept the contracts/builders and their executable correspondence.
 
 **Evidence:** No completion evidence claimed.
 
@@ -958,6 +958,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `7b70eef772ded5cc61f2aa34796037a579860d760b7c5d288a4d0ba5f389100d`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `722bb94f0235d50698fca05e67af526a9ce4a23ab2672ac6adf4217b0916f206`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
