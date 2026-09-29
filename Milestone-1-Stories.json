@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-29T16:46:19.659Z",
+  "updatedAt": "2026-09-29T16:49:57.266Z",
   "operationalState": "running",
-  "summary": "29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while independent current-root model/proof/codec checks passed (35 statements), but the correction for the sole source-pin documentation finding is submitted for independent review; complete candidate acceptance remains pending. The bounded #299 boot-seed publication API/test slice is submitted as draft PR #315; independent audit approved the narrow funding-preparation candidate, while final exact-head CI and merge guard remain pending. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
+  "summary": "29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while the corrected current-root consumer model/proof/codec/docs candidate is independently approved and narrowly owner-accepted (35 statements); draft PR #312 exact-head CI and merge remain pending. The bounded #299 boot-seed publication API/test slice is submitted as draft PR #315; independent audit approved the narrow funding-preparation candidate, while final exact-head CI and merge guard remain pending. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
   "groups": [
     {
       "id": "consumer",
@@ -77,7 +77,7 @@
       },
       "owner": "Epic #301 owner",
       "state": "in-progress",
-      "summary": "Historical-root application proofs (33/33) and truthful generated ledger/docs are accepted locally and unpublished. Exact merged main integration is accepted; independent current-root technical checks passed with 35 proved statements, while the source-pin documentation correction is submitted for independent review and full candidate acceptance remains pending. This is model progress, not delivered contracts, builders, CLI, archive, indexer or preprod acceptance.",
+      "summary": "Historical-root application proofs (33/33) and truthful generated ledger/docs are accepted locally and unpublished. Exact merged main integration is accepted; independent current-root technical checks passed with 35 proved statements, while the corrected current-root consumer model is independently approved and narrowly owner-accepted, with PR #312 CI/merge pending. This is model progress, not delivered contracts, builders, CLI, archive, indexer or preprod acceptance.",
       "acceptance": "Use one reusable permanent preprod registry and a fresh key through ordinary CLI create/reuse, insert, inspect, arbitrary valid PlutusData payload update inside the protected envelope, inspect, terminate and inspect. Token and original protected deposit stay at the application contract through updates; unauthorized update and early withdrawal refuse. Two independent public indexers find the current token UTxO and exact payload. Same-key duplication and post-Terminal resurrection refuse at the intended script boundaries with accepting controls. Termination confirms burn, Terminal and original deposit return, with request deposits/tips/fees accounted separately. Bind exact artifact, scripts, model, transactions and fresh observations; obtain separate live and publication decisions.",
       "next": "Finish accepted current-root binding and application contracts/builders (#310), integrate ordinary CLI/archive controls (#299), then pin and execute the separately authorized preprod/two-indexer journey (#300).",
       "dependencies": [
@@ -2112,19 +2112,19 @@
         "note": "Application-model slice of #310; #288/#304 landed producer changes are enablers, not consumer acceptance."
       },
       "owner": "Epic #301 owner",
-      "state": "review",
-      "summary": "Independent source/metadata audit passed the current-root technical model, 35 statement proofs plus seven equality laws, faithful codec, inline-delivery/no-datum controls, generated evidence and preserved old scenarios. The sole finding concerns the specification/source-bound speech source pin. A clean documentation-only successor now names the actual current import and marks the old pin historical; it is submitted for independent review. The receipt preserves executable/model/proof/corpus/ledger and all 284 cache bindings, with fresh speech/presentation checks. The finding is not yet closed and complete candidate acceptance remains pending. Historical model and Git/source integration acceptance remain separate; no compiled-validator, builder, CLI or live-chain acceptance follows.",
+      "state": "ready",
+      "summary": "The corrected current-root consumer model/proof/codec/corpus/docs candidate is independently approved and narrowly owner-accepted at its exact commit. The sole stale source-pin documentation finding is resolved; 35 statements and seven equality laws have source-bound retained proof evidence, with the documentation correction independently checked. Draft PR #312 carries that exact candidate while CI and merge remain pending. This is consumer model evidence only: full #304 producer acceptance, concrete validator/builders/CLI, archive and chain behavior remain open.",
       "acceptance": "Independently accept the exact new-root application model, all required proofs and generated evidence, preserving arbitrary payload freedom, protected fields, unconditional additive payments and consistency-conditioned spent disappearance. Demonstrate connected inline delivery and no-datum refusal; preserve producer review limits.",
-      "next": "E301 consumes the independent verdict on the two-path documentation-only successor and closes the source-binding finding only if satisfied. The full application/CLI plan is being prepared; plan review and owner execution release remain required before implementation.",
+      "next": "E301 completes exact-head CI and owner-controlled publication of draft PR #312. Consume this accepted consumer model as input to the separately reviewed full application/CLI implementation; do not promote model checks to product evidence.",
       "dependencies": [],
       "evidence": [
         {
-          "label": "Merged registry datum/output-row changes in PR #313",
-          "url": "https://github.com/lambdasistemi/singular/pull/313"
+          "label": "Draft PR #312 — narrow accepted current-root consumer model, merge pending",
+          "url": "https://github.com/lambdasistemi/singular/pull/312"
         },
         {
-          "label": "#310 accepted local model work and remaining product scope",
-          "url": "https://github.com/lambdasistemi/singular/issues/310"
+          "label": "Merged registry root PR #313 — producer scope still separately held",
+          "url": "https://github.com/lambdasistemi/singular/pull/313"
         }
       ]
     },
@@ -2148,9 +2148,9 @@
       },
       "owner": "Epic #301 owner",
       "state": "planned",
-      "summary": "The application model is proved against its historical root. Concrete datum encoding/hash correspondence, compiled application approval/spending scripts, builders and connected development-ledger acceptance remain incomplete. Initial key payload admission is permissive for valid PlutusData; protected envelope and inline destination binding still validate.",
+      "summary": "The corrected current-root consumer model/proofs/docs are accepted locally, while draft PR #312 CI/merge remain pending. Concrete datum encoding/hash correspondence, compiled application approval/spending scripts, builders and connected development-ledger acceptance remain incomplete. Initial key payload admission is permissive for valid PlutusData; protected envelope and inline destination binding still validate.",
       "acceptance": "Round-trip protected control versus arbitrary payload, pin applied/unapplied script identities and parameter counts, test authorized update/termination and intended script refusals with accepting controls, demonstrate same-identity burn/Terminal and original-deposit release on a connected development ledger.",
-      "next": "Consume accepted current-root model binding, then implement and independently accept the contracts/builders and their executable correspondence.",
+      "next": "Use the accepted current-root consumer definitions. The full validator/codec/builder/ordinary CLI plan is in independent review; owner execution release follows a sound plan verdict. Then implement and independently accept the contracts/builders and their executable correspondence.",
       "dependencies": [
         "demo1-current-root-model"
       ],
