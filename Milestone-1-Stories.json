@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-29T16:09:36.606Z",
+  "updatedAt": "2026-09-29T16:26:13.974Z",
   "operationalState": "running",
-  "summary": "29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while a current-root datum/codec/proof/control/lint candidate is submitted for independent review (author reports 35 proved statements). Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
+  "summary": "29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while a current-root datum/codec/proof/control/lint candidate is submitted for independent review (author reports 35 proved statements). A bounded #299 boot-seed publication API/test slice is now authorized for delivery independently of the frozen application-model review. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
   "groups": [
     {
       "id": "consumer",
@@ -2273,6 +2273,32 @@
           "url": "https://github.com/lambdasistemi/singular/pull/313"
         }
       ]
+    },
+    {
+      "id": "demo1-seed-publication",
+      "group": "demo",
+      "title": "Preserve the chosen boot seed when publishing reference scripts",
+      "persona": "a registry operator",
+      "want": "reference-script publication to use eligible alternative funding while preserving the seed chosen for the registry boot",
+      "benefit": "preparation cannot consume the input that determines the registry identity",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#299 preparation API slice",
+            "url": "https://github.com/lambdasistemi/singular/issues/299"
+          }
+        ],
+        "note": "Bounded reference-publication API and regression-test slice; full CLI and archive remain open. Existing draft PR #308 is still planning-only."
+      },
+      "owner": "Epic #301 owner",
+      "state": "in-progress",
+      "summary": "E301 has authorized the existing author to deliver a separate current-main API/test slice. Historical seed-reservation and authenticated-lookup reviews are design evidence only; they are not new-head acceptance. The application-model review candidate and historical CLI lane remain preserved. No implementation, audit, CI or merge result for this new slice is claimed.",
+      "acceptance": "Actual publication transaction consumes eligible alternative funding rather than the reserved boot seed; lack of an alternative refuses before submission. Empty reservation preserves existing funding behavior, and an existing matching reference is reused without submission. Execute a meaningful legacy-control regression, component/style/inventory checks and independent exact-head audit; require green CI and merge guard. Map the preserved input to subsequent boot identity derivation without claiming live boot or CLI wiring.",
+      "next": "E301 delivers the narrow API and tests through independent review and owner-controlled publication; keep full CLI and application acceptance separate.",
+      "dependencies": [],
+      "evidence": []
     }
   ]
 }

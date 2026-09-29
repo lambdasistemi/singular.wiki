@@ -1,8 +1,8 @@
 # On-chain Singular support for cardano-keri
 
-Last reconciled: **2026-09-29T16:09:36.606Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-09-29T16:26:13.974Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
-29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while a current-root datum/codec/proof/control/lint candidate is submitted for independent review (author reports 35 proved statements). Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
+29 September: Demo 1 is a key-controlled application with arbitrary valid PlutusData payload inside a protected inline envelope and a protected deposit held with its token at the application contract. All 33 application statements and the generator-owned proof ledger were accepted against the historical root; exact main integration is accepted, while a current-root datum/codec/proof/control/lint candidate is submitted for independent review (author reports 35 proved statements). A bounded #299 boot-seed publication API/test slice is now authorized for delivery independently of the frozen application-model review. Concrete contracts/builders, connected ordinary CLI, pinned artifact and the preprod/two-indexer journey remain incomplete. Registry observation tickets #288/#304 are merged through #313 and scoped cleanup is complete. #272 code structure and quality is complete; #209 remains active with ten follow-ups and #281 authorized coder now started under its ticket owner/final auditor. October 8 is a review target, not a readiness or release promise. Wider #154/#141/M1 outcomes remain open; M4 remains paused.
 
 > Stories describe outcomes; tickets are delivery containers. The mapping is many-to-many. Unticketed work, decisions and standing obligations are named explicitly. A landed enabler does not mean the product outcome is delivered.
 
@@ -76,6 +76,7 @@ gantt
     demo-name-your-address Locked for Alice the live demo of Name Your Address [blocked] :crit, demo-name-your-address, 2025-01-07, 1d
     over-witness Use registry states and witness tokens across applications [blocked] :crit, over-witness, 2025-01-06, 1d
     demo1-application-contract Keep Alice’s token and deposit at the application contract [planned] :demo1-application-contract, 2025-01-02, 1d
+    demo1-seed-publication Preserve the chosen boot seed when publishing reference scripts [in-progress] :active, demo1-seed-publication, 2025-01-01, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -871,6 +872,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [demo-name-your-address Locked for Alice: the live demo of Name Your Address](#demo-name-your-address) | outcome | Ticketed — [#141](https://github.com/lambdasistemi/singular/issues/141), [#145](https://github.com/lambdasistemi/singular/issues/145), [#133](https://github.com/lambdasistemi/singular/issues/133), [#142](https://github.com/lambdasistemi/singular/issues/142), [#149](https://github.com/lambdasistemi/singular/issues/149), [#134](https://github.com/lambdasistemi/singular/issues/134), [#150](https://github.com/lambdasistemi/singular/issues/150), [#135](https://github.com/lambdasistemi/singular/issues/135), [#136](https://github.com/lambdasistemi/singular/issues/136), [#137](https://github.com/lambdasistemi/singular/issues/137), [#138](https://github.com/lambdasistemi/singular/issues/138), [#151](https://github.com/lambdasistemi/singular/issues/151), [#140](https://github.com/lambdasistemi/singular/issues/140), [#152](https://github.com/lambdasistemi/singular/issues/152), [#139](https://github.com/lambdasistemi/singular/issues/139), [#153](https://github.com/lambdasistemi/singular/issues/153), [#174 naming on registry mode](https://github.com/lambdasistemi/singular/issues/174), [#130 late retirement completion](https://github.com/lambdasistemi/singular/issues/130), [#154 registry-mode prerequisite](https://github.com/lambdasistemi/singular/issues/154) | blocked | Singular M1 desk |
 | [over-witness Use registry states and witness tokens across applications](#over-witness) | product | Ticketed — [#154](https://github.com/lambdasistemi/singular/issues/154), [#156](https://github.com/lambdasistemi/singular/issues/156), [#157](https://github.com/lambdasistemi/singular/issues/157), [#158](https://github.com/lambdasistemi/singular/issues/158), [#173](https://github.com/lambdasistemi/singular/issues/173), [#177](https://github.com/lambdasistemi/singular/issues/177), [#178](https://github.com/lambdasistemi/singular/issues/178), [#179](https://github.com/lambdasistemi/singular/issues/179), [#183](https://github.com/lambdasistemi/singular/issues/183), [#190](https://github.com/lambdasistemi/singular/issues/190), [#194](https://github.com/lambdasistemi/singular/issues/194), [#195](https://github.com/lambdasistemi/singular/issues/195), [#202](https://github.com/lambdasistemi/singular/issues/202), [#209](https://github.com/lambdasistemi/singular/issues/209), [#211](https://github.com/lambdasistemi/singular/issues/211), [#213](https://github.com/lambdasistemi/singular/issues/213), [#214](https://github.com/lambdasistemi/singular/issues/214), [#218](https://github.com/lambdasistemi/singular/issues/218) | blocked | Singular M1 desk; no current #154 owner pane |
 | [demo1-application-contract Keep Alice’s token and deposit at the application contract](#demo1-application-contract) | product | Ticketed — [#310](https://github.com/lambdasistemi/singular/issues/310) | planned | Epic #301 owner |
+| [demo1-seed-publication Preserve the chosen boot seed when publishing reference scripts](#demo1-seed-publication) | enabler | Ticketed — [#299 preparation API slice](https://github.com/lambdasistemi/singular/issues/299) | in-progress | Epic #301 owner |
 
 ### demo1-minimal-preprod
 
@@ -936,10 +938,26 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Evidence:** No completion evidence claimed.
 
+### demo1-seed-publication
+
+**As a registry operator, I want reference-script publication to use eligible alternative funding while preserving the seed chosen for the registry boot, so that preparation cannot consume the input that determines the registry identity.**
+
+**Tracking:** Ticketed. Bounded reference-publication API and regression-test slice; full CLI and archive remain open. Existing draft PR #308 is still planning-only. [#299 preparation API slice](https://github.com/lambdasistemi/singular/issues/299).
+
+**Now — in-progress:** E301 has authorized the existing author to deliver a separate current-main API/test slice. Historical seed-reservation and authenticated-lookup reviews are design evidence only; they are not new-head acceptance. The application-model review candidate and historical CLI lane remain preserved. No implementation, audit, CI or merge result for this new slice is claimed.
+
+**Acceptance:** Actual publication transaction consumes eligible alternative funding rather than the reserved boot seed; lack of an alternative refuses before submission. Empty reservation preserves existing funding behavior, and an existing matching reference is reused without submission. Execute a meaningful legacy-control regression, component/style/inventory checks and independent exact-head audit; require green CI and merge guard. Map the preserved input to subsequent boot identity derivation without claiming live boot or CLI wiring.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** E301 delivers the narrow API and tests through independent review and owner-controlled publication; keep full CLI and application acceptance separate.
+
+**Evidence:** No completion evidence claimed.
+
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `557903e5ffd00a0a775ee64bd6245db97deb021f49dc493d2e1692773836b473`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `f33b8fe73bb7b34a0bec5c1b397de523a17a8d7a278e7ee4fd94c4365d442ec1`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
