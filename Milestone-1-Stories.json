@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-30T11:21:15.793Z",
+  "updatedAt": "2026-09-30T16:53:22.902Z",
   "operationalState": "running",
-  "summary": "30 September: M1 is active. E301’s owner and retained author/auditor have acknowledged resumption on 30 September after restoring and verifying session access, refreshing main and reading constitution 1.11.0. PR #316 remains a bounded landed validator/codec foundation. PR #317 is ready at reviewed 848e22b after bounded owner publication acceptance; fresh exact-head remote CI is running and merge remains pending. Historical adac455 failures are preserved. Exact forward repair 848e22b has independent approval limited to source/package/API correspondence, closing the API navigation finding. The exact clean-clone root CI run at 848e22b exited 0; its earlier worktree formatter-positive failure is retained separately. The owner accepted and published this bounded builder/package/API cut; fresh exact-head remote CI and atomic merge guard remain open. CLI checkpoint 1ede026 remains unaccepted. A fresh isolated devnet journey reports the requested 30-second node-loss timeout at 5ea5085; successor gates, default-timeout live coverage, duplicate/resurrection cage refusals, current-main integration and archive acceptance remain open. The original submitted node-loss journal stays unresolved and untouched. E209 resumed planning and supervision on 30 September after its session access was restored and verified. No child or new execution budget is commissioned. #280’s premise that normal PR CI omits the budget regression is stale: it already runs there. The required mutant-command failure/restored-path success pair remains missing after reconciliation with #273; its narrow control slice awaits an operator team/resource decision. Current main is 17df0cf. Existing accepted model/component slices and #281/#288/#304 merges remain bounded evidence. Full application/CLI, artifact, connected ledger and preprod/two-indexer acceptance remain open. October 8 is a review target. Wider #154/#141/M1 outcomes remain open; M4 remains paused.",
+  "summary": "30 September: M1 remains active and incomplete. The reusable application CLI is proposed in PR #319 at 72f7d7c with independent source approval and ten passing local gates. Its remote archive journey failed because flock was missing; a bounded packaging repair and fresh candidate verification are underway before guarded merge. Public ruling wording must accurately distinguish update from the release burn. The duplicate-carrier case remains visibly uncovered under the explicit operator scope ruling. Release, the permanent preprod registry lifecycle, intended refusal controls, two independent indexer readbacks and recording remain separate required outcomes. E209 delivered #280 through merged PR #318 with its audited mutation/restoration control and exact-head CI. Eight follow-ups and independent review obligations remain, with #287 then #232 recommended and no next child commissioned. M4 remains paused. Landed foundations do not establish the full M1 outcome.",
   "groups": [
     {
       "id": "consumer",
@@ -77,13 +77,26 @@
       },
       "owner": "Epic #301 owner",
       "state": "in-progress",
-      "summary": "Current-root consumer model/proofs/docs, validator/codec and builder/package/API cuts are landed through PR #312, #316 and #317. PR #317 merged as 24ecba3f from reviewed 848e22b with identical tree after independent review, exact-head CI and atomic guard; this is bounded builder acceptance. The clean integrated baseline 4803c85 passed its root and component gates and direct journey. Its create-race control is independently closed: a late create on a different live seed refuses an existing registry, preserves its identity and journal, and an isolated omission control exposes overwrite. Independent full-union review blocks integration on two public-evidence defects: dependent duplication/resurrection claims do not require successful prefix commands and authenticated Active/Terminal state; a phase-1 rejection naming a script can be credited as validator refusal without establishing phase-2 execution. Both require implementation and interpretation controls before acceptance. Later a898b1d passes the normal extracted archive/page/ordinary-process journey, with the earlier missing-page failure retained. Exploratory lifecycle and application-spending controls remain distinct from packaged and independently accepted evidence. The repaired separate-folder settlement pair now refuses short payment and accepts full payment. At 29cd7bd, one run failed after a confirmed termination booking with a time-horizon error and pending request; a fresh rerun reports 55 clauses holding and 20 of 31 cases covered, with 11 not covered. The failed run and unresolved cause remain open; the rerun supplies no waiver. The original older submission also remains unresolved. Full receipt-derived lifecycle, the complete required refusal matrix, process/recovery claims, final candidate gates/source review/CI and owner acceptance remain required. Release, preprod, two public indexers and recording follow their separate checkpoint. Ten later clean-candidate gate sets also passed, including the normal extracted archive journey. The author confirms both evidence-interpreter defects still apply. The page checker must verify all seven ordered commands and detect omission of update and its following inspection; the current five-command predicate leaves that requirement open.",
+      "summary": "Model/proofs/docs, validator/codec and builder/package/API foundations are landed through PR #312, #316 and #317. The reusable CLI is proposed in PR #319 at 72f7d7c: independent source-only approval has zero required findings, and ten exact-head local gates passed. The retained development-node controls report 98/98 clauses and 30/31 live cases, including ordinary-command journal/body admission and seven fresh-publication omission/relabel controls. The duplicated token carrier remains visibly uncovered under the explicit operator ruling, with model and validator tests retained and conditional proof limits. The public ruling sentence still needs to distinguish update from Terminal release burning the token. Remote archive CI failed because flock was absent, followed by a lock-holder setup failure; this failure is not a semantic refusal and the local passes do not override it. A bounded runtime dependency repair and new candidate checks are underway. Earlier failed or unresolved transactions and journals remain retained without automatic retry. The local candidate archive is unpublished despite its 0.7.0 filename. Full CLI acceptance, release and preprod delivery remain open. Read-only preprod preparation identifies unmeasured booking cost under a different cost model, collateral exposure, missing permanent-registry refusal interfaces and authenticated access to a second indexer; these requirements are not waived.",
       "acceptance": "Use one reusable permanent preprod registry and a fresh key through ordinary CLI create/reuse, insert, inspect, arbitrary valid PlutusData payload update inside the protected envelope, inspect, terminate and inspect. Token and original protected deposit stay at the application contract through updates; unauthorized update and early withdrawal refuse. Two independent public indexers find the current token UTxO and exact payload. Same-key duplication and post-Terminal resurrection refuse at the intended script boundaries with accepting controls. Termination confirms burn, Terminal and original deposit return, with request deposits/tips/fees accounted separately. Bind exact artifact, scripts, model, transactions and fresh observations; obtain separate live and publication decisions.",
-      "next": "Repair the evidence interpreters and full seven-command page check with omission controls; diagnose the horizon failure; complete required coverage and final exact-candidate gates, archive evidence and independent review before owner acceptance and the separate preprod checkpoint.",
+      "next": "Complete the bounded packaging repair and public ruling correction; bind the actual forward candidate to independent approval, affected gates, remote CI and guarded merge. Then prepare the pinned release and concrete preprod funding/cost, refusal-interface and two-indexer checkpoint before signing, submission or publication.",
       "dependencies": [
         "demo1-application-contract"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "Proposed reusable CLI PR #319; CI failed at72f7d7c, not merged",
+          "url": "https://github.com/lambdasistemi/singular/pull/319"
+        },
+        {
+          "label": "Failed exact72 archive journey: missing flock, setup exit3",
+          "url": "https://github.com/lambdasistemi/singular/actions/runs/36745669034/job/109991486853"
+        },
+        {
+          "label": "Merged builder/package/API foundation PR #317",
+          "url": "https://github.com/lambdasistemi/singular/pull/317"
+        }
+      ]
     },
     {
       "id": "scalus-feasibility",
@@ -2268,9 +2281,9 @@
       },
       "owner": "Epic #209 owner",
       "state": "in-progress",
-      "summary": "#288/#304 landed through PR #313 and their scoped delivery-team/worktree/ref cleanup is complete with evidence retained. Independent Lean statement readback, final format-controls review and application current-root compatibility remain carried-forward obligations. #281 is complete: audited whole-public-wait repair 8d31827 passed X7 285/2 RED and X8 285/0 GREEN; exact head 09a02d2 passed CI, Registry and Conformance, and PR #314 merged on 29 September as 0ce4569 with issue #281 closed. The accepted bounded waits do not establish a real node withholding its verdict; awaitChain and node reads outside the covered waits remain limits. E209 resumed on 30 September. The operator has approved a local team and unlimited execution budget for the missing #280 control, requiring full SpecKit and an independent online auditor. The ticket owner has started on the clean current main base and owns commissioning its coder and auditor. Normal PR CI already runs the budget regression; the required mutant-command failure/restored-path success pair remains missing. Push and merge authority remain separate.",
+      "summary": "#288/#304 landed through PR #313 and their scoped cleanup preserved the evidence. #281 finite-wait repair landed through PR #314; its bounded waits do not establish a node withholding its verdict. #280 is now delivered through PR #318, merged as a69dad1 with the exact audited tree and producer ancestry retained, and its issue is closed. The retained mutant fails through the actual budget-refusal path while the restored candidate succeeds; independent source/evidence audits, final local gates and exact-head remote CI preceded the guarded merge. Earlier diagnostic pairs remain distinct. Eight follow-ups remain: #287, #230, #231, #232, #233, #224, #225 and #291. Independent Lean statement readback, application current-root compatibility and final format-controls review remain carried obligations before dependent acceptance. The epic is planning only after retiring the completed #280 child; no next child is commissioned.",
       "acceptance": "Close remaining conformance requirements with intended positive/refusal controls, actual elapsed-time/budget/reason observations, shared description consumers and receipt-derived reporting. Resolve carried review obligations before dependent acceptance.",
-      "next": "Execute and independently review the missing #280 control under the approved local commission; preserve existing CI wiring and the Lean readback, application compatibility and format-review obligations.",
+      "next": "Plan #287 traced re-evaluation of the same refused transaction with source/script hashes and a wrong-reason control, then #232 shared-description migration and runner deletion with #291 citation repair. Resolve retained independent review obligations before dependent acceptance; recommendations grant no new execution.",
       "dependencies": [],
       "evidence": [
         {
@@ -2280,6 +2293,10 @@
         {
           "label": "Merged finite waits PR #314",
           "url": "https://github.com/lambdasistemi/singular/pull/314"
+        },
+        {
+          "label": "Merged #280 mutation/restoration evidence PR #318",
+          "url": "https://github.com/lambdasistemi/singular/pull/318"
         }
       ]
     },
