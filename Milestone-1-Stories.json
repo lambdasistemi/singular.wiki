@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-09-30T18:34:40.487Z",
+  "updatedAt": "2026-10-04T16:16:07.888Z",
   "operationalState": "running",
-  "summary": "30 September: M1 remains active and incomplete. The reusable CLI #299 is accepted by its owner, merged through PR #319 as 3f04e50d and closed. Exact174 source approval followed the merge, with zero required findings; the actual chronology is retained. Head-bound local checks and remote workflows succeeded, and the PR evidence attribution is corrected. The public ruling mint/burn clarification is acknowledged and assigned as a forward documentation correction. #300 source implementation now addresses preprod fee/ex-unit evaluation, bounded collateral, permanent-registry refusal controls, the ordinary release artifact and two independent indexers. Funding is observed but grants no public execution or release authority. E209 #287 has an independently reviewed local build candidate and has released capture/replay work through its existing team. Receipt-format and affected model decisions remain held; neither build checks nor source review establish observed refusal reasons or whole-ticket acceptance. #280 is delivered; other conformance review gates remain. M4 stays paused. Landed CLI delivery does not establish full M1.",
+  "summary": "4 October: M1 remains incomplete. The public PR queue has three active indexer slices (#390 interfaces, #391 replay, #392 shared Koios client), one paused conformance draft (#384), two explicitly deferred maintenance drafts (#200/#246), and one automated release proposal (#354). Superseded planning drafts #308/#379 are closed with branches retained. Booking/fold, reject, reclaim and recovery source slices are on main; #362 is closed, while independent public-history operation and the recorded preprod application journey remain unaccepted. #371 is active with a lineage-first TrieState interface and unverified Koios; persistent storage #377 and named-point node alignment #376 are deferred. #233 remains paused with uncovered constructor evidence. v0.9.0 is the latest published release; #354 proposes v0.10.0. Historical naming/simulator deliveries remain bounded to their original revisions. Wider naming/escrow/KERI outcomes and live execution/publication decisions remain separate. See Pull request status for current PR ownership and resume conditions.",
   "groups": [
     {
       "id": "consumer",
@@ -77,28 +77,37 @@
       },
       "owner": "Epic #301 owner",
       "state": "in-progress",
-      "summary": "Application model/proofs/docs, validator/codec and builder foundations landed through PR #312, #316 and #317. The reusable CLI #299 is now accepted by its owner, merged as 3f04e50d via PR #319 from 17436ba and closed. Exact174 source approval returned 17:16:05 after the actual 17:08:21 merge; no pre-merge approval is invented. Two fresh declared-runtime-only checks and exact-head CI/Registry/Conformance workflows passed. The corrected PR body separates these from the ten local 72 gates. Retained development-node controls report 98/98 clauses and 30/31 live cases; the duplicated token carrier remains visibly nonlive/uncovered under the explicit operator ruling, with model/validator tests and conditional proof limits retained. E301 acknowledged the public ruling sentence error and assigned the precise update delta 0/release burn-1 correction to #300. That documentation repair is pending, not already delivered. #300 source work is active on the merged CLI: actual-network evaluation before submission, bounded collateral/return, permanent-registry refusal interfaces, ordinary artifact support and two provider readbacks. A funded fresh wallet is preparation only. Blockfrost credential-reference resolution, accepted release, actual authorized preprod lifecycle/refusals, two-indexer evidence and recording remain required. Old failed/unresolved transactions remain retained without automatic retry.",
+      "summary": "The ordinary CLI #299 landed via PR #319 and is closed. Application model/codec/builders and later booking/fold, reject, reclaim and recovery source cuts are on main; #362 closed on 4 October after #380/#382 merged. Their finite source/devnet evidence does not establish independent operation from public history or the full recorded preprod journey. #371 is active on interfaces, replay and the shared Koios client; it accepts only insertActive/updateTerminal plus reject/reclaim in its registry scope, and cross-actor folding. It does not replace the application’s controller update/termination requirements. #300/#301/#310 remain open. Two-public-provider evidence, full positive/refusal coverage, downloaded artifact bindings, actual preprod execution and recording remain separate acceptance requirements.",
       "acceptance": "Use one reusable permanent preprod registry and a fresh key through ordinary CLI create/reuse, insert, inspect, arbitrary valid PlutusData payload update inside the protected envelope, inspect, terminate and inspect. Token and original protected deposit stay at the application contract through updates; unauthorized update and early withdrawal refuse. Two independent public indexers find the current token UTxO and exact payload. Same-key duplication and post-Terminal resurrection refuse at the intended script boundaries with accepting controls. Termination confirms burn, Terminal and original deposit return, with request deposits/tips/fees accounted separately. Bind exact artifact, scripts, model, transactions and fresh observations; obtain separate live and publication decisions.",
-      "next": "Complete and independently review #300 source and the acknowledged ruling correction. Prepare the actual release/artifact and public preprod cost, collateral, registry, provider and execution checkpoint before signing, submission or publication.",
+      "next": "Consume the owner’s candidate-bound indexer slices, then demonstrate the current CLI public-lineage journey and the separately authorized application/preprod checkpoint. No automatic live GO or release follows from cleanup.",
       "dependencies": [
-        "demo1-application-contract"
+        "demo1-application-contract",
+        "public-history-actors"
       ],
       "evidence": [
         {
-          "label": "Merged CLI PR #319; #299 accepted and closed",
+          "label": "PR #319",
           "url": "https://github.com/lambdasistemi/singular/pull/319"
         },
         {
-          "label": "Failed exact72 archive journey: missing flock, setup exit3",
-          "url": "https://github.com/lambdasistemi/singular/actions/runs/36745669034/job/109991486853"
-        },
-        {
-          "label": "Merged builder/package/API foundation PR #317",
+          "label": "PR #317",
           "url": "https://github.com/lambdasistemi/singular/pull/317"
         },
         {
-          "label": "Successful exact174 Registry workflow after runtime repair",
-          "url": "https://github.com/lambdasistemi/singular/actions/runs/36747923812"
+          "label": "PR #367",
+          "url": "https://github.com/lambdasistemi/singular/pull/367"
+        },
+        {
+          "label": "PR #374",
+          "url": "https://github.com/lambdasistemi/singular/pull/374"
+        },
+        {
+          "label": "PR #380",
+          "url": "https://github.com/lambdasistemi/singular/pull/380"
+        },
+        {
+          "label": "PR #382",
+          "url": "https://github.com/lambdasistemi/singular/pull/382"
         }
       ]
     },
@@ -162,11 +171,11 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #18 owner (Claude Opus), coordinated with epic #17",
-      "state": "in-progress",
-      "summary": "The interface pins the consumer program for every nonempty batch. E17's focused suite has 58 examples, CA01-CA05 and the armed CA04 control pass, and generic5 completes 10/10 with exactly CG11, CG12 and CG19 held. PR #90 is now merged to main as 9c4dee1 with an unchanged previously green product tree; exact-trunk CI is running. The release-assurance census remains open. A010 and A011 acquired real compiler evidence, but root's origin-substitution probe proved the current correspondence gate can consume an unreceipted typed tree. Those adapter controls receive no acceptance credit until capture, plan and receipt custody are bijective. E18's final live consumer journey remains parked behind the verified E17 tagged release.",
+      "owner": "Singular M1 desk; original E17/E18 delivery lanes retired",
+      "state": "planned",
+      "summary": "The original E17/E18 tickets are closed and their accepted releases are recorded in the historical artifact and preprod stories. The old in-flight candidate, trunk-CI and tagged-download instructions are superseded. Their compiler-origin/custody and consumer-correspondence limits are retained as historical evidence; they do not establish acceptance of the current registry-mode or KERI consumer. No implementation lane is active for this wider consumer requirement.",
       "acceptance": "Bind script/policy identities, datum and redeemer encodings, inputs/outputs, executing witnesses, generic operations actually required by cardano-keri, and rejection cases to a coordinated versioned consumer contract. Missing details remain named decisions. Epic release obligation: a versioned, installable executable contract/model scenario package with the agreed consumer interface, canonical construction and encoding specifications, positive/negative scenarios, proof and gate evidence and replay instructions. An integrator obtains this release, runs its contract/scenario entry point and observes accepted transaction shapes and rejected substitutions against the frozen interface. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
-      "next": "Finish exact-trunk CI, repair and land any gate machinery as a small green increment, execute the finite E17 census against trunk, tag and replay the download; then resume E18's final consumer journey.",
+      "next": "Bind any future consumer acceptance to the current model, compiled artifact and conformance receipts through a separately commissioned lane. Do not resume a retired E17/E18 seat from this historical record.",
       "dependencies": [
         "sim-retirement"
       ],
@@ -231,11 +240,11 @@
         ],
         "note": "Preserves the full canonical-registry outcome across the original delivery tickets and the ongoing #80 conformance slice. Closed component tickets do not establish authentic registry association."
       },
-      "owner": "Epic #18 owner (Claude Opus); Epic #17 owns implementation delivery",
-      "state": "in-progress",
-      "summary": "A name must be tied to its authentic registry. E18 has placed the exact-seven guard before side effects and made LT dispatch exclusive. The revised production checker accepts supplied full signed bytes and exposes all four verdict fields. At candidate b7ea916c, all seven node-free semantic gates pass: PV10/PV9 discriminate, the green fixture is all-Right, and four one-change mutants each yield exactly one intended Left. The ledger is 22/22. Final released-candidate registry acceptance or refusal still requires the post-E17 tuple binding and live journey.",
+      "owner": "Singular M1 desk; original E17/E18 delivery lanes retired",
+      "state": "planned",
+      "summary": "The original E17/E18 tickets are closed and their accepted releases are recorded in the historical artifact and preprod stories. The old in-flight candidate, trunk-CI and tagged-download instructions are superseded. Their compiler-origin/custody and consumer-correspondence limits are retained as historical evidence; they do not establish acceptance of the current registry-mode or KERI consumer. No implementation lane is active for this wider consumer requirement.",
       "acceptance": "Executable evidence establishes canonical bootstrap and one initialization, not merely deterministic policy identity; script bindings, authentic root and representative NFT custody are specified and later implemented.",
-      "next": "Let E17 land first; then rebase E18, bind the final seven-validator tuple, observe PV10 from the running node and execute the single candidate-bound lifecycle command before trunk and tagged replay.",
+      "next": "Bind any future consumer acceptance to the current model, compiled artifact and conformance receipts through a separately commissioned lane. Do not resume a retired E17/E18 seat from this historical record.",
       "dependencies": [
         "sim-retirement"
       ],
@@ -296,11 +305,11 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #18 owner (Claude Opus)",
-      "state": "in-progress",
-      "summary": "The producer behavior for checkpoint funding and rejected-owner refunds is now on main in merge commit 9c4dee1, whose tree is identical to the green PR #90 head. Exact-trunk CI, Conformance, MPFS and Documentation release runs are active. The remaining release assurance is not yet accepted: root reproduced an unreceipted compiler-capture substitution false green in the proposed census gate, so its prepared controls are historical observations only. E18's seven node-free semantic gates remain 22/22; final tuple binding and its live candidate-bound node journey remain after the E17 tagged download.",
+      "owner": "Singular M1 desk; original E17/E18 delivery lanes retired",
+      "state": "planned",
+      "summary": "The original E17/E18 tickets are closed and their accepted releases are recorded in the historical artifact and preprod stories. The old in-flight candidate, trunk-CI and tagged-download instructions are superseded. Their compiler-origin/custody and consumer-correspondence limits are retained as historical evidence; they do not establish acceptance of the current registry-mode or KERI consumer. No implementation lane is active for this wider consumer requirement.",
       "acceptance": "Reproducible compiled on-chain evidence exercises the exact agreed consumer transaction shapes and attributable negative controls; an independent review confirms compatibility. A naming demo or model simulation alone is insufficient.",
-      "next": "Complete E17 assurance against exact trunk, land each repository correction independently, tag and replay E17, then execute and release E18 from trunk.",
+      "next": "Bind any future consumer acceptance to the current model, compiled artifact and conformance receipts through a separately commissioned lane. Do not resume a retired E17/E18 seat from this historical record.",
       "dependencies": [
         "consumer-contract",
         "registry-bootstrap",
@@ -375,9 +384,9 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra)",
+      "owner": "Singular M1 desk; original E17/E18 authors retained as historical provenance",
       "state": "delivered",
-      "summary": "The connected claim, recovery, retirement and permanent-Over product slice is now on main at 9c4dee1; its tree exactly matches the green PR #90 head 2321e1b. Trunk workflows are running on the merge commit. Release acceptance remains open because the finite decision census has not run and root's compiler-origin substitution probe invalidated the current correspondence gate's control credit. Released in v0.4.0 on 2026-09-13; every runner replays from the downloaded archive.",
+      "summary": "Historical delivery: absent-name claim was released in v0.4.0 on 13 September, with the original downloaded-archive/devnet evidence recorded here. The older pre-release candidate and running-CI notes are superseded by that delivery. This establishes the original naming revision only; the later registry-mode, ordered-name escrow and current independent-actor requirements remain separate.",
       "acceptance": "Certified permitted construction, exact initial application checkpoint and representative NFT output, permissionless fold and duplicate rejection are exercised on-chain. Certification attests neither identity nor spelling entitlement nor payment destination ownership. Approval reserves no name. Epic release obligation: a versioned on-chain script/policy and contract bundle with test-only transaction construction and replay support for certified claim, permissionless fold, authenticated application state, authorized unfulfilled Insert withdrawal and optional address set/replace/clear. An integrator obtains this release and runs the bounded claim/maintenance journey: claim an absent name, reject a duplicate, observe the exact NFT/checkpoint, maintain its optional destination and exercise the settled withdrawal/refund behavior. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
       "next": "Delivered in v0.4.0 on a devnet. Preprod execution belongs to the M1 close story (m1-preprod-close).",
       "dependencies": [
@@ -427,9 +436,9 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra)",
+      "owner": "Singular M1 desk; original E17/E18 authors retained as historical provenance",
       "state": "delivered",
-      "summary": "The cancellation design and model are released, and the #79 validator repair is landed: only an unfulfilled Insert can retract while Update and Delete remain non-withdrawable. Candidate ledger evidence covers the authorized withdrawal/refund route and retirement-withdrawal refusal. Final combined-artifact review remains open. Released in v0.4.0 on 2026-09-13; every runner replays from the downloaded archive.",
+      "summary": "Historical delivery: unfulfilled claim withdrawal was released in v0.4.0 on 13 September, with the original downloaded-archive/devnet evidence recorded here. The older pre-release candidate and running-CI notes are superseded by that delivery. This establishes the original naming revision only; the later registry-mode, ordered-name escrow and current independent-actor requirements remain separate.",
       "acceptance": "Settle refund recipients, values and fees before implementation; observe authorized withdrawal and rejection of unauthorized withdrawal. Completion-only retirement requests remain non-withdrawable.",
       "next": "Delivered in v0.4.0 on a devnet. Preprod execution belongs to the M1 close story (m1-preprod-close).",
       "dependencies": [
@@ -477,9 +486,9 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra)",
+      "owner": "Singular M1 desk; original E17/E18 authors retained as historical provenance",
       "state": "delivered",
-      "summary": "Recovered-controller maintenance and old-controller refusal are on main at 9c4dee1 with the exact green PR #90 tree. Exact-trunk workflows are running. The six-field compatibility evidence and CA04 provenance field remain accepted; complete decision-census and tagged-download evidence remain release work. Released in v0.4.0 on 2026-09-13; every runner replays from the downloaded archive.",
+      "summary": "Historical delivery: payment-destination maintenance was released in v0.4.0 on 13 September, with the original downloaded-archive/devnet evidence recorded here. The older pre-release candidate and running-CI notes are superseded by that delivery. This establishes the original naming revision only; the later registry-mode, ordered-name escrow and current independent-actor requirements remain separate.",
       "acceptance": "Set, replace and clear require current-controller authorization; NFT and recovery fields are preserved; registry is not mutated. A test harness authenticates checkpoint/NFT/registry bindings. No resolver service or wallet product is promised.",
       "next": "Delivered in v0.4.0 on a devnet. Preprod execution belongs to the M1 close story (m1-preprod-close).",
       "dependencies": [
@@ -530,9 +539,9 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra)",
+      "owner": "Singular M1 desk; original E17/E18 authors retained as historical provenance",
       "state": "delivered",
-      "summary": "The connected recovery outcome is on main at 9c4dee1 with the same tree that passed PR #90 CI, Conformance and MPFS. The fixed-quorum and refusal controls remain prior evidence; exact-trunk workflows are running. Release still requires the corrected compiler-custody gate, finite census and tagged replay. Released in v0.4.0 on 2026-09-13; every runner replays from the downloaded archive.",
+      "summary": "Historical delivery: next-key recovery was released in v0.4.0 on 13 September, with the original downloaded-archive/devnet evidence recorded here. The older pre-release candidate and running-CI notes are superseded by that delivery. This establishes the original naming revision only; the later registry-mode, ordered-name escrow and current independent-actor requirements remain separate.",
       "acceptance": "Settle hash and canonical encoding; reveal committed key-controlled address, verify its payment-key authorization, preserve representative NFT and install a fresh next commitment. Wrong key, replay and unauthorized changes fail. Public master xpub plus index is not adopted.",
       "next": "Delivered in v0.4.0 on a devnet. Preprod execution belongs to the M1 close story (m1-preprod-close).",
       "dependencies": [
@@ -583,9 +592,9 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra)",
+      "owner": "Singular M1 desk; original E17/E18 authors retained as historical provenance",
       "state": "delivered",
-      "summary": "Recovered-name retirement, controller/quorum routes, public reading and permanent Over are on main at 9c4dee1 with the exact previously green tree. Trunk workflows are running. A finite custody/completion census and downloaded tagged replay remain before E17 release acceptance. Released in v0.4.0 on 2026-09-13; every runner replays from the downloaded archive.",
+      "summary": "Historical delivery: personal or quorum retirement was released in v0.4.0 on 13 September, with the original downloaded-archive/devnet evidence recorded here. The older pre-release candidate and running-CI notes are superseded by that delivery. This establishes the original naming revision only; the later registry-mode, ordered-name escrow and current independent-actor requirements remain separate.",
       "acceptance": "Current controller OR fixed-at-registration threshold of public keys authorizes irrevocable representative custody in a completion-only Singular request. Subsequent permissionless fold burns the NFT and marks Over. Insufficient quorum and quorum-only redirection fail. No receiving-script execution is presumed when creating an output. Epic release obligation: a versioned extension of the claim/maintenance on-chain bundle and test-only fixtures covering precommitted control rotation, current-controller OR fixed-quorum permanent retirement, pending custody and completed Over. An integrator starts with a claimed name from the previous release, recovers after losing the everyday key, retires through either authorized route, and observes the permanent refusal of resolution/re-registration after Over. Each release has its own version identity, retrieval/install/replay path, CI checks, owner acceptance under the current no-auditor instruction and explicit limits. The successor consumes its exact accepted artifact; packaging is not deferred wholesale to final integration.",
       "next": "Delivered in v0.4.0 on a devnet. Preprod execution belongs to the M1 close story (m1-preprod-close).",
       "dependencies": [
@@ -640,9 +649,9 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra) with epic #18 consumer checks",
+      "owner": "Singular M1 desk; original E17/E18 authors retained as historical provenance",
       "state": "delivered",
-      "summary": "The product path that reaches permanent Over, burns the authentic representative, refuses reuse and permits a fresh name is on main at 9c4dee1. The merge tree is exactly the green PR #90 tree and trunk workflows are running. The final census and tagged downloaded replay remain open. Released in v0.4.0 on 2026-09-13; every runner replays from the downloaded archive.",
+      "summary": "Historical delivery: permanent Over and no reuse was released in v0.4.0 on 13 September, with the original downloaded-archive/devnet evidence recorded here. The older pre-release candidate and running-CI notes are superseded by that delivery. This establishes the original naming revision only; the later registry-mode, ordered-name escrow and current independent-actor requirements remain separate.",
       "acceptance": "Executable on-chain scenarios reject retirement withdrawal, release, reuse, replay and forbidden redirection; distinguish pending custody from completed Over. Naming excludes Delete without removing generic consumer-required behavior. The protocol verifies authorization, not death or inactivity, and cannot stop payment to a separately saved raw address.",
       "next": "Delivered in v0.4.0 on a devnet. Preprod execution belongs to the M1 close story (m1-preprod-close).",
       "dependencies": [
@@ -798,9 +807,9 @@
       },
       "owner": "Operator through Singular project owner",
       "state": "standing",
-      "summary": "Settled scope: reuse existing Haskell transaction-building and devnet support only; no indexer or separate service.",
+      "summary": "The original restriction to existing transaction/devnet support applied to the first release. It is superseded for the current explicitly authorized #371 provider/history/TrieState lane. A persistent store (#377), shared service and state offloading remain later work.",
       "acceptance": "Reuse the Haskell support in cardano-mpfs-onchain. The separate service and indexer are excluded. No production SDK, wallet integration or resolver service is adopted. Copy source and locks first without compilation; later transaction and devnet execution belongs to the relevant ledger slices.",
-      "next": "Enforce this boundary in active import and functional work.",
+      "next": "Enforce the current #371 scope and explicit provider guarantees; do not use the old no-indexer ruling to block authorized lineage reconstruction.",
       "dependencies": [],
       "evidence": []
     },
@@ -905,11 +914,11 @@
         ],
         "note": "Preserves the full user outcome across original delivery tickets and subsequent conformance repairs; a merged component does not establish the connected journey."
       },
-      "owner": "Epic #16 retired; epic #17 owns local conformance repairs",
+      "owner": "Singular M1 desk; original E16/E17 source delivery retired",
       "state": "landed",
       "summary": "Copied sources, locks and recorded adaptations shipped in v0.3.0. The copy remains the provenance baseline; explicit local patches repair semantic mismatches without changing Lean or refreshing dependencies.",
       "acceptance": "Copy one frozen committed source revision from cardano-mpfs-onchain, preserving licenses, existing locks and file provenance. Exclude the separate service and indexer. No compilation, test execution, factoring, path repair or dependency updates. Record inherited relative paths for later adaptation.",
-      "next": "Preserve baseline-plus-patch reconstruction and generated script identity through #79.",
+      "next": "Preserve baseline-plus-patch provenance when checking the current imported source; the original #79 repair is closed.",
       "dependencies": [],
       "evidence": [
         {
@@ -1199,11 +1208,11 @@
         ],
         "note": "#79 closed after the bounded Modify/retraction repair; residual registry ownership is separately outstanding under active epics #17 and #18."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra)",
+      "owner": "Singular M1 desk; original E17 delivery retired",
       "state": "delivered",
       "summary": "Landed in PR #85; #79 is closed. The bounded acceptance checks and CI passed, and three mutations of the repaired behavior were rejected. Valid processing no longer needs the registry owner, and only Insert requests can retract. A later real-node control also passed. This landing does not establish that every registry path is ownerless; remaining authority and final integration checks stay required.",
       "acceptance": "Valid owner-unsigned Modify succeeds; all other modeled conditions remain enforced; Insert retraction succeeds and Update/Delete retraction refuses; provenance and compiled identities match.",
-      "next": "Preserve the accepted fold/retraction checks while removing residual registry-owner authority and updating affected interfaces. Complete connected naming and consumer conformance against the repaired schema.",
+      "next": "Retain the original accepted fold/retraction evidence. Current generic registry and consumer requirements are tracked separately under #154 and #209.",
       "dependencies": [
         "mpfs-source-baseline"
       ],
@@ -1236,11 +1245,11 @@
         ],
         "note": "Required M1 outcome; remains open until the stated acceptance evidence exists."
       },
-      "owner": "Epic #18 owner (Claude Opus)",
+      "owner": "Singular M1 desk; original onboarding lane retired",
       "state": "landed",
       "summary": "External-node mode, joiner wallet and the onboarding runbook are ticket #78, third in the M1 finish order. Unblocked by the re-scope: no canonical-identity ruling is required for the runner mode; the deployment manifest is written by the preprod close from real values.",
       "acceptance": "A joiner obtains the exact artifact and follows documented transaction, wallet and node instructions through the real required journey; any public-network use follows explicit operational scope.",
-      "next": "Delivered once verified on preprod (#102, close).",
+      "next": "Preserve the landed onboarding evidence and the original preprod closeout; any current artifact replay needs revision-bound checks.",
       "dependencies": [
         "consumer-conformance",
         "lean-acceptance"
@@ -1328,11 +1337,11 @@
         ],
         "note": "Approved by the stakeholder on 2026-09-12; tracked through the existing epics and CG11."
       },
-      "owner": "Epic #17 owner (GPT-6 Astra), with epic #18 owner (Claude Opus) verifying conformance",
-      "state": "review",
-      "summary": "The current producer candidate rejects zero consumed requests and leftover declared actions. The formal candidate now provides a general two-way correspondence proof plus reachable mixed, zero-net and funded-custody histories, rather than relying on the earlier hand-seeded fixtures. The exact empty refusal and legitimate nonempty cases remain under review because agreement with both actual implementation layers and final compiled behavior is still open.",
+      "owner": "Singular M1 desk; no current implementation commission",
+      "state": "planned",
+      "summary": "The earlier E17/E18 candidate review is historical. Its mixed, all-rejected, zero-net and funded-custody cases remain required limits for any current compiled-program acceptance; no active review is claimed here. Ticket closure and later source landings do not by themselves discharge this broader evidence statement.",
       "acceptance": "Given a valid registry, when a fold processes no requests, it is refused and the registry remains unchanged. Valid nonempty processing still works, including a legitimate zero token net. Verify the revised Lean statement, both implementation layers, and compiled behavior with discriminating controls.",
-      "next": "Verify empty and unmatched-action refusals alongside legitimate all-rejected, mixed and zero-net cases at both actual implementation layers and on the final production-built programs, preserving the formal candidate's general proof and reachable histories.",
+      "next": "Rebind the intended empty/unmatched-action refusals and accepting controls to the current model and actual compiled programs before claiming current coverage.",
       "dependencies": [
         "consumer-contract"
       ],
@@ -1451,11 +1460,11 @@
         ],
         "note": "One ticket, one PR, merged and released. Progress is this row's state."
       },
-      "owner": "paolino (desk); Claude Opus 5 worker",
+      "owner": "Singular M1 desk; historical external-node lane retired",
       "state": "landed",
       "summary": "Every runner calls withCardanoNode and owns a devnet. Add --node-socket, --network-magic and --wallet-skey building the same N2C provider; devnet stays the default; funds and collateral checked first with a named diagnostic; docs/consumer-onboarding.md. Operator ruling 2026-09-14: external mode is first-class for the naming runners too; done when register, recovery and retirement rows complete on preprod with the joiner key.",
       "acceptance": "nix run .#li01 -- --node-socket … --network-magic 1 --wallet-skey … completes against a preprod node, or exits with the named funding diagnostic.",
-      "next": "In v0.5.0. Delivered when the naming runners complete against the operator's preprod node (with #102).",
+      "next": "Original #78 and #102 are closed. Retain the v0.5.0 onboarding evidence; current node-less provider delivery is separate.",
       "dependencies": [
         "t91-archive-replay"
       ],
@@ -1660,11 +1669,11 @@
         ],
         "note": "One ticket, one PR. Today every runner publishes its own reference scripts and boots its own registry per run."
       },
-      "owner": "paolino (desk); Codex gpt-6-astra lane (took over after the Opus lane was retired)",
+      "owner": "Singular M1 desk; original deployment lane retired",
       "state": "landed",
       "summary": "A deployment manifest with real values (seed outRef, cage token, applied hashes for both blueprints, reference-script UTxOs, bootstrap tx ids) and its verifier; a deploy command run once from the joiner wallet; a --deployment flag on every runner to attach instead of boot. The trie travels as a mirror file beside the manifest (ruling A-002); rebuilding it from the chain is #107 in the Off-chain optimizations milestone.",
       "acceptance": "deploy run once on preprod; docs/preprod.md merged; register, recovery and retirement rows complete on preprod with --deployment and no fresh boot; verifier confirms node state.",
-      "next": "Code landed. The ticket closes with docs/preprod.md after the preprod deploy.",
+      "next": "Original #102 is closed. Preserve its reference-script/registry deployment identities; it does not authorize a new live transaction.",
       "dependencies": [
         "t78-external-node"
       ],
@@ -1754,11 +1763,11 @@
         "tickets": [],
         "note": "Operator ruling 2026-09-15 reverting the 2026-09-14 practice of merging unaudited (product-first does not drop the audit). Retroactive audits of #122 #112 #106 #121 #109 run now; defects become fix tickets."
       },
-      "owner": "paolino (desk); Grok 4.6 blind auditor",
+      "owner": "Singular M1 desk; independent audit ownership stays with each commissioned lane",
       "state": "standing",
-      "summary": "A blind commit auditor (Grok) read every close-lane and specs PR before merge today: #124 #125 #127 #131 and specs #123 #126 #128 #129 #132; two first-round FAILs with real findings, all repaired. Retroactive audits of #122 #112 #106 #121 #109: PASS, no findings. All five retroactive specs merged. #146 (a second asset in a record disabled recover/retire) fixed in PR #147 the same day: spec first, permanent reproduction tests, audited PASS, merged 1bee7ca.",
+      "summary": "Independent audits and exact-candidate evidence remain delivery obligations. Three indexer PRs are active, #384 is paused, and the remaining maintenance/release PRs have explicit dispositions. No single historical auditor seat is the current repository-wide roster.",
       "acceptance": "No PR in this milestone merges without an audit-<N>-PASS report; five retroactive reports exist.",
-      "next": "No PR pending; the gate is re-armed for the next lane.",
+      "next": "Preserve each lane’s existing audit cadence and final candidate/CI/merge duties. This metadata cleanup adds no audit or implementation seat.",
       "dependencies": [],
       "evidence": [
         {
@@ -1956,7 +1965,7 @@
       },
       "owner": "Singular M1 desk; no current #154 owner pane",
       "state": "blocked",
-      "summary": "Full registry-mode epic #154 remains open for witnesses, Absent custody/activation and wider conformance. The new Demo1 #301 uses a key-controlled payload/deposit application with insertion, updates and termination and does not accept or require completion of this whole story. #209 has resumed planning and supervision; its remaining conformance work and the connected registry handoff remain open.",
+      "summary": "Full registry-mode epic #154 remains open for witnesses, Absent custody/activation and wider conformance. Demo1 #301 is narrower and does not accept this whole story. E209/#233 is paused; other conformance follow-ups and the connected registry handoff remain open.",
       "acceptance": "Verify the registry-mode epic acceptance and its cross-ticket contracts, including witness-rows from the released archive; a release alone does not close the epic.",
       "next": "Keep #158/#178/#179 and wider registry acceptance as later distinct work; coordinate exact cross-ticket contracts without blocking Demo1 on the whole programme.",
       "dependencies": [
@@ -2164,17 +2173,37 @@
         "note": "Concrete encoding, approval/spending duties and reusable builders; model proofs alone do not satisfy this slice."
       },
       "owner": "Epic #301 owner",
-      "state": "in-progress",
-      "summary": "Current-root consumer model/proofs/docs, validator/codec and builder/package/API cuts are landed through PR #312, #316 and #317. PR #317 merged as 24ecba3f from reviewed 848e22b with identical tree after independent review, exact-head CI and atomic guard; this is bounded builder acceptance. The clean integrated baseline 4803c85 passed its root and component gates and direct journey. Its create-race control is independently closed: a late create on a different live seed refuses an existing registry, preserves its identity and journal, and an isolated omission control exposes overwrite. Independent full-union review blocks integration on two public-evidence defects: dependent duplication/resurrection claims do not require successful prefix commands and authenticated Active/Terminal state; a phase-1 rejection naming a script can be credited as validator refusal without establishing phase-2 execution. Both require implementation and interpretation controls before acceptance. Later a898b1d passes the normal extracted archive/page/ordinary-process journey, with the earlier missing-page failure retained. Exploratory lifecycle and application-spending controls remain distinct from packaged and independently accepted evidence. The repaired separate-folder settlement pair now refuses short payment and accepts full payment. At 29cd7bd, one run failed after a confirmed termination booking with a time-horizon error and pending request; a fresh rerun reports 55 clauses holding and 20 of 31 cases covered, with 11 not covered. The failed run and unresolved cause remain open; the rerun supplies no waiver. The original older submission also remains unresolved. Full receipt-derived lifecycle, the complete required refusal matrix, process/recovery claims, final candidate gates/source review/CI and owner acceptance remain required. Release, preprod, two public indexers and recording follow their separate checkpoint. Ten later clean-candidate gate sets also passed, including the normal extracted archive journey. The author confirms both evidence-interpreter defects still apply. The page checker must verify all seven ordered commands and detect omission of update and its following inspection; the current five-command predicate leaves that requirement open.",
+      "state": "blocked",
+      "summary": "Blocked on the remaining current application correspondence and independent public-history acceptance. The current-root model, codec/validator, builders and ordinary CLI foundations landed through #312/#316/#317/#319. Subsequent bounded source cuts cover booking/fold, reject, reclaim and recovery (#367/#374/#380/#382); #362 is closed. Earlier partial/failed lifecycle evidence remains historical, with no automatic promotion of uncovered cases. #310 remains open: final current application/model correspondence, full refusal extent, public-history command wiring, connected independent actors and the preprod product outcome remain separate. A local trie mirror cannot stand in for public state.",
       "acceptance": "Round-trip protected control versus arbitrary payload, pin applied/unapplied script identities and parameter counts, test authorized update/termination and intended script refusals with accepting controls, demonstrate same-identity burn/Terminal and original-deposit release on a connected development ledger.",
-      "next": "Repair the evidence interpreters and full seven-command page check with omission controls; diagnose the horizon failure; complete required coverage and final exact-candidate gates, archive evidence and independent review before owner acceptance and the separate preprod checkpoint.",
+      "next": "Retain the landed model/builders and their exact evidence. Complete the remaining application acceptance and consume the provider/TrieState interface through the owning lanes; bind the full journey to its actual artifact and model.",
       "dependencies": [
         "demo1-current-root-model"
       ],
       "evidence": [
         {
-          "label": "Bounded builder/package/API cut merged at 24ecba3f",
+          "label": "PR #312",
+          "url": "https://github.com/lambdasistemi/singular/pull/312"
+        },
+        {
+          "label": "PR #316",
+          "url": "https://github.com/lambdasistemi/singular/pull/316"
+        },
+        {
+          "label": "PR #317",
           "url": "https://github.com/lambdasistemi/singular/pull/317"
+        },
+        {
+          "label": "PR #319",
+          "url": "https://github.com/lambdasistemi/singular/pull/319"
+        },
+        {
+          "label": "PR #380",
+          "url": "https://github.com/lambdasistemi/singular/pull/380"
+        },
+        {
+          "label": "PR #382",
+          "url": "https://github.com/lambdasistemi/singular/pull/382"
         }
       ]
     },
@@ -2279,28 +2308,48 @@
           {
             "label": "#304",
             "url": "https://github.com/lambdasistemi/singular/issues/304"
+          },
+          {
+            "label": "#385",
+            "url": "https://github.com/lambdasistemi/singular/issues/385"
           }
         ],
-        "note": "#288/#304 merged and cleaned; other mapped follow-ups remain. This is separate from E301 implementation ownership."
+        "note": "Landed enablers remain distinct from the paused #233 outcome and open model/consumer debt."
       },
       "owner": "Epic #209 owner",
-      "state": "in-progress",
-      "summary": "#288/#304 landed through PR #313 and their scoped cleanup preserved the evidence. #281 finite-wait repair landed through PR #314; its bounded waits do not establish a node withholding its verdict. #280 is now delivered through PR #318, merged as a69dad1 with the exact audited tree and producer ancestry retained, and its issue is closed. The retained mutant fails through the actual budget-refusal path while the restored candidate succeeds; independent source/evidence audits, final local gates and exact-head remote CI preceded the guarded merge. Earlier diagnostic pairs remain distinct. Eight follow-ups remain: #287, #230, #231, #232, #233, #224, #225 and #291. Independent Lean statement readback, application current-root compatibility and final format-controls review remain carried obligations before dependent acceptance. #287 now has completed ticket-owner SpecKit and an independently reviewed candidate for its test-owned traced build. Its untraced build reproduces the deployed validator hashes, and build correspondence controls remain part of the passing check. Capture and replay of actual refusals is now released through the existing team. These are local candidate and build results; no published implementation, observed refusal reason or whole-ticket acceptance is credited yet. The receipt-format decision and affected model comparisons remain held.",
+      "state": "blocked",
+      "summary": "Blocked by the explicit E209/#233 pause. Bounded observer/root, finite-wait, budget/refusal, traced-refusal and generic-registry migration work has landed. #287, #232 and #291 are closed; their former in-flight build/capture/migration instructions are superseded. #233 remains paused with public draft #384; local fd35d372 is unpushed and unaccepted. Outcome/size/publication reviews, task stamps, candidate gates, push and exact public CI remain owed. #385 records the constructor refusal exceeding the maximum transaction size (20189 > 16384); that witness is uncovered. Partial Modify/Contribute/Retract evidence does not prove End/Sweep or full constructor coverage. #224/#230/#231/#225 and carried model/consumer obligations remain open.",
       "acceptance": "Close remaining conformance requirements with intended positive/refusal controls, actual elapsed-time/budget/reason observations, shared description consumers and receipt-derived reporting. Resolve carried review obligations before dependent acceptance.",
-      "next": "Execute capture and replay against the same rejected transaction and retained ledger context, test the deployed-trace premise and classify the complete refusal extent. Resolve the operator receipt-format choice before dependent receipt edits; preserve disagreement evidence through the actual CI boundary. Early-reject model/consumer evidence and carried review obligations remain required before affected acceptance. #232 follows.",
+      "next": "Await explicit E209/#233 release, then finish the retained reviews and exact-candidate delivery. Preserve uncovered rows and model/consumer holds; cleanup grants no resume.",
       "dependencies": [],
       "evidence": [
         {
-          "label": "Merged observer/root integration PR #313",
+          "label": "PR #313",
           "url": "https://github.com/lambdasistemi/singular/pull/313"
         },
         {
-          "label": "Merged finite waits PR #314",
+          "label": "PR #314",
           "url": "https://github.com/lambdasistemi/singular/pull/314"
         },
         {
-          "label": "Merged #280 mutation/restoration evidence PR #318",
+          "label": "PR #318",
           "url": "https://github.com/lambdasistemi/singular/pull/318"
+        },
+        {
+          "label": "PR #373",
+          "url": "https://github.com/lambdasistemi/singular/pull/373"
+        },
+        {
+          "label": "PR #378",
+          "url": "https://github.com/lambdasistemi/singular/pull/378"
+        },
+        {
+          "label": "PR #384",
+          "url": "https://github.com/lambdasistemi/singular/pull/384"
+        },
+        {
+          "label": "#385",
+          "url": "https://github.com/lambdasistemi/singular/issues/385"
         }
       ]
     },
@@ -2326,7 +2375,7 @@
       "state": "landed",
       "summary": "The narrow boot-seed reference-publication API/test slice landed on main through PR #315 at merge commit c1532385. Its exact candidate had independent audit approval with no required findings, exact-head CI and merge guard before the owner merge. The real builder preserves a caller-selected seed while publishing scripts by consuming eligible alternative funding; component controls cover no eligible alternative, empty reservation and existing reference reuse. This landed enabler does not show that the CLI invokes it, boots a registry or completes a lifecycle.",
       "acceptance": "Actual publication transaction consumes eligible alternative funding rather than the reserved boot seed; lack of an alternative refuses before submission. Empty reservation preserves existing funding behavior, and an existing matching reference is reused without submission. Execute a meaningful legacy-control regression, component/style/inventory checks and independent exact-head audit; require green CI and merge guard. Map the preserved input to subsequent boot identity derivation without claiming live boot or CLI wiring.",
-      "next": "Consume the landed API in the separately authorized full application/CLI implementation, and verify its actual create/boot path there. Keep the full #299 ticket open until its connected acceptance.",
+      "next": "The boot-seed API is consumed by the landed #299 CLI, now closed. Preserve the exact original boot identity; current full application and independent-history acceptance remain separate.",
       "dependencies": [],
       "evidence": [
         {
@@ -2334,6 +2383,274 @@
           "url": "https://github.com/lambdasistemi/singular/pull/315"
         }
       ]
+    },
+    {
+      "id": "public-history-actors",
+      "group": "demo",
+      "title": "Operate one registry without sharing another actor’s files",
+      "persona": "a Singular operator",
+      "want": "operate one registry without sharing another actor’s files",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "outcome",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#371",
+            "url": "https://github.com/lambdasistemi/singular/issues/371"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "E371 owner, under E301",
+      "state": "in-progress",
+      "summary": "E371 is active since 4 October 09:35Z. Unverified Koios, no node/local index/shared directory; TrieState and complete public lineage first. Demo1 registry scope: insertActive/updateTerminal, reject/reclaim, and cross-actor folding. Other five registry edges, persistent caching and controller application operations are outside this epic’s acceptance.",
+      "acceptance": "Rebuild usable trie/proofs from complete public lineage, resolve request data and ordered fold actions, apply accepted actions only, check each root and refuse missing/forked/inconsistent history. Demonstrate the scoped CLI journey across independent actors; do not claim ledger authentication from an unverified provider.",
+      "next": "Finish interface/client/replay integration and candidate-bound command/actor evidence; separate source landing from the actual preprod outcome.",
+      "dependencies": [
+        "ledger-provider-interface",
+        "koios-shared-client",
+        "registry-lineage-replay"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "ledger-provider-interface",
+      "group": "consumer",
+      "title": "Obtain ledger and trie state through an explicit backend interface",
+      "persona": "a Singular operator",
+      "want": "obtain ledger and trie state through an explicit backend interface",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#383",
+            "url": "https://github.com/lambdasistemi/singular/issues/383"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "E371 / ticket #383",
+      "state": "in-progress",
+      "summary": "PR #390 is the first interface slice, now based on main after #382. Local evaluation/time conversion, provider switch and final evidence are later slices. No complete hosted provider or live-demo claim is made.",
+      "acceptance": "Backend-neutral ledger/TrieState operations expose registry identity, declared view/point, usable state/proofs, root and explicit refusal/coverage. Keep verification/witness types separate; Demo1 is unverified and unbound.",
+      "next": "Land the owner-approved first slice with its exact-head CI; continue the remaining slices under the existing mandate.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR #390",
+          "url": "https://github.com/lambdasistemi/singular/pull/390"
+        }
+      ]
+    },
+    {
+      "id": "koios-shared-client",
+      "group": "consumer",
+      "title": "Retrieve ledger data through one shared Koios client",
+      "persona": "a Singular operator",
+      "want": "retrieve ledger data through one shared Koios client",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#389",
+            "url": "https://github.com/lambdasistemi/singular/issues/389"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "E371 / ticket #389",
+      "state": "in-progress",
+      "summary": "PR #392 is active. The shared HTTP/wire-client slice runs in parallel on main. Provider-instance integration depends on the #383 switch; it is not an independent second decoder/client.",
+      "acceptance": "The shared client exposes the declared Koios wire contract, explicit errors and required live provider operations with bounded evidence.",
+      "next": "Finish the shared-client slice; integrate the provider instance once the interface switch is available.",
+      "dependencies": [
+        "ledger-provider-interface"
+      ],
+      "evidence": [
+        {
+          "label": "PR #392",
+          "url": "https://github.com/lambdasistemi/singular/pull/392"
+        }
+      ]
+    },
+    {
+      "id": "registry-lineage-replay",
+      "group": "consumer",
+      "title": "Rebuild registry tries from the full public transaction lineage",
+      "persona": "a Singular operator",
+      "want": "rebuild registry tries from the full public transaction lineage",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#381",
+            "url": "https://github.com/lambdasistemi/singular/issues/381"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "E371 / ticket #381",
+      "state": "in-progress",
+      "summary": "PR #391 is active and stacked on #390’s interface branch. Finite replay/devnet evidence is separate from public Koios execution and CLI wiring. Cross-actor acceptance concerns folding; application controller updates are not added to this ticket.",
+      "acceptance": "Start at creation, decode transactions and spent request data, preserve action ordering, apply accepted actions only and check creation/every-fold roots. Missing, forked or inconsistent history refuses explicitly.",
+      "next": "Retarget after #390 lands and bind fresh candidate CI; finish provider/command wiring and the independent-actor journey.",
+      "dependencies": [
+        "ledger-provider-interface"
+      ],
+      "evidence": [
+        {
+          "label": "PR #391",
+          "url": "https://github.com/lambdasistemi/singular/pull/391"
+        }
+      ]
+    },
+    {
+      "id": "persistent-index-later",
+      "group": "deferred",
+      "title": "Reuse a persistent local index after correctness is established",
+      "persona": "a Singular operator",
+      "want": "reuse a persistent local index after correctness is established",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#377",
+            "url": "https://github.com/lambdasistemi/singular/issues/377"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "Singular M1 desk; no active #377 lane",
+      "state": "planned",
+      "summary": "Parked outside Demo1. Socket-indexer planning draft #379 is closed as withdrawn; the persistent-store requirement remains open. It is not a prerequisite of #381.",
+      "acceptance": "A future authorized persistent-store lane meets its own sequential catch-up, lock, rollback and coverage requirements.",
+      "next": "Await explicit later intake; preserve the branch and withdrawn plan as historical evidence.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR #379",
+          "url": "https://github.com/lambdasistemi/singular/pull/379"
+        }
+      ]
+    },
+    {
+      "id": "named-point-node-view",
+      "group": "deferred",
+      "title": "Bind node facts and index reads to the same block",
+      "persona": "a Singular operator",
+      "want": "bind node facts and index reads to the same block",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#376",
+            "url": "https://github.com/lambdasistemi/singular/issues/376"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "Singular M1 desk",
+      "state": "planned",
+      "summary": "Deferred behind upstream named-point acquisition and snapshot reporting. The accepted interim node/indexer mismatch remains a stated limit; node-less unverified Koios does not satisfy this stronger contract.",
+      "acceptance": "Acquire node facts at the snapshot block or explicitly refuse; advancing the chain must falsify mixed-block reads.",
+      "next": "Schedule only under an explicit later scope; retain the interim guarantee.",
+      "dependencies": [],
+      "evidence": []
+    },
+    {
+      "id": "demo-indexer-readback",
+      "group": "demo",
+      "title": "Read the demo asset back through the local UTxO indexer",
+      "persona": "a Singular operator",
+      "want": "read the demo asset back through the local UTxO indexer",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#351",
+            "url": "https://github.com/lambdasistemi/singular/issues/351"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "Singular M1 desk",
+      "state": "planned",
+      "summary": "Open additional local-indexer readback work, separate from #371’s current node-less Koios backend. No preprod daemon or accepted readback is claimed.",
+      "acceptance": "Record exact output/datum/point and lag with honest/tampered controls; a same-node indexer is not an independent public provider.",
+      "next": "Keep mapped for later intake and do not block current #371 on this additional readback.",
+      "dependencies": [],
+      "evidence": []
+    },
+    {
+      "id": "negative-command-host",
+      "group": "demo",
+      "title": "Reach intended chain refusals through the negative command host",
+      "persona": "a Singular operator",
+      "want": "reach intended chain refusals through the negative command host",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#358",
+            "url": "https://github.com/lambdasistemi/singular/issues/358"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "E301 scheduling; no active #358 lane",
+      "state": "planned",
+      "summary": "Open executable/refusal matrix; no active implementation lane is asserted. Source safeguards and a polite client refusal cannot substitute for the named on-chain refusal.",
+      "acceptance": "The same commands plus bounded attack forms reach their intended script refusal with accepting controls and truthful verdict/context evidence.",
+      "next": "Re-intake through E301 when explicitly released and bind to the current provider/CLI interface.",
+      "dependencies": [
+        "public-history-actors"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "two-player-preprod",
+      "group": "demo",
+      "title": "Record Alice and Bob operating the preprod application",
+      "persona": "a Singular operator",
+      "want": "record Alice and Bob operating the preprod application",
+      "benefit": "the capability and its evidence limits are explicit",
+      "kind": "outcome",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#359",
+            "url": "https://github.com/lambdasistemi/singular/issues/359"
+          }
+        ],
+        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+      },
+      "owner": "E301 scheduling; no active preprod take",
+      "state": "blocked",
+      "summary": "Blocked on the negative host, independent public state and the concrete live/artifact checkpoint. #360/#362 source prerequisites are closed; their closure does not demonstrate the recorded two-player scenario.",
+      "acceptance": "Run the published positive/refusal sequence from the downloaded archive with distinct actors, confirmed receipts, provider readbacks, correct costs and explicit live GO.",
+      "next": "Complete prerequisites and obtain the separate live checkpoint; preserve pending bookings and historical failures.",
+      "dependencies": [
+        "negative-command-host",
+        "public-history-actors",
+        "demo1-application-contract"
+      ],
+      "evidence": []
     }
   ]
 }
