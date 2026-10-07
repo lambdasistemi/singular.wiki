@@ -1,24 +1,18 @@
 # Pull request status
 
-Snapshot: 2026-10-04T16:16:07.888Z. Seven open PRs after the operator-authorized cleanup. This is a delivery queue, not a product acceptance count.
+**Snapshot: 7 October 2026.** Main is [25c79a01](https://github.com/lambdasistemi/singular/tree/25c79a018c5526f0f08cce8074cc5d86013811d8), with successful CI, Registry and Conformance runs. This is the current delivery queue, not a product acceptance count. The [milestone](Milestone-1) and [demo page](Demo-Path-2026-2027) retain the coverage gaps left by CI restructuring.
 
-| PR | State | Owner | Scope and next condition |
-| --- | --- | --- | --- |
-| [#390](https://github.com/lambdasistemi/singular/pull/390) | Active | E371 / #383 | First interface slice. Later provider/evaluation slices remain open. |
-| [#391](https://github.com/lambdasistemi/singular/pull/391) | Active | E371 / #381 | Stacked on #390. Retarget and fresh CI follow its landing; command/actor journey remains. |
-| [#392](https://github.com/lambdasistemi/singular/pull/392) | Active | E371 / #389 | Shared Koios client in parallel; provider integration depends on #383. |
-| [#384](https://github.com/lambdasistemi/singular/pull/384) | Paused | E209 / #233 | Explicit release required; retained local candidate/reviews/coverage gaps are in the PR body. |
-| [#200](https://github.com/lambdasistemi/singular/pull/200) | Deferred | M1 scheduling / #195 | New intake and current-main checks required; no active worker. |
-| [#246](https://github.com/lambdasistemi/singular/pull/246) | Deferred | M1 scheduling | External project setup and current-main checks remain unverified; no active worker. |
-| [#354](https://github.com/lambdasistemi/singular/pull/354) | Release proposal | release-please / delivery owner | Automated v0.10.0 proposal; bot body retained. Latest published release is v0.9.0. |
+| PR | Public state | Scope and next condition |
+|---|---|---|
+| [#460](https://github.com/lambdasistemi/singular/pull/460) | Open; three failed checks at 6de04fb9 | Provider cleanup/read evidence. Bounded journey and node/boot/insert/config failures make the E2E aggregate red. Local repairs need their own review, published candidate and hosted results. Full original acceptance remains held. |
+| [#433](https://github.com/lambdasistemi/singular/pull/433) | Draft; red historical head 6939c8a8 | Separate-terminal harness. Public request data and state-token joining remain dependencies; no completed independent-actor outcome. |
+| [#421](https://github.com/lambdasistemi/singular/pull/421) | Draft; red historical head ddcff12e | Public datum/fold inputs. Current local implementation is distinct from the published candidate. Resolve its citation-check failure and complete current-head integration. |
+| [#418](https://github.com/lambdasistemi/singular/pull/418) | Draft; red historical head 88763d37 | Typed command narration; local work continues beyond the public draft. |
+| [#384](https://github.com/lambdasistemi/singular/pull/384) | Paused draft | E209/#233 remains paused; public intake checks do not accept its retained local implementation or uncovered constructor evidence. |
+| [#354](https://github.com/lambdasistemi/singular/pull/354) | Automated release proposal | Proposes v0.10.0; v0.9.0 remains the latest published release. Release readiness is a separate decision. |
+| [#246](https://github.com/lambdasistemi/singular/pull/246) | Deferred draft; historical lint failure | Project tracking maintenance requires a fresh intake and current-main checks. |
+| [#200](https://github.com/lambdasistemi/singular/pull/200) | Deferred draft | Commit-subject maintenance requires a fresh intake; not active demo delivery. |
 
-## Superseded planning drafts
+Interface/client/replay PRs #390/#391/#392 and later #402/#410/#411 are merged. The fold-control and attach-window repairs #440/#434 are merged. Their source landings do not close #381/#383/#389 or the Demo 1 outcome.
 
-- [#308](https://github.com/lambdasistemi/singular/pull/308) is closed: ordinary CLI #299 was delivered through [#319](https://github.com/lambdasistemi/singular/pull/319). Closing this draft does not complete #300/#301.
-- [#379](https://github.com/lambdasistemi/singular/pull/379) is closed: its socket-indexer plan was withdrawn. [#377](https://github.com/lambdasistemi/singular/issues/377) stays open and parked for future persistent storage.
-
-Both source branches and all worktrees/receipts are retained. No implementation was merged, restarted or released by this cleanup. Each remaining PR has a status label; historical CI stays bound to the candidate that actually ran it. Active workers may publish new heads after this snapshot.
-
-The [milestone story register](Milestone-1) maps every currently open M1 issue. Current dependencies: #383 interface first; #389 shared-client work can run in parallel, with provider integration after the switch; #381 is stacked on the interface and still needs command and independent-actor evidence. #376/#377 are later work. E209/#233 remains paused.
-
-[Main source](https://github.com/lambdasistemi/singular/tree/4bba895c7923774a54838ca55908e42178835fb8) contains the merged #380/#382 slices; the old missing-clips blocker is historical. [v0.9.0](https://github.com/lambdasistemi/singular/releases/tag/v0.9.0) remains the latest published artifact. Neither source landing nor ticket closure proves the full current preprod or KERI outcome.
+The retired planning drafts #308 and #379 remain closed. The ordinary CLI landed through #319; persistent indexing #377 remains parked. Historical checks stay bound to their actual candidate; an old red PR head does not contradict green current main, and green current main does not validate an unpublished local candidate.

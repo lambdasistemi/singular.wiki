@@ -3,9 +3,9 @@
   "title": "On-chain Singular support for cardano-keri",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-04T16:16:07.888Z",
+  "updatedAt": "2026-10-07T09:17:34.649Z",
   "operationalState": "running",
-  "summary": "4 October: M1 remains incomplete. The public PR queue has three active indexer slices (#390 interfaces, #391 replay, #392 shared Koios client), one paused conformance draft (#384), two explicitly deferred maintenance drafts (#200/#246), and one automated release proposal (#354). Superseded planning drafts #308/#379 are closed with branches retained. Booking/fold, reject, reclaim and recovery source slices are on main; #362 is closed, while independent public-history operation and the recorded preprod application journey remain unaccepted. #371 is active with a lineage-first TrieState interface and unverified Koios; persistent storage #377 and named-point node alignment #376 are deferred. #233 remains paused with uncovered constructor evidence. v0.9.0 is the latest published release; #354 proposes v0.10.0. Historical naming/simulator deliveries remain bounded to their original revisions. Wider naming/escrow/KERI outcomes and live execution/publication decisions remain separate. See Pull request status for current PR ownership and resume conditions.",
+  "summary": "7 October: M1 and Demo 1 remain incomplete. Demo 1 work resumed; E209/#233 remains paused. Main 25c79a01 has successful CI, Registry and Conformance runs after the 6 October replay repairs and CI restructuring. Green covers the checks currently scheduled: ordinary refusal controls and several recovery scenarios remain absent or unresolved (#441/#449/#451). Alice and Bob must start in separate empty directories, using a chain-generated registry page and Koios, with no creator files. Public replay and Koios routing have landed; public fold inputs (#419), joining from the state token (#437), batch folding (#396), separate-actor evidence (#381) and narration (#416) remain in progress. Provider cleanup PR #460 is unmerged with three failed checks; local repair evidence does not replace hosted results. A coordinated breaking release, authorized new preprod registry and recorded two-terminal rehearsal remain ahead. v0.9.0 is the latest published release; #354 proposes v0.10.0. The 8 October review is a target, not a completion promise. Historical naming deliveries do not complete the wider registry, escrow or KERI outcomes.",
   "groups": [
     {
       "id": "consumer",
@@ -33,11 +33,11 @@
     },
     {
       "id": "finish",
-      "title": "Finish M1 — one bar per ticket"
+      "title": "Historical release and preprod evidence"
     },
     {
       "id": "demo",
-      "title": "Live demo — Name Your Address (operator epic #141)"
+      "title": "Demo 1 and later application journeys"
     }
   ],
   "stories": [
@@ -77,12 +77,16 @@
       },
       "owner": "Epic #301 owner",
       "state": "in-progress",
-      "summary": "The ordinary CLI #299 landed via PR #319 and is closed. Application model/codec/builders and later booking/fold, reject, reclaim and recovery source cuts are on main; #362 closed on 4 October after #380/#382 merged. Their finite source/devnet evidence does not establish independent operation from public history or the full recorded preprod journey. #371 is active on interfaces, replay and the shared Koios client; it accepts only insertActive/updateTerminal plus reject/reclaim in its registry scope, and cross-actor folding. It does not replace the application’s controller update/termination requirements. #300/#301/#310 remain open. Two-public-provider evidence, full positive/refusal coverage, downloaded artifact bindings, actual preprod execution and recording remain separate acceptance requirements.",
+      "summary": "The ordinary CLI, application foundations, Koios routing and public-history replay are on main. The revised demonstration starts Alice and Bob in independent empty directories from the registry page and Koios. Neither receives registry.json, an envelope file or another actor’s local state. Public datum delivery (#419), state-token discovery/page (#437), folding concurrent requests (#396) and separate-actor controls remain incomplete. Main’s restored archive and attach jobs pass, but incomplete refusal/recovery coverage is retained explicitly. No completed recording or acceptance of this revised preprod journey is claimed.",
       "acceptance": "Use one reusable permanent preprod registry and a fresh key through ordinary CLI create/reuse, insert, inspect, arbitrary valid PlutusData payload update inside the protected envelope, inspect, terminate and inspect. Token and original protected deposit stay at the application contract through updates; unauthorized update and early withdrawal refuse. Two independent public indexers find the current token UTxO and exact payload. Same-key duplication and post-Terminal resurrection refuse at the intended script boundaries with accepting controls. Termination confirms burn, Terminal and original deposit return, with request deposits/tips/fees accounted separately. Bind exact artifact, scripts, model, transactions and fresh observations; obtain separate live and publication decisions.",
-      "next": "Consume the owner’s candidate-bound indexer slices, then demonstrate the current CLI public-lineage journey and the separately authorized application/preprod checkpoint. No automatic live GO or release follows from cleanup.",
+      "next": "Complete and integrate the current actor, datum, join and batch work; resolve evidence gaps; bind one breaking release and obtain authorization for the new preprod registry before the two-terminal rehearsal.",
       "dependencies": [
         "demo1-application-contract",
-        "public-history-actors"
+        "public-history-actors",
+        "public-fold-inputs",
+        "join-from-state-token",
+        "fold-concurrent-requests",
+        "command-narration"
       ],
       "evidence": [
         {
@@ -90,24 +94,24 @@
           "url": "https://github.com/lambdasistemi/singular/pull/319"
         },
         {
-          "label": "PR #317",
-          "url": "https://github.com/lambdasistemi/singular/pull/317"
+          "label": "PR #410",
+          "url": "https://github.com/lambdasistemi/singular/pull/410"
         },
         {
-          "label": "PR #367",
-          "url": "https://github.com/lambdasistemi/singular/pull/367"
+          "label": "PR #411",
+          "url": "https://github.com/lambdasistemi/singular/pull/411"
         },
         {
-          "label": "PR #374",
-          "url": "https://github.com/lambdasistemi/singular/pull/374"
+          "label": "PR #434",
+          "url": "https://github.com/lambdasistemi/singular/pull/434"
         },
         {
-          "label": "PR #380",
-          "url": "https://github.com/lambdasistemi/singular/pull/380"
+          "label": "PR #440",
+          "url": "https://github.com/lambdasistemi/singular/pull/440"
         },
         {
-          "label": "PR #382",
-          "url": "https://github.com/lambdasistemi/singular/pull/382"
+          "label": "Hosted run 37514830806",
+          "url": "https://github.com/lambdasistemi/singular/actions/runs/37514830806"
         }
       ]
     },
@@ -2141,7 +2145,7 @@
       "state": "landed",
       "summary": "The corrected current-root consumer model/proof/codec/corpus/docs slice landed on main through PR #312 at merge commit de343005. It had an independent consolidated exact-SHA verdict with zero required findings, narrow owner acceptance, exact-head CI and merge guard. The source-pin finding is resolved, and retained proof evidence binds 35 statements and seven equality laws to the current imported root. This landed consumer enabler does not accept full #304 producer behavior or a compiled validator, builder, CLI, archive or chain journey.",
       "acceptance": "Independently accept the exact new-root application model, all required proofs and generated evidence, preserving arbitrary payload freedom, protected fields, unconditional additive payments and consistency-conditioned spent disappearance. Demonstrate connected inline delivery and no-datum refusal; preserve producer review limits.",
-      "next": "Use the landed current-root consumer definitions in the owner-authorized T1–T8 implementation. Bind the product lane to the actual merged main before final integrated gates; independently establish concrete contract/model correspondence.",
+      "next": "Retain the landed model and proof bindings; judge the current public-datum, provider and independent-actor changes against their exact accepted model revisions. This historical enabler does not release later behavior or live execution.",
       "dependencies": [],
       "evidence": [
         {
@@ -2174,9 +2178,9 @@
       },
       "owner": "Epic #301 owner",
       "state": "blocked",
-      "summary": "Blocked on the remaining current application correspondence and independent public-history acceptance. The current-root model, codec/validator, builders and ordinary CLI foundations landed through #312/#316/#317/#319. Subsequent bounded source cuts cover booking/fold, reject, reclaim and recovery (#367/#374/#380/#382); #362 is closed. Earlier partial/failed lifecycle evidence remains historical, with no automatic promotion of uncovered cases. #310 remains open: final current application/model correspondence, full refusal extent, public-history command wiring, connected independent actors and the preprod product outcome remain separate. A local trie mirror cannot stand in for public state.",
+      "summary": "Application model, validators, builders and ordinary CLI foundations remain landed. Complete acceptance is blocked on current provider/receipt correspondence, public fold data and the independent-actor journey. CI on main exercises the extracted archive and existing-registry refusals, but the ordinary refusal suite and several recovery scenarios are not currently covered. #310 remains open; no whole-application or live preprod acceptance follows from green main.",
       "acceptance": "Round-trip protected control versus arbitrary payload, pin applied/unapplied script identities and parameter counts, test authorized update/termination and intended script refusals with accepting controls, demonstrate same-identity burn/Terminal and original-deposit release on a connected development ledger.",
-      "next": "Retain the landed model/builders and their exact evidence. Complete the remaining application acceptance and consume the provider/TrieState interface through the owning lanes; bind the full journey to its actual artifact and model.",
+      "next": "Preserve landed application semantics; complete the public datum and provider integration and its positive/refusal evidence before the revised live checkpoint.",
       "dependencies": [
         "demo1-current-root-model"
       ],
@@ -2365,11 +2369,11 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#299 preparation API slice",
+            "label": "#299",
             "url": "https://github.com/lambdasistemi/singular/issues/299"
           }
         ],
-        "note": "Bounded reference-publication API and regression-test slice; full CLI and archive remain open. Existing draft PR #308 is still planning-only."
+        "note": "Landed boot-seed preservation slice, consumed by the merged ordinary CLI. The old planning draft #308 is closed."
       },
       "owner": "Epic #301 owner",
       "state": "landed",
@@ -2404,15 +2408,47 @@
       },
       "owner": "E371 owner, under E301",
       "state": "in-progress",
-      "summary": "E371 is active since 4 October 09:35Z. Unverified Koios, no node/local index/shared directory; TrieState and complete public lineage first. Demo1 registry scope: insertActive/updateTerminal, reject/reclaim, and cross-actor folding. Other five registry edges, persistent caching and controller application operations are outside this epic’s acceptance.",
+      "summary": "Public-lineage reconstruction and command routing landed through #390/#391/#392/#402/#410/#411; #434/#440 repaired the unevaluated-fold control path. The complete independent-actor outcome remains open: #419 removes the private datum dependency, #437 removes creator-file onboarding, and #396 handles concurrent bookings. Koios facts remain explicitly Unverified and sessions Unbound. Matching a replay root to a provider-supplied root is not independent ledger verification.",
       "acceptance": "Rebuild usable trie/proofs from complete public lineage, resolve request data and ordered fold actions, apply accepted actions only, check each root and refuse missing/forked/inconsistent history. Demonstrate the scoped CLI journey across independent actors; do not claim ledger authentication from an unverified provider.",
-      "next": "Finish interface/client/replay integration and candidate-bound command/actor evidence; separate source landing from the actual preprod outcome.",
+      "next": "Integrate the remaining public inputs and joining behavior, then demonstrate Alice and Bob on one registry with independent directories and a pinned artifact.",
       "dependencies": [
         "ledger-provider-interface",
         "koios-shared-client",
-        "registry-lineage-replay"
+        "registry-lineage-replay",
+        "public-fold-inputs",
+        "join-from-state-token",
+        "fold-concurrent-requests"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #390",
+          "url": "https://github.com/lambdasistemi/singular/pull/390"
+        },
+        {
+          "label": "PR #391",
+          "url": "https://github.com/lambdasistemi/singular/pull/391"
+        },
+        {
+          "label": "PR #392",
+          "url": "https://github.com/lambdasistemi/singular/pull/392"
+        },
+        {
+          "label": "PR #410",
+          "url": "https://github.com/lambdasistemi/singular/pull/410"
+        },
+        {
+          "label": "PR #411",
+          "url": "https://github.com/lambdasistemi/singular/pull/411"
+        },
+        {
+          "label": "PR #434",
+          "url": "https://github.com/lambdasistemi/singular/pull/434"
+        },
+        {
+          "label": "PR #440",
+          "url": "https://github.com/lambdasistemi/singular/pull/440"
+        }
+      ]
     },
     {
       "id": "ledger-provider-interface",
@@ -2428,20 +2464,40 @@
           {
             "label": "#383",
             "url": "https://github.com/lambdasistemi/singular/issues/383"
+          },
+          {
+            "label": "#413",
+            "url": "https://github.com/lambdasistemi/singular/issues/413"
+          },
+          {
+            "label": "#361",
+            "url": "https://github.com/lambdasistemi/singular/issues/361"
           }
         ],
-        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+        "note": "Merged interface enablers and an unmerged cleanup candidate; evidence and model/consumer holds retain separate ownership."
       },
       "owner": "E371 / ticket #383",
       "state": "in-progress",
-      "summary": "PR #390 is the first interface slice, now based on main after #382. Local evaluation/time conversion, provider switch and final evidence are later slices. No complete hosted provider or live-demo claim is made.",
+      "summary": "Interface, local evaluation/time and Koios-routing slices are merged. Cleanup and evidence-preservation PR #460 remains unmerged at 6de04fb9, with three failed Registry checks: bounded journey, node/boot/insert/config and the E2E aggregate. Subsequent bounded local checks are reported passing on separate retained source; they do not make the published PR green. Original atomic/node/indexer requirements and complete product acceptance remain held; #413 receipt evidence and #361 refund correspondence stay open.",
       "acceptance": "Backend-neutral ledger/TrieState operations expose registry identity, declared view/point, usable state/proofs, root and explicit refusal/coverage. Keep verification/witness types separate; Demo1 is unverified and unbound.",
-      "next": "Land the owner-approved first slice with its exact-head CI; continue the remaining slices under the existing mandate.",
+      "next": "Complete the existing owner’s bounded confirmation/provider repair and acceptance work; publish a reviewed candidate with exact-head CI and retain uncovered requirements.",
       "dependencies": [],
       "evidence": [
         {
           "label": "PR #390",
           "url": "https://github.com/lambdasistemi/singular/pull/390"
+        },
+        {
+          "label": "PR #402",
+          "url": "https://github.com/lambdasistemi/singular/pull/402"
+        },
+        {
+          "label": "PR #410",
+          "url": "https://github.com/lambdasistemi/singular/pull/410"
+        },
+        {
+          "label": "PR #460",
+          "url": "https://github.com/lambdasistemi/singular/pull/460"
         }
       ]
     },
@@ -2465,9 +2521,9 @@
       },
       "owner": "E371 / ticket #389",
       "state": "in-progress",
-      "summary": "PR #392 is active. The shared HTTP/wire-client slice runs in parallel on main. Provider-instance integration depends on the #383 switch; it is not an independent second decoder/client.",
+      "summary": "The shared HTTP/wire client landed in #392, followed by command provider routing in #410. Attach-window repair #434 is also merged. Issue #389 remains open: current public-provider smoke evidence and the final interface/receipt obligations are not inferred from those source landings.",
       "acceptance": "The shared client exposes the declared Koios wire contract, explicit errors and required live provider operations with bounded evidence.",
-      "next": "Finish the shared-client slice; integrate the provider instance once the interface switch is available.",
+      "next": "Retain the merged client and obtain the remaining candidate-bound read-only provider evidence through its owner.",
       "dependencies": [
         "ledger-provider-interface"
       ],
@@ -2475,6 +2531,14 @@
         {
           "label": "PR #392",
           "url": "https://github.com/lambdasistemi/singular/pull/392"
+        },
+        {
+          "label": "PR #410",
+          "url": "https://github.com/lambdasistemi/singular/pull/410"
+        },
+        {
+          "label": "PR #434",
+          "url": "https://github.com/lambdasistemi/singular/pull/434"
         }
       ]
     },
@@ -2492,15 +2556,23 @@
           {
             "label": "#381",
             "url": "https://github.com/lambdasistemi/singular/issues/381"
+          },
+          {
+            "label": "#441",
+            "url": "https://github.com/lambdasistemi/singular/issues/441"
+          },
+          {
+            "label": "#451",
+            "url": "https://github.com/lambdasistemi/singular/issues/451"
           }
         ],
-        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+        "note": "Merged replay foundation; separate-actor and recovery acceptance remains open."
       },
       "owner": "E371 / ticket #381",
       "state": "in-progress",
-      "summary": "PR #391 is active and stacked on #390’s interface branch. Finite replay/devnet evidence is separate from public Koios execution and CLI wiring. Cross-actor acceptance concerns folding; application controller updates are not added to this ticket.",
+      "summary": "The reconstruction backend (#391) and command use of public replay (#411) are merged. The fold-control regression is repaired by #440. Separate-terminal PR #433 remains draft and red on its historical head. The old local-proof refusal witness is still uncovered (#441); the cross-wallet recovery defect is open (#451). A restored archive pass does not close those requirements.",
       "acceptance": "Start at creation, decode transactions and spent request data, preserve action ordering, apply accepted actions only and check creation/every-fold roots. Missing, forked or inconsistent history refuses explicitly.",
-      "next": "Retarget after #390 lands and bind fresh candidate CI; finish provider/command wiring and the independent-actor journey.",
+      "next": "Complete the separate-actor controls after public fold inputs and joining are available; resolve the obsolete witness and prove the cross-wallet recovery scenario reaches its intended boundary.",
       "dependencies": [
         "ledger-provider-interface"
       ],
@@ -2508,6 +2580,18 @@
         {
           "label": "PR #391",
           "url": "https://github.com/lambdasistemi/singular/pull/391"
+        },
+        {
+          "label": "PR #411",
+          "url": "https://github.com/lambdasistemi/singular/pull/411"
+        },
+        {
+          "label": "PR #440",
+          "url": "https://github.com/lambdasistemi/singular/pull/440"
+        },
+        {
+          "label": "PR #433",
+          "url": "https://github.com/lambdasistemi/singular/pull/433"
         }
       ]
     },
@@ -2525,15 +2609,19 @@
           {
             "label": "#377",
             "url": "https://github.com/lambdasistemi/singular/issues/377"
+          },
+          {
+            "label": "#436",
+            "url": "https://github.com/lambdasistemi/singular/issues/436"
           }
         ],
-        "note": "Current issue inventory; ticket state does not imply parent outcome acceptance."
+        "note": "Separate persistent-index and replay-cache requirements; neither blocks the current demo."
       },
       "owner": "Singular M1 desk; no active #377 lane",
       "state": "planned",
-      "summary": "Parked outside Demo1. Socket-indexer planning draft #379 is closed as withdrawn; the persistent-store requirement remains open. It is not a prerequisite of #381.",
+      "summary": "Persistent indexing #377 and replay checkpoint caching #436 are later work, explicitly outside the Demo 1 path. The replay cache is a performance improvement, not authority for a read; deleting it must change only time, not outcome. The withdrawn socket-indexer plan does not satisfy either requirement.",
       "acceptance": "A future authorized persistent-store lane meets its own sequential catch-up, lock, rollback and coverage requirements.",
-      "next": "Await explicit later intake; preserve the branch and withdrawn plan as historical evidence.",
+      "next": "Keep both improvements planned after Demo 1; preserve correctness and root checks in any future cache.",
       "dependencies": [],
       "evidence": [
         {
@@ -2642,15 +2730,355 @@
       },
       "owner": "E301 scheduling; no active preprod take",
       "state": "blocked",
-      "summary": "Blocked on the negative host, independent public state and the concrete live/artifact checkpoint. #360/#362 source prerequisites are closed; their closure does not demonstrate the recorded two-player scenario.",
+      "summary": "Blocked on public fold inputs, state-token onboarding, concurrent booking/fold behavior, complete independent-actor evidence and a pinned breaking release. The required rehearsal uses separate terminals, homes and initially empty registry directories. No accepted recording of that revised journey is claimed.",
       "acceptance": "Run the published positive/refusal sequence from the downloaded archive with distinct actors, confirmed receipts, provider readbacks, correct costs and explicit live GO.",
-      "next": "Complete prerequisites and obtain the separate live checkpoint; preserve pending bookings and historical failures.",
+      "next": "Integrate the prerequisites, publish only through the release checkpoint, then authorize the new registry and record the two-terminal rehearsal.",
       "dependencies": [
-        "negative-command-host",
         "public-history-actors",
-        "demo1-application-contract"
+        "demo1-application-contract",
+        "public-fold-inputs",
+        "join-from-state-token",
+        "fold-concurrent-requests",
+        "command-narration"
       ],
       "evidence": []
+    },
+    {
+      "id": "public-fold-inputs",
+      "group": "demo",
+      "title": "Let Bob fold Alice’s request from public data",
+      "persona": "a registry participant",
+      "want": "any folder to obtain the destination datum from the public request",
+      "benefit": "I do not have to share a private envelope file",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#419",
+            "url": "https://github.com/lambdasistemi/singular/issues/419"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "Demo 1 owner",
+      "state": "in-progress",
+      "summary": "The current request carries only a datum hash; another actor lacks its preimage. PR #421 remains draft, with the public model/design slice and red checks. Its development-shell failure names an upstream citation not recognized by the rename test. The complete on-chain, builder and independent-folder change has not landed.",
+      "acceptance": "Bob builds and submits the same admitted fold using chain data alone, with no file from Alice; bind model, encoding, validators and CLI in the same breaking release.",
+      "next": "Complete the current owner’s implementation and checks, then integrate with joining and the actor harness.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#419",
+          "url": "https://github.com/lambdasistemi/singular/issues/419"
+        }
+      ]
+    },
+    {
+      "id": "join-from-state-token",
+      "group": "demo",
+      "title": "Join from the registry page without creator files",
+      "persona": "a new participant",
+      "want": "to identify and join a registry from its state token and published release",
+      "benefit": "I can start with an empty directory",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#437",
+            "url": "https://github.com/lambdasistemi/singular/issues/437"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "Demo 1 owner",
+      "state": "in-progress",
+      "summary": "The current creator-file requirement is being removed. The required change makes reference scripts unspendable and discoverable and generates the registry page from chain data. No completed public onboarding outcome is claimed.",
+      "acceptance": "From the state token alone, derive and check the registry settings and reference scripts, render its rules/state/limits, and operate with only the participant’s wallet and Koios.",
+      "next": "Finish the existing slice and any outstanding failure-semantics ruling; integrate in the same breaking release as public request data.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#437",
+          "url": "https://github.com/lambdasistemi/singular/issues/437"
+        }
+      ]
+    },
+    {
+      "id": "fold-concurrent-requests",
+      "group": "demo",
+      "title": "Settle concurrent bookings in one fold",
+      "persona": "a registry processor",
+      "want": "to fold all pending foldable requests in one transaction",
+      "benefit": "Alice and Bob do not block each other by booking together",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#396",
+            "url": "https://github.com/lambdasistemi/singular/issues/396"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "Demo 1 owner",
+      "state": "in-progress",
+      "summary": "The current CLI rejects multiple pending requests as concurrent-writer. The model and implementation work is active; complete batch journal, settlement and interruption recovery evidence has not landed.",
+      "acceptance": "One fold settles two actors’ requests with owner-bound payouts, excludes and names expired requests, and reconciles every included request after interruption.",
+      "next": "Complete the current model/implementation mapping and the batch recovery controls.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#396",
+          "url": "https://github.com/lambdasistemi/singular/issues/396"
+        }
+      ]
+    },
+    {
+      "id": "command-narration",
+      "group": "demo",
+      "title": "See what a command is doing while it runs",
+      "persona": "a demo participant",
+      "want": "live protocol narration with identities and elapsed time",
+      "benefit": "I can distinguish a wait, a refusal and a completed transaction",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#416",
+            "url": "https://github.com/lambdasistemi/singular/issues/416"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "Demo 1 owner",
+      "state": "in-progress",
+      "summary": "PR #418 remains a draft on its older public head while the existing lane develops typed tracing. The required levels, text/JSON renderers and stderr/file/socket sinks are not claimed delivered.",
+      "acceptance": "All eight commands expose the agreed tracing controls; rendered facts agree with receipts and disclose no key material or provider credentials.",
+      "next": "Complete the typed event integration and exact-head checks; use the accepted narration in the rehearsal.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#416",
+          "url": "https://github.com/lambdasistemi/singular/issues/416"
+        }
+      ]
+    },
+    {
+      "id": "create-funding-preflight",
+      "group": "demo",
+      "title": "Refuse insufficient publication funding before creating a registry",
+      "persona": "a registry creator",
+      "want": "preview and create to detect insufficient publication funding before boot",
+      "benefit": "I do not leave a permanent partly published registry",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#406",
+            "url": "https://github.com/lambdasistemi/singular/issues/406"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "Demo 1 owner",
+      "state": "planned",
+      "summary": "The open defect records create booting before a later reference-script publication finds insufficient funding; preview can incorrectly report no refusal. No repair is claimed.",
+      "acceptance": "Preview and execution reject the same insufficient funding before irreversible boot, with an accepting funded control.",
+      "next": "Coordinate this open funding obligation with state-token creation and reference-script publication.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#406",
+          "url": "https://github.com/lambdasistemi/singular/issues/406"
+        }
+      ]
+    },
+    {
+      "id": "ci-coverage-and-recovery",
+      "group": "assurance",
+      "title": "Keep CI fast while retaining every required recovery outcome",
+      "persona": "a maintainer",
+      "want": "bounded independent checks and explicit coverage gaps",
+      "benefit": "green CI tells me exactly what was exercised",
+      "kind": "operation",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#441",
+            "url": "https://github.com/lambdasistemi/singular/issues/441"
+          },
+          {
+            "label": "#442",
+            "url": "https://github.com/lambdasistemi/singular/issues/442"
+          },
+          {
+            "label": "#449",
+            "url": "https://github.com/lambdasistemi/singular/issues/449"
+          },
+          {
+            "label": "#451",
+            "url": "https://github.com/lambdasistemi/singular/issues/451"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "M1 delivery owner",
+      "state": "in-progress",
+      "summary": "Main 25c79a01 has green CI, Conformance and Registry runs. Parallel conformance, archive/readback, attach and E2E jobs are restored with selection/receipt checks. Recovery currently runs accepting, lost-acknowledgement and killed-process parts. Cross-wallet folds, never-sent, whole-journal, rollback and the trie clause remain unmet or unverified; the ordinary refusal suite’s obsolete witness is unresolved. #449’s complete redesign is not delivered.",
+      "acceptance": "Preserve all required outcomes and receipt-derived uncovered states; prove each scheduled part actually ran; resolve the witness and cross-wallet failure and restore omitted recovery coverage with bounded checks.",
+      "next": "Resolve #441’s description ruling and #451’s reached-boundary failure; complete #449’s offline failure modes and parallel edge smokes.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "Hosted run 37514830845",
+          "url": "https://github.com/lambdasistemi/singular/actions/runs/37514830845"
+        },
+        {
+          "label": "Hosted run 37514831000",
+          "url": "https://github.com/lambdasistemi/singular/actions/runs/37514831000"
+        },
+        {
+          "label": "Hosted run 37514830806",
+          "url": "https://github.com/lambdasistemi/singular/actions/runs/37514830806"
+        },
+        {
+          "label": "PR #452",
+          "url": "https://github.com/lambdasistemi/singular/pull/452"
+        },
+        {
+          "label": "PR #456",
+          "url": "https://github.com/lambdasistemi/singular/pull/456"
+        },
+        {
+          "label": "PR #457",
+          "url": "https://github.com/lambdasistemi/singular/pull/457"
+        },
+        {
+          "label": "PR #458",
+          "url": "https://github.com/lambdasistemi/singular/pull/458"
+        },
+        {
+          "label": "PR #459",
+          "url": "https://github.com/lambdasistemi/singular/pull/459"
+        },
+        {
+          "label": "PR #461",
+          "url": "https://github.com/lambdasistemi/singular/pull/461"
+        },
+        {
+          "label": "PR #462",
+          "url": "https://github.com/lambdasistemi/singular/pull/462"
+        }
+      ]
+    },
+    {
+      "id": "module-responsibility-refactor",
+      "group": "assurance",
+      "title": "Make large modules maintainable without changing behavior",
+      "persona": "a contributor",
+      "want": "focused modules and visible size growth",
+      "benefit": "I can change one responsibility without obscuring product evidence",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#432",
+            "url": "https://github.com/lambdasistemi/singular/issues/432"
+          },
+          {
+            "label": "#423",
+            "url": "https://github.com/lambdasistemi/singular/issues/423"
+          },
+          {
+            "label": "#424",
+            "url": "https://github.com/lambdasistemi/singular/issues/424"
+          },
+          {
+            "label": "#425",
+            "url": "https://github.com/lambdasistemi/singular/issues/425"
+          },
+          {
+            "label": "#426",
+            "url": "https://github.com/lambdasistemi/singular/issues/426"
+          },
+          {
+            "label": "#427",
+            "url": "https://github.com/lambdasistemi/singular/issues/427"
+          },
+          {
+            "label": "#428",
+            "url": "https://github.com/lambdasistemi/singular/issues/428"
+          },
+          {
+            "label": "#429",
+            "url": "https://github.com/lambdasistemi/singular/issues/429"
+          },
+          {
+            "label": "#430",
+            "url": "https://github.com/lambdasistemi/singular/issues/430"
+          },
+          {
+            "label": "#431",
+            "url": "https://github.com/lambdasistemi/singular/issues/431"
+          }
+        ],
+        "note": "Current delivery scope, including related issues without a GitHub milestone assignment. Ticket status is not outcome acceptance."
+      },
+      "owner": "M1 delivery owner",
+      "state": "planned",
+      "summary": "The refactor epic and nine children are filed; no implementation is claimed. Conformance stories, process backend, live execution and replay/receipts are sequenced around active owners; production adapter extractions require disjoint scope. Old unavailable journeys retain their original owners and coverage limits.",
+      "acceptance": "Named callers and public behavior remain compatible; discovered case/statement inventories, receipt schema and row states remain equal; before/after size reports and effective failure controls are published.",
+      "next": "Schedule after overlap checks with active delivery; do not release paused conformance or silently delete old journeys.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "#432",
+          "url": "https://github.com/lambdasistemi/singular/issues/432"
+        },
+        {
+          "label": "#423",
+          "url": "https://github.com/lambdasistemi/singular/issues/423"
+        },
+        {
+          "label": "#424",
+          "url": "https://github.com/lambdasistemi/singular/issues/424"
+        },
+        {
+          "label": "#425",
+          "url": "https://github.com/lambdasistemi/singular/issues/425"
+        },
+        {
+          "label": "#426",
+          "url": "https://github.com/lambdasistemi/singular/issues/426"
+        },
+        {
+          "label": "#427",
+          "url": "https://github.com/lambdasistemi/singular/issues/427"
+        },
+        {
+          "label": "#428",
+          "url": "https://github.com/lambdasistemi/singular/issues/428"
+        },
+        {
+          "label": "#429",
+          "url": "https://github.com/lambdasistemi/singular/issues/429"
+        },
+        {
+          "label": "#430",
+          "url": "https://github.com/lambdasistemi/singular/issues/430"
+        },
+        {
+          "label": "#431",
+          "url": "https://github.com/lambdasistemi/singular/issues/431"
+        }
+      ]
     }
   ]
 }
