@@ -1,5 +1,7 @@
 [Singular stories](Home)
 
+[Current delivery roadmap](Project-roadmap)
+
 [On-chain milestone stories](Milestone-1)
 
 [Singular demos and Cardano KERI handoff](Demo-Path-2026-2027)
