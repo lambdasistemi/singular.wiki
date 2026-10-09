@@ -6,6 +6,8 @@
 
 [Singular demos and Cardano KERI handoff](Demo-Path-2026-2027)
 
+[Demo 1 checkpoints](Demo-1-Checkpoints)
+
 [Writer tooling stories](Milestone-4)
 
 ## Logbook
