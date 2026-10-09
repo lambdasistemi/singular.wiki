@@ -3,9 +3,9 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-08T15:42:20Z",
+  "updatedAt": "2026-10-09T08:15:00Z",
   "operationalState": "running",
-  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, and chain refusals through the negative host.\n\n**Sequence:** restricted contract (#505) with the deferred-edge check (#506), then protected rejection with a second identity change, then the two-player rehearsal and packaging.\n\n**Moved out of this milestone on 8 October:** [#449](https://github.com/lambdasistemi/singular/issues/449) and [#517](https://github.com/lambdasistemi/singular/issues/517) to the tooling milestone; [#482](https://github.com/lambdasistemi/singular/issues/482) to assurance refinements. Every open issue in the milestone maps to a story below; none is excluded. The earlier 65-story register is replaced: its delivered naming and simulation history remains in the wiki history and the published releases.",
+  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) runs in an exclusive window after the bounded contract lands. Ticket owners are Sonnet 5.5, epic owners Opus 5.5, Muse writes source, GLM audits.\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and rejection forfeits (#529); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
     {
       "id": "permanent-contract",
@@ -25,7 +25,11 @@
     },
     {
       "id": "speed-readability",
-      "title": "Speed and readable command output"
+      "title": "Speed, recovery and readable command output"
+    },
+    {
+      "id": "command-line-boundary",
+      "title": "Registry command line and application binaries"
     }
   ],
   "stories": [
@@ -92,9 +96,9 @@
       },
       "owner": "Epic #507 owner",
       "state": "in-progress",
-      "summary": "In progress. The restriction produces new script identities, so registries made by earlier releases do not carry over (see the abandonment ruling). Protected rejection lands after this, with a second identity change.",
+      "summary": "Codex worker on #505 (kept by operator exception) repairing proofs after the carve; epic owner Opus 5.5 high relaunched 9 October. First merge slot after #485.",
       "acceptance": "Lean admits exactly the two edges; compiled validators, builders and codecs agree; new identities are bound to the release; Demo 1 runs on them.",
-      "next": "Finish and merge #505; the deferred-edge refusal check runs in the same cycle."
+      "next": "Exact-head CI, then the merge slot."
     },
     {
       "dependencies": [
@@ -124,9 +128,9 @@
       },
       "owner": "Epic #507 owner",
       "state": "planned",
-      "summary": "Waits on the restricted contract.",
+      "summary": "After #505; last of the validator and Lean sequence.",
       "acceptance": "Allowed behaviour reproduced and an intended refusal shown for each deferred edge, with accepting controls, against the packaged artifact.",
-      "next": "Start alongside #505 once its identities are fixed."
+      "next": "Dispatch after protected rejection lands."
     },
     {
       "dependencies": [],
@@ -179,7 +183,12 @@
       "dependencies": [
         "restrict-runnable-contract"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "PR #353 site reconciled with registry mode",
+          "url": "https://github.com/lambdasistemi/singular/pull/353"
+        }
+      ],
       "id": "registry-interface-docs",
       "group": "permanent-contract",
       "title": "Read the registry interface in the documentation",
@@ -191,21 +200,17 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#159 interface page",
+            "label": "#159 interface page (M2)",
             "url": "https://github.com/lambdasistemi/singular/issues/159"
-          },
-          {
-            "label": "#162 align the site",
-            "url": "https://github.com/lambdasistemi/singular/issues/162"
           }
         ],
-        "note": "Both tickets were written against the seven-edge interface; they need re-scoping to the two-edge contract and the later extensions."
+        "note": "Not a first-milestone deliverable; the site was reconciled by PR #353."
       },
       "owner": "Milestone 1 owner",
-      "state": "planned",
-      "summary": "Not started. Ticket text still describes all seven edges as the target.",
+      "state": "superseded",
+      "summary": "Moved to milestone M2 on 8 October: the page documents the seven-edge interface.",
       "acceptance": "Docs state the two delivered edges, mark the five deferred edges as later, and do not claim unimplemented behaviour.",
-      "next": "Re-scope #159 and #162 after the restricted contract merges."
+      "next": "None in this milestone."
     },
     {
       "dependencies": [
@@ -311,9 +316,9 @@
       },
       "owner": "Milestone 1 owner",
       "state": "review",
-      "summary": "PR #508 is pushed and held from merging; it must not land before #505. Its latest run has failing checks (conformance devnet rows, development shell, theorem coverage).",
+      "summary": "PR #508 open; lane parked until #505 merges (sequencing hold).",
       "acceptance": "Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.",
-      "next": "Hold until #505 merges, then rebase and repair the failing checks."
+      "next": "Release when #505 merges; then validators (#495)."
     },
     {
       "dependencies": [
@@ -335,23 +340,19 @@
             "url": "https://github.com/lambdasistemi/singular/issues/495"
           },
           {
-            "label": "#496 evidence through the fold",
+            "label": "#496 production fold path",
             "url": "https://github.com/lambdasistemi/singular/issues/496"
           },
           {
-            "label": "#497 verification",
+            "label": "#497 verify across layers",
             "url": "https://github.com/lambdasistemi/singular/issues/497"
-          },
-          {
-            "label": "#498 protected rejection",
-            "url": "https://github.com/lambdasistemi/singular/issues/498"
           }
         ],
-        "note": "Remaining children of protected rejection; brings a second identity change after #505."
+        "note": "Children of epic #498."
       },
       "owner": "Milestone 1 owner",
       "state": "blocked",
-      "summary": "Blocked: validator work (#495) is barred until #505 merges; evidence and verification follow it.",
+      "summary": "Blocked on #505 and the Lean rule; then the request tag (#529).",
       "acceptance": "Validators refuse unjustified rejection with accepting controls; evidence built through the production fold; model, validators and packaged CLI agree.",
       "next": "Start #495 after #505 merges and the Lean model lands."
     },
@@ -390,7 +391,7 @@
       },
       "owner": "Epic #371 owner",
       "state": "landed",
-      "summary": "Merged 8 October. Bob joins by token and books and folds alone; proven on devnet only, not yet on preprod.",
+      "summary": "Landed with PR #476 (#501): join, book, fold and inspect from a state token on a devnet.",
       "acceptance": "Join, book, fold and inspect from token, release and public data, with no creator files or reference hints.",
       "next": "Show it on preprod in the next rehearsal."
     },
@@ -458,9 +459,9 @@
       },
       "owner": "Epic #371 owner",
       "state": "in-progress",
-      "summary": "Draft PR #516 open.",
+      "summary": "Muse writing the registry-surface component under a GLM ticket owner; the writer is moving library modules (lineage, funding, driver) into new directories, which the command-line split will build on. One of the two working logic lanes.",
       "acceptance": "Explicit publish and restore with protected wallet funding, followed by a successful consuming fold.",
-      "next": "Complete the draft."
+      "next": "Merge slot after #505 and the cleanup window."
     },
     {
       "dependencies": [
@@ -538,7 +539,7 @@
       ],
       "id": "independent-actor-harness",
       "group": "independent-actors",
-      "title": "Prove two actors share no directory",
+      "title": "Join from the state token alone and prove two actors share no directory",
       "persona": "a demo reviewer",
       "want": "evidence that Alice and Bob rebuild registry state from provider history with no shared directory",
       "benefit": "independence is demonstrated, not asserted",
@@ -547,21 +548,25 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#381 independent-actor harness",
+            "label": "#485 CLI-managed state, no per-registry directory",
+            "url": "https://github.com/lambdasistemi/singular/issues/485"
+          },
+          {
+            "label": "#381 independent-actor journey",
             "url": "https://github.com/lambdasistemi/singular/issues/381"
           },
           {
-            "label": "#371 independent actors epic",
-            "url": "https://github.com/lambdasistemi/singular/issues/371"
+            "label": "#492 inspect shows the registry",
+            "url": "https://github.com/lambdasistemi/singular/issues/492"
           }
         ],
-        "note": "Consumes the joined journey from #501."
+        "note": "Children of epic #371, Bob joins and operates independently."
       },
       "owner": "Epic #371 owner",
       "state": "in-progress",
-      "summary": "Draft PR #433, now unblocked by the join-from-token merge.",
+      "summary": "Lane paused by the operator on 8 October with #485 (PR 525) one gate verdict from merge; first in the merge queue when released.",
       "acceptance": "Two actors in separate empty directories rebuild the same tries from provider history, with controls.",
-      "next": "Rebase on main and complete PR #433."
+      "next": "Release, gate verdict, GLM review, exact-head CI, merge slot 1."
     },
     {
       "dependencies": [],
@@ -581,17 +586,29 @@
             "url": "https://github.com/lambdasistemi/singular/issues/518"
           },
           {
-            "label": "#396 original fold-every-pending ticket",
+            "label": "#486 booking refuses what the state rules out",
+            "url": "https://github.com/lambdasistemi/singular/issues/486"
+          },
+          {
+            "label": "#487 fold can reject",
+            "url": "https://github.com/lambdasistemi/singular/issues/487"
+          },
+          {
+            "label": "#488 no stuck request blocks the others",
+            "url": "https://github.com/lambdasistemi/singular/issues/488"
+          },
+          {
+            "label": "#396 epic: several users book concurrently",
             "url": "https://github.com/lambdasistemi/singular/issues/396"
           }
         ],
-        "note": "#396 was re-cut into #518 then #519; its PR #469 is closed. #396 stays open as the original requirement."
+        "note": "Children of epic #396, several users book concurrently. #489 closed into the epic."
       },
-      "owner": "Epic #371 owner",
+      "owner": "Epic #396 owner",
       "state": "planned",
-      "summary": "Not yet rehearsable: both requests pending at once is refused today.",
+      "summary": "Epic #396 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner paused at intake under the two-lane rule.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "Start #518."
+      "next": "Resume after the cleanup window."
     },
     {
       "dependencies": [
@@ -615,18 +632,20 @@
         ],
         "note": "Follows #518."
       },
-      "owner": "Epic #371 owner",
+      "owner": "Epic #396 owner",
       "state": "planned",
-      "summary": "Not started.",
+      "summary": "Second slice of epic #396, after #518.",
       "acceptance": "Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.",
       "next": "Start after #518."
     },
     {
-      "dependencies": [],
+      "dependencies": [
+        "publish-reference-scripts"
+      ],
       "evidence": [],
       "id": "create-registry-reliably",
       "group": "rehearsal-packaging",
-      "title": "Create a registry without stranded runs",
+      "title": "Create a registry without a stranded partial run",
       "persona": "a demo operator",
       "want": "registry create to fund publications from suitable outputs, check funding for all scripts up front, and leave a run that can be used or resumed",
       "benefit": "the next rehearsal starts from a working registry",
@@ -635,25 +654,33 @@
         "kind": "ticketed",
         "tickets": [
           {
-            "label": "#406 funding checked one script at a time",
+            "label": "#406 funding judged before the first submission",
             "url": "https://github.com/lambdasistemi/singular/issues/406"
           },
           {
-            "label": "#478 partial run",
+            "label": "#478 no stranded partial creation",
             "url": "https://github.com/lambdasistemi/singular/issues/478"
           },
           {
-            "label": "#479 too-small outputs",
+            "label": "#479 covering funding output",
             "url": "https://github.com/lambdasistemi/singular/issues/479"
+          },
+          {
+            "label": "#491 wallet outputs prepared by the command",
+            "url": "https://github.com/lambdasistemi/singular/issues/491"
+          },
+          {
+            "label": "#520 epic: Carl creates a usable registry",
+            "url": "https://github.com/lambdasistemi/singular/issues/520"
           }
         ],
-        "note": "Moved under epic #371 on 8 October; they block the next rehearsal."
+        "note": "Children of epic #520, Carl creates a usable registry."
       },
-      "owner": "Epic #371 owner",
+      "owner": "Epic #520 owner",
       "state": "planned",
-      "summary": "Create is fragile on preprod today.",
+      "summary": "Epic #520 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner on #406 and #478 paused at intake under the two-lane rule.",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
-      "next": "Fix before the next rehearsal."
+      "next": "Resume after #471 lands its funding boundary."
     },
     {
       "dependencies": [
@@ -673,19 +700,28 @@
           {
             "label": "#358 singular-negative host",
             "url": "https://github.com/lambdasistemi/singular/issues/358"
+          },
+          {
+            "label": "#521 epic: forbidden actions refused by the chain",
+            "url": "https://github.com/lambdasistemi/singular/issues/521"
           }
         ],
-        "note": "Moved under epic #371 on 8 October."
+        "note": "Sole child of epic #521, Bob attempts forbidden actions."
       },
-      "owner": "Epic #371 owner",
-      "state": "planned",
-      "summary": "Not yet rehearsable.",
+      "owner": "Epic #521 owner",
+      "state": "in-progress",
+      "summary": "Epic #521 opened 9 October; released as the third, almost conflict-free lane: new files only, one line per shared file.",
       "acceptance": "Each refused subcommand reaches the chain and is refused by the intended script.",
-      "next": "Schedule after the restricted contract identities are fixed."
+      "next": "Touched-file list journaled, then the slice."
     },
     {
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "#484 placement table",
+          "url": "https://github.com/lambdasistemi/singular/issues/484"
+        }
+      ],
       "id": "rehearsal-findings",
       "group": "rehearsal-packaging",
       "title": "Act on the 7 October rehearsal findings",
@@ -704,10 +740,10 @@
         "note": "Findings record; carries no milestone on GitHub."
       },
       "owner": "Epic #301 owner",
-      "state": "in-progress",
-      "summary": "Findings recorded and mapped to tickets; several are now first-milestone stories here.",
+      "state": "landed",
+      "summary": "Every finding placed on 8 October: joining, batching and inspect under their journey epics; wallet and vault to tooling; replay cache under recovery.",
       "acceptance": "Every finding resolved or explicitly excluded.",
-      "next": "Close as the mapped tickets land."
+      "next": "None; the epics carry the work."
     },
     {
       "dependencies": [],
@@ -745,7 +781,8 @@
         "processing-window-admission",
         "register-and-update-payload",
         "terminate-with-deposit",
-        "deferred-edges-refuse"
+        "bounded-journal",
+        "cached-replay"
       ],
       "evidence": [],
       "id": "two-player-rehearsal",
@@ -774,8 +811,7 @@
     {
       "dependencies": [
         "two-player-rehearsal",
-        "protected-rejection-enforced",
-        "registry-interface-docs"
+        "protected-rejection-enforced"
       ],
       "evidence": [],
       "id": "demo1-on-restricted-contract",
@@ -795,13 +831,17 @@
           {
             "label": "#300 pinned archive and preprod evidence",
             "url": "https://github.com/lambdasistemi/singular/issues/300"
+          },
+          {
+            "label": "#261 review card, 22 October",
+            "url": "https://github.com/lambdasistemi/singular/issues/261"
           }
         ],
         "note": "The milestone closing bar. Protected rejection is also a closing condition."
       },
       "owner": "Epic #301 owner",
       "state": "planned",
-      "summary": "Not yet: depends on the restricted contract, protected rejection and the rehearsal.",
+      "summary": "Review date 22 October. Not yet: depends on the restricted contract, protected rejection and the rehearsal.",
       "acceptance": "Pinned application archive, preprod transactions and readbacks for register, payload update, refusals and termination with deposit return, bound to the restricted contract.",
       "next": "Package after the rehearsal passes."
     },
@@ -858,7 +898,7 @@
       },
       "owner": "Milestone 1 owner",
       "state": "review",
-      "summary": "PR #515 in CI; reported reduction from 548 s to 398 s.",
+      "summary": "PR #515 under review; CI work, not a demo feature.",
       "acceptance": "Campaign faster with all required checks green.",
       "next": "Merge when CI is green."
     },
@@ -882,9 +922,9 @@
         ],
         "note": "Moved under epic #371 on 8 October."
       },
-      "owner": "Epic #371 owner",
+      "owner": "Epic #522 owner",
       "state": "planned",
-      "summary": "Not started.",
+      "summary": "Typed events merged (PR 418); sinks, timed reads and the recording remain; last in epic #522.",
       "acceptance": "Each command narrates its protocol steps live in the stated grouping.",
       "next": "Schedule under epic #371."
     },
@@ -904,15 +944,19 @@
           {
             "label": "#477 journal growth",
             "url": "https://github.com/lambdasistemi/singular/issues/477"
+          },
+          {
+            "label": "#522 epic: live narration and safe recovery",
+            "url": "https://github.com/lambdasistemi/singular/issues/522"
           }
         ],
         "note": "Moved under epic #371 on 8 October."
       },
-      "owner": "Epic #371 owner",
+      "owner": "Epic #522 owner",
       "state": "planned",
-      "summary": "Not started.",
+      "summary": "First slice of epic #522; Sonnet ticket owner paused at intake under the two-lane rule.",
       "acceptance": "Journal size bounded while replay evidence is preserved.",
-      "next": "Schedule under epic #371."
+      "next": "Resume after #518 lands its journal binding."
     },
     {
       "dependencies": [],
@@ -934,11 +978,165 @@
         ],
         "note": "Moved under epic #371 on 8 October."
       },
-      "owner": "Epic #371 owner",
+      "owner": "Epic #522 owner",
       "state": "decision",
-      "summary": "Open decision.",
+      "summary": "One question to the desk when epic #522 reaches it.",
       "acceptance": "Decision recorded and implemented.",
       "next": "Epic #371 owner decides."
+    },
+    {
+      "id": "cached-replay",
+      "group": "speed-readability",
+      "title": "Reuse the reconstructed registry between commands",
+      "persona": "Alice, Bob or Carl inspecting a registry repeatedly",
+      "want": "my own local state to keep the rebuilt trie and its chain checkpoint so the next command processes only new history and detects history that no longer extends it",
+      "benefit": "a second command does not cost what the first did, and a rollback or fork is never reported as current state",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#493 cached replay checkpoint",
+            "url": "https://github.com/lambdasistemi/singular/issues/493"
+          }
+        ],
+        "note": "Supersedes #436; child of epic #522."
+      },
+      "owner": "Epic #522 owner",
+      "state": "planned",
+      "summary": "After the bounded journal.",
+      "acceptance": "Cold and warm runs agree; incremental update, rollback and fork recovery and an interrupted write are covered with measured provider and replay work.",
+      "next": "After #477.",
+      "dependencies": [
+        "bounded-journal"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "truthful-receipts",
+      "group": "speed-readability",
+      "title": "Receipts name the right party and every transaction expires",
+      "persona": "a CLI user",
+      "want": "a provider transport error or a wallet shortfall never reported as a node refusal, every built transaction carrying a validity upper bound, and a booked request whose fold died picked up by the next command",
+      "benefit": "recovery after an interruption is complete and the outcome words tell the truth",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#415 Koios transport error is not a node refusal",
+            "url": "https://github.com/lambdasistemi/singular/issues/415"
+          },
+          {
+            "label": "#526 wallet floor shortfall is not node-unavailable",
+            "url": "https://github.com/lambdasistemi/singular/issues/526"
+          },
+          {
+            "label": "#334 validity upper bound on every transaction",
+            "url": "https://github.com/lambdasistemi/singular/issues/334"
+          },
+          {
+            "label": "#335 stranded booking reconciled",
+            "url": "https://github.com/lambdasistemi/singular/issues/335"
+          }
+        ],
+        "note": "Children of epic #522, placed 8 October."
+      },
+      "owner": "Epic #522 owner",
+      "state": "planned",
+      "summary": "After the cached replay.",
+      "acceptance": "Each outcome word is produced by a control for its real cause; an excluded fold is proven excluded; a stranded booking is folded or retracted, never doubled.",
+      "next": "After #493.",
+      "dependencies": [
+        "cached-replay"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "request-tag",
+      "group": "application-protection",
+      "title": "Every request carries a Singular-minted tag and has an exit",
+      "persona": "a registry user and a processor",
+      "want": "a request to exist only with a tag minted by the registry's request policy with a bond, untagged outputs at the request address spendable by anyone, and every tagged request promised an exit by fold, proof-backed rejection, owner reclaim or expiry",
+      "benefit": "pollution of the request address is collectible rather than permanent, and a rejection flood costs its author more than the fold capacity it consumes",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#529 request tag, bond and forfeit",
+            "url": "https://github.com/lambdasistemi/singular/issues/529"
+          },
+          {
+            "label": "#500 pollution research (evidence)",
+            "url": "https://github.com/lambdasistemi/singular/issues/500"
+          }
+        ],
+        "note": "Child of epic #498 since 8 October; the forfeit destination is an open decision."
+      },
+      "owner": "Epic #498 owner",
+      "state": "planned",
+      "summary": "After the protected-rejection validators; before the one new preprod registry, because it changes the request wire.",
+      "acceptance": "Mint refuses an unauthenticated request; untagged outputs spent by a stranger; a tagged request exited permissionlessly after expiry with its refund.",
+      "next": "After #495.",
+      "dependencies": [
+        "protected-rejection-enforced"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "command-line-split",
+      "group": "command-line-boundary",
+      "title": "The registry command line is five commands; applications are their own executables",
+      "persona": "an application author, the open datum today and cardano-keri next",
+      "want": "singular to offer only create, fold, reject, reclaim and inspect, and my application to be its own executable built on the Singular library, accepting Singular's flags unchanged, minting its own approval and having the library build the request around it",
+      "benefit": "the registry carries no application code and the second application does not unpick the first",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#528 registry-only CLI, open datum as its own executable",
+            "url": "https://github.com/lambdasistemi/singular/issues/528"
+          }
+        ],
+        "note": "Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout."
+      },
+      "owner": "M1 desk (standalone lane singular-ms1-t528-cli-split)",
+      "state": "planned",
+      "summary": "Launched when #505 merges; all logic lanes pause at a safe boundary while it rebases and merges.",
+      "acceptance": "singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.",
+      "next": "After #505.",
+      "dependencies": [
+        "restrict-runnable-contract"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "koios-retry-flake",
+      "group": "speed-readability",
+      "title": "The Koios retry-ceiling test passes under full-suite load",
+      "persona": "a maintainer",
+      "want": "the retry-ceiling test to pass whether it runs alone or inside the full suite",
+      "benefit": "a green suite is believed",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#531 retry-ceiling test fails under load",
+            "url": "https://github.com/lambdasistemi/singular/issues/531"
+          }
+        ],
+        "note": "Filed 9 October; assignment to an epic pending."
+      },
+      "owner": "M1 desk",
+      "state": "planned",
+      "summary": "Unassigned; a test flake, not a product change.",
+      "acceptance": "The test passes in the full suite on three consecutive hosted runs.",
+      "next": "Assign to the recovery epic or run as a standalone cleanup.",
+      "dependencies": [],
+      "evidence": []
     }
   ]
 }
