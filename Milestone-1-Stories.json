@@ -3,7 +3,7 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-09T10:20:32Z",
+  "updatedAt": "2026-10-09T12:35:31Z",
   "operationalState": "running",
   "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) runs in an exclusive window after the bounded contract lands. Ticket owners are Sonnet 5.5, epic owners Opus 5.5, Muse writes source, GLM audits.\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and rejection forfeits (#529); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
@@ -321,7 +321,7 @@
       },
       "owner": "Milestone 1 owner",
       "state": "review",
-      "summary": "PR #508 open; lane parked until #505 merges (sequencing hold).",
+      "summary": "Owner relaunched 9 October at Opus 5.5 high; #494 and #495 being planned; one operator decision pending on how the suite shows the in-window rejection until the validators change.",
       "acceptance": "Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.",
       "next": "Release when #505 merges; then validators (#495)."
     },
@@ -607,9 +607,9 @@
       },
       "owner": "Epic #396 owner",
       "state": "planned",
-      "summary": "Epic #396 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner paused at intake under the two-lane rule.",
+      "summary": "Plan reviewed 9 October (two pull requests; touch list committed); parked ready to code behind #485, #528 and #471.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "Resume after the cleanup window."
+      "next": "Coding released by the desk in merge-queue order."
     },
     {
       "dependencies": [
@@ -635,9 +635,9 @@
       },
       "owner": "Epic #396 owner",
       "state": "planned",
-      "summary": "Second slice of epic #396, after #518.",
+      "summary": "Plan reviewed 9 October (four pull requests; the register-then-terminate corpus row becomes a refusal per the 2026-10-06 ruling); parked ready to code after #518.",
       "acceptance": "Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.",
-      "next": "Start after #518."
+      "next": "Coding released by the desk in merge-queue order."
     },
     {
       "dependencies": [
@@ -679,9 +679,9 @@
       },
       "owner": "Epic #520 owner",
       "state": "planned",
-      "summary": "Epic #520 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner on #406 and #478 paused at intake under the two-lane rule.",
+      "summary": "Plans for #406/#478 and #491 reviewed 9 October; parked ready to code after #471 lands its funding boundary.",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
-      "next": "Resume after #471 lands its funding boundary."
+      "next": "Coding released by the desk in merge-queue order."
     },
     {
       "dependencies": [
@@ -955,9 +955,9 @@
       },
       "owner": "Epic #522 owner",
       "state": "planned",
-      "summary": "First slice of epic #522; Sonnet ticket owner paused at intake under the two-lane rule.",
+      "summary": "Plan reviewed 9 October; parked ready to code; builds in the library session layer after #528 and #518 PR 2.",
       "acceptance": "Journal size bounded while replay evidence is preserved.",
-      "next": "Resume after #518 lands its journal binding."
+      "next": "Coding released by the desk in merge-queue order."
     },
     {
       "dependencies": [],
@@ -1005,9 +1005,9 @@
       },
       "owner": "Epic #522 owner",
       "state": "planned",
-      "summary": "After the bounded journal.",
+      "summary": "Plan reviewed 9 October (five pull requests; a public replay partition beside the wallet folders, desk answer A-003); parked ready to code after #477.",
       "acceptance": "Cold and warm runs agree; incremental update, rollback and fork recovery and an interrupted write are covered with measured provider and replay work.",
-      "next": "After #477.",
+      "next": "Coding released by the desk in merge-queue order.",
       "dependencies": [
         "bounded-journal"
       ],

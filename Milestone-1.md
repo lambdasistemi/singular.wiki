@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-09T10:20:32Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-09T12:35:31Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -247,7 +247,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. First child of protected rejection; a first-milestone closing condition. [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498).
 
-**Now — review:** PR #508 open; lane parked until #505 merges (sequencing hold).
+**Now — review:** Owner relaunched 9 October at Opus 5.5 high; #494 and #495 being planned; one operator decision pending on how the suite shows the in-window rejection until the validators change.
 
 **Acceptance:** Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.
 
@@ -422,13 +422,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October). [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396).
 
-**Now — planned:** Epic #396 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner paused at intake under the two-lane rule.
+**Now — planned:** Plan reviewed 9 October (two pull requests; touch list committed); parked ready to code behind #485, #528 and #471.
 
 **Acceptance:** Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Resume after the cleanup window.
+**Next:** Coding released by the desk in merge-queue order.
 
 **Evidence:** No completion evidence claimed.
 
@@ -440,13 +440,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Follows #518. [#519 processing-window admission](https://github.com/lambdasistemi/singular/issues/519).
 
-**Now — planned:** Second slice of epic #396, after #518.
+**Now — planned:** Plan reviewed 9 October (four pull requests; the register-then-terminate corpus row becomes a refusal per the 2026-10-06 ruling); parked ready to code after #518.
 
 **Acceptance:** Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.
 
 **Dependencies:** [Fold every settleable pending request at once](#fold-every-settleable)
 
-**Next:** Start after #518.
+**Next:** Coding released by the desk in merge-queue order.
 
 **Evidence:** No completion evidence claimed.
 
@@ -469,13 +469,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #520, Carl creates a usable registry. [#406 funding judged before the first submission](https://github.com/lambdasistemi/singular/issues/406), [#478 no stranded partial creation](https://github.com/lambdasistemi/singular/issues/478), [#479 covering funding output](https://github.com/lambdasistemi/singular/issues/479), [#491 wallet outputs prepared by the command](https://github.com/lambdasistemi/singular/issues/491), [#520 epic: Carl creates a usable registry](https://github.com/lambdasistemi/singular/issues/520).
 
-**Now — planned:** Epic #520 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner on #406 and #478 paused at intake under the two-lane rule.
+**Now — planned:** Plans for #406/#478 and #491 reviewed 9 October; parked ready to code after #471 lands its funding boundary.
 
 **Acceptance:** Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.
 
 **Dependencies:** [Publish missing reference scripts safely](#publish-reference-scripts)
 
-**Next:** Resume after #471 lands its funding boundary.
+**Next:** Coding released by the desk in merge-queue order.
 
 **Evidence:** No completion evidence claimed.
 
@@ -644,13 +644,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Moved under epic #371 on 8 October. [#477 journal growth](https://github.com/lambdasistemi/singular/issues/477), [#522 epic: live narration and safe recovery](https://github.com/lambdasistemi/singular/issues/522).
 
-**Now — planned:** First slice of epic #522; Sonnet ticket owner paused at intake under the two-lane rule.
+**Now — planned:** Plan reviewed 9 October; parked ready to code; builds in the library session layer after #528 and #518 PR 2.
 
 **Acceptance:** Journal size bounded while replay evidence is preserved.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Resume after #518 lands its journal binding.
+**Next:** Coding released by the desk in merge-queue order.
 
 **Evidence:** No completion evidence claimed.
 
@@ -680,13 +680,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Supersedes #436; child of epic #522. [#493 cached replay checkpoint](https://github.com/lambdasistemi/singular/issues/493).
 
-**Now — planned:** After the bounded journal.
+**Now — planned:** Plan reviewed 9 October (five pull requests; a public replay partition beside the wallet folders, desk answer A-003); parked ready to code after #477.
 
 **Acceptance:** Cold and warm runs agree; incremental update, rollback and fork recovery and an interrupted write are covered with measured provider and replay work.
 
 **Dependencies:** [Keep the command journal bounded](#bounded-journal)
 
-**Next:** After #477.
+**Next:** Coding released by the desk in merge-queue order.
 
 **Evidence:** No completion evidence claimed.
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `23eca6433173c9053f418b411104848e207f02562ed118dd32eb310565880574`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `7ad21bdc4cadc39de1ed0ac6094b4efa2f83ec600d925dac160485c671de40e5`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
