@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-09T08:15:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-09T09:20:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -200,7 +200,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Register a name with a payload and update it](#register-and-update-payload) | product | Ticketed — [#310 open-datum application](https://github.com/lambdasistemi/singular/issues/310), [#301 Demo 1 epic](https://github.com/lambdasistemi/singular/issues/301) | in-progress | Epic #301 owner |
 | [Terminate permanently and get the deposit back](#terminate-with-deposit) | product | Ticketed — [#310 open-datum application](https://github.com/lambdasistemi/singular/issues/310) | in-progress | Epic #301 owner |
 | [Define protected rejection in the Lean model](#protected-rejection-model) | enabler | Ticketed — [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498) | review | Milestone 1 owner |
-| [Refuse unjustified rejection on chain](#protected-rejection-enforced) | product | Ticketed — [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497) | blocked | Milestone 1 owner |
+| [Refuse unjustified rejection on chain](#protected-rejection-enforced) | product | Ticketed — [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497), [#487 fold rejects justified requests in the same transaction](https://github.com/lambdasistemi/singular/issues/487) | blocked | Milestone 1 owner |
 | [Every request carries a Singular-minted tag and has an exit](#request-tag) | product | Ticketed — [#529 request tag, bond and forfeit](https://github.com/lambdasistemi/singular/issues/529), [#500 pollution research (evidence)](https://github.com/lambdasistemi/singular/issues/500) | planned | Epic #498 owner |
 
 <a id="register-and-update-payload"></a>
@@ -263,7 +263,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As Bob, I want the state and request validators to refuse an unjustified rejection, shown through the production fold and the packaged CLI, so that the protection holds on chain, not only in the model.**
 
-**Tracking:** Ticketed. Children of epic #498. [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497).
+**Tracking:** Ticketed. Children of epic #498. [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497), [#487 fold rejects justified requests in the same transaction](https://github.com/lambdasistemi/singular/issues/487).
 
 **Now — blocked:** Blocked on #505 and the Lean rule; then the request tag (#529).
 
@@ -303,7 +303,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Retire reference carriers I own](#retire-owned-carriers) | product | Ticketed — [#502 retire owned carriers](https://github.com/lambdasistemi/singular/issues/502), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437) | planned | Epic #371 owner |
 | [Read the registry page generated from chain](#registry-page-from-chain) | product | Ticketed — [#503 page from chain](https://github.com/lambdasistemi/singular/issues/503), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437) | planned | Epic #371 owner |
 | [Join from the state token alone and prove two actors share no directory](#independent-actor-harness) | enabler | Ticketed — [#485 CLI-managed state, no per-registry directory](https://github.com/lambdasistemi/singular/issues/485), [#381 independent-actor journey](https://github.com/lambdasistemi/singular/issues/381), [#492 inspect shows the registry](https://github.com/lambdasistemi/singular/issues/492) | in-progress | Epic #371 owner |
-| [Fold every settleable pending request at once](#fold-every-settleable) | product | Ticketed — [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486), [#487 fold can reject](https://github.com/lambdasistemi/singular/issues/487), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396) | planned | Epic #396 owner |
+| [Fold every settleable pending request at once](#fold-every-settleable) | product | Ticketed — [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396) | planned | Epic #396 owner |
 | [Admit a request only inside its processing window](#processing-window-admission) | product | Ticketed — [#519 processing-window admission](https://github.com/lambdasistemi/singular/issues/519) | planned | Epic #396 owner |
 
 <a id="join-from-state-token"></a>
@@ -350,7 +350,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Second child of #437. [#471 publish reference scripts](https://github.com/lambdasistemi/singular/issues/471), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437).
 
-**Now — in-progress:** Muse writing the registry-surface component under a GLM ticket owner; the writer is moving library modules (lineage, funding, driver) into new directories, which the command-line split will build on. One of the two working logic lanes.
+**Now — in-progress:** Muse writing the registry-surface component under a GLM ticket owner; the writer is moving library modules (lineage, funding, driver) into new directories, which the command-line split will build on. One of the two working logic lanes. Packaging lane (e301) parked 9 October until checkpoint 9.
 
 **Acceptance:** Explicit publish and restore with protected wallet funding, followed by a successful consuming fold.
 
@@ -420,7 +420,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a processor, I want one fold transaction to settle every settleable pending request, whoever booked it, naming each one left out and why, so that two users booking at the same moment do not block each other.**
 
-**Tracking:** Ticketed. Children of epic #396, several users book concurrently. #489 closed into the epic. [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486), [#487 fold can reject](https://github.com/lambdasistemi/singular/issues/487), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396).
+**Tracking:** Ticketed. Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October). [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396).
 
 **Now — planned:** Epic #396 opened 9 October with an Opus 5.5 owner; Sonnet ticket owner paused at intake under the two-lane rule.
 
@@ -730,7 +730,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [The registry command line is five commands; applications are their own executables](#command-line-split) | enabler | Ticketed — [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528) | planned | M1 desk (standalone lane singular-ms1-t528-cli-split) |
+| [The registry command line is five commands; applications are their own executables](#command-line-split) | enabler | Ticketed — [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486) | planned | M1 desk (standalone lane singular-ms1-t528-cli-split) |
 
 <a id="command-line-split"></a>
 
@@ -738,7 +738,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As an application author, the open datum today and cardano-keri next, I want singular to offer only create, fold, reject, reclaim and inspect, and my application to be its own executable built on the Singular library, accepting Singular's flags unchanged, minting its own approval and having the library build the request around it, so that the registry carries no application code and the second application does not unpick the first.**
 
-**Tracking:** Ticketed. Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout. [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528).
+**Tracking:** Ticketed. Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout. [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486).
 
 **Now — planned:** Launched when #505 merges; all logic lanes pause at a safe boundary while it rebases and merges.
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `63422c8050e48d60d0d7460e3b80629561525ed8397b7ee8fc4544a5a9d077b3`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `68ee12a2f7c8ca5f4faaa62d7c93ac7992ddc4ea594efed276342cfd0a3bff9e`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

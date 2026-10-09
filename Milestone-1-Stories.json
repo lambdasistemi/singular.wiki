@@ -3,7 +3,7 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-09T08:15:00Z",
+  "updatedAt": "2026-10-09T09:20:00Z",
   "operationalState": "running",
   "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) runs in an exclusive window after the bounded contract lands. Ticket owners are Sonnet 5.5, epic owners Opus 5.5, Muse writes source, GLM audits.\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and rejection forfeits (#529); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
@@ -346,6 +346,10 @@
           {
             "label": "#497 verify across layers",
             "url": "https://github.com/lambdasistemi/singular/issues/497"
+          },
+          {
+            "label": "#487 fold rejects justified requests in the same transaction",
+            "url": "https://github.com/lambdasistemi/singular/issues/487"
           }
         ],
         "note": "Children of epic #498."
@@ -459,7 +463,7 @@
       },
       "owner": "Epic #371 owner",
       "state": "in-progress",
-      "summary": "Muse writing the registry-surface component under a GLM ticket owner; the writer is moving library modules (lineage, funding, driver) into new directories, which the command-line split will build on. One of the two working logic lanes.",
+      "summary": "Muse writing the registry-surface component under a GLM ticket owner; the writer is moving library modules (lineage, funding, driver) into new directories, which the command-line split will build on. One of the two working logic lanes. Packaging lane (e301) parked 9 October until checkpoint 9.",
       "acceptance": "Explicit publish and restore with protected wallet funding, followed by a successful consuming fold.",
       "next": "Merge slot after #505 and the cleanup window."
     },
@@ -586,14 +590,6 @@
             "url": "https://github.com/lambdasistemi/singular/issues/518"
           },
           {
-            "label": "#486 booking refuses what the state rules out",
-            "url": "https://github.com/lambdasistemi/singular/issues/486"
-          },
-          {
-            "label": "#487 fold can reject",
-            "url": "https://github.com/lambdasistemi/singular/issues/487"
-          },
-          {
             "label": "#488 no stuck request blocks the others",
             "url": "https://github.com/lambdasistemi/singular/issues/488"
           },
@@ -602,7 +598,7 @@
             "url": "https://github.com/lambdasistemi/singular/issues/396"
           }
         ],
-        "note": "Children of epic #396, several users book concurrently. #489 closed into the epic."
+        "note": "Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October)."
       },
       "owner": "Epic #396 owner",
       "state": "planned",
@@ -1098,6 +1094,10 @@
           {
             "label": "#528 registry-only CLI, open datum as its own executable",
             "url": "https://github.com/lambdasistemi/singular/issues/528"
+          },
+          {
+            "label": "#486 booking refuses what the state rules out",
+            "url": "https://github.com/lambdasistemi/singular/issues/486"
           }
         ],
         "note": "Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout."
