@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-09T12:35:31Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-09T14:44:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -8,7 +8,7 @@ As a KERI integrator, I want a permanent registry that admits only register (ins
 
 **How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) runs in an exclusive window after the bounded contract lands. Ticket owners are Sonnet 5.5, epic owners Opus 5.5, Muse writes source, GLM audits.
 
-**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and rejection forfeits (#529); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).
+**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).
 
 **Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.
 
@@ -404,15 +404,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #371, Bob joins and operates independently. [#485 CLI-managed state, no per-registry directory](https://github.com/lambdasistemi/singular/issues/485), [#381 independent-actor journey](https://github.com/lambdasistemi/singular/issues/381), [#492 inspect shows the registry](https://github.com/lambdasistemi/singular/issues/492).
 
-**Now — in-progress:** #485 passed its GLM audit and was pushed (PR 525, head c0d8dcb2), but six hosted CLI recovery jobs fail on that head: a real regression, back with the commit owner. Merge slot 1 is held, not granted. #381 is restarted by the join epic, stacked on #485.
+**Now — in-progress:** #485 (CLI-managed state per wallet) merged on 9 October as 75f0708f through PR 525, with every hosted check green on the exact head, split Demo 1 jobs included. #381, the two-actor journey stacked on it, restacks onto main after the #358 merge slot closes; #492 follows.
 
 **Acceptance:** Two actors in separate empty directories rebuild the same tries from provider history, with controls.
 
 **Dependencies:** [Join a registry from its state token alone](#join-from-state-token)
 
-**Next:** Fix the recovery regression, all-green exact head, merge slot 1.
+**Next:** Restack and finish #381 (two actors in separate directories rebuild the same tries), then #492.
 
-**Evidence:** [PR #433 independent actors and public replay (draft)](https://github.com/lambdasistemi/singular/pull/433)
+**Evidence:** [PR #433 independent actors and public replay (draft)](https://github.com/lambdasistemi/singular/pull/433), [PR #525 per-wallet managed state (merged 75f0708f)](https://github.com/lambdasistemi/singular/pull/525)
 
 <a id="fold-every-settleable"></a>
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `7ad21bdc4cadc39de1ed0ac6094b4efa2f83ec600d925dac160485c671de40e5`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `6564aa54a97ced582e5c8bf2c455dffcb2d72f52d3719677b2fdbb665ad25037`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
