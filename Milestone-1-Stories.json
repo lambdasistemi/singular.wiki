@@ -3,7 +3,7 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-09T09:50:40Z",
+  "updatedAt": "2026-10-09T10:20:32Z",
   "operationalState": "running",
   "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) runs in an exclusive window after the bounded contract lands. Ticket owners are Sonnet 5.5, epic owners Opus 5.5, Muse writes source, GLM audits.\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and rejection forfeits (#529); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
@@ -72,7 +72,12 @@
       "dependencies": [
         "preserve-broader-work"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "PR 523 merged e3c9ab01",
+          "url": "https://github.com/lambdasistemi/singular/pull/523"
+        }
+      ],
       "id": "restrict-runnable-contract",
       "group": "permanent-contract",
       "title": "Run a contract that admits only register and terminate",
@@ -95,10 +100,10 @@
         "note": "Second serial child. Lean boundary first, then compiled admission, builders, codecs and identities, reusing Demo 1."
       },
       "owner": "Epic #507 owner",
-      "state": "ready",
-      "summary": "PR 523 green on all 69 checks at 6a80d4e7; merge slot granted 09:50 UTC; rebasing onto main for the final hosted run before the merge.",
+      "state": "landed",
+      "summary": "Merged 9 October 10:16 UTC as e3c9ab01 (PR 523, all 69 checks green): the runnable contract admits only insertActive and updateTerminal.",
       "acceptance": "Lean admits exactly the two edges; compiled validators, builders and codecs agree; new identities are bound to the release; Demo 1 runs on them.",
-      "next": "Merge on a green rebased head; close #505."
+      "next": "#506 verifies the packaged contract and every deferred-edge refusal after protected rejection lands."
     },
     {
       "dependencies": [
@@ -1103,10 +1108,10 @@
         "note": "Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout."
       },
       "owner": "M1 desk (standalone lane singular-ms1-t528-cli-split)",
-      "state": "planned",
-      "summary": "Launched when #505 merges; all logic lanes pause at a safe boundary while it rebases and merges.",
+      "state": "in-progress",
+      "summary": "Desk lane opened 9 October 10:20 UTC after #505 merged: Sonnet 5.5 ticket owner, Muse coder, GLM auditor; merge in an exclusive window.",
       "acceptance": "singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.",
-      "next": "After #505.",
+      "next": "Mandate, plan review by the desk, then the slice.",
       "dependencies": [
         "restrict-runnable-contract"
       ],

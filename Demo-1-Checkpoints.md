@@ -8,13 +8,13 @@ Tickets: [#485](https://github.com/lambdasistemi/singular/issues/485) CLI-manage
 
 After it the rehearsal shows Bob opening an empty terminal, typing the state token, his wallet and a Koios URL, and inspecting, booking and folding. Nothing is copied from Carol. The demo loses its biggest workaround and gains its central claim: anyone joins from public data.
 
-## 2. The registry shown is the one that will stay
+## 2. The registry shown is the one that will stay (done 9 October, PR 523)
 
 Tickets: [#505](https://github.com/lambdasistemi/singular/issues/505) the runnable contract admits only registration and permanent termination.
 
 After it the contract on screen is the permanent one. The demo can say "this registry will never change under you" and mean it, and the five deferred edges are named as refused rather than absent. This is the first hash change, so the one new preprod registry waits for it.
 
-## 3. The registry and the application are two programs
+## 3. The registry and the application are two programs (in progress)
 
 Tickets: [#528](https://github.com/lambdasistemi/singular/issues/528) the command line is five registry commands; the open datum is its own executable on the Singular library.
 

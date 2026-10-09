@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-09T09:50:40Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-09T10:20:32Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -32,7 +32,7 @@ gantt
     todayMarker off
     section Permanent two-edge contract
     Keep the broader registry work for a later release [landed] :done, preserve-broader-work, 2025-01-01, 1d
-    Run a contract that admits only register and terminate [ready] :restrict-runnable-contract, 2025-01-02, 1d
+    Run a contract that admits only register and terminate [landed] :done, restrict-runnable-contract, 2025-01-02, 1d
     See every deferred edge refused by the packaged contract [planned] :deferred-edges-refuse, 2025-01-03, 1d
     Keep registries made by earlier releases working [superseded] :abandon-earlier-registries, 2025-01-01, 1d
     Integrate Singular inside KERI [superseded] :keri-integration, 2025-01-01, 1d
@@ -69,7 +69,7 @@ gantt
     Receipts name the right party and every transaction expires [planned] :truthful-receipts, 2025-01-03, 1d
     The Koios retry-ceiling test passes under full-suite load [planned] :koios-retry-flake, 2025-01-01, 1d
     section Registry command line and application binaries
-    The registry command line is five commands applications are their own executables [planned] :command-line-split, 2025-01-03, 1d
+    The registry command line is five commands applications are their own executables [in-progress] :active, command-line-split, 2025-01-03, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -79,7 +79,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [Keep the broader registry work for a later release](#preserve-broader-work) | enabler | Ticketed — [#504 preserve broader work](https://github.com/lambdasistemi/singular/issues/504), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | landed | Epic #507 owner |
-| [Run a contract that admits only register and terminate](#restrict-runnable-contract) | product | Ticketed — [#505 restrict the runnable contract](https://github.com/lambdasistemi/singular/issues/505), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | ready | Epic #507 owner |
+| [Run a contract that admits only register and terminate](#restrict-runnable-contract) | product | Ticketed — [#505 restrict the runnable contract](https://github.com/lambdasistemi/singular/issues/505), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | landed | Epic #507 owner |
 | [See every deferred edge refused by the packaged contract](#deferred-edges-refuse) | enabler | Ticketed — [#506 verify deferred-edge refusals](https://github.com/lambdasistemi/singular/issues/506), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | planned | Epic #507 owner |
 | [Keep registries made by earlier releases working](#abandon-earlier-registries) | operation | Decision — [#480 earlier-release registries](https://github.com/lambdasistemi/singular/issues/480) | superseded | Project owner (ruling 8 October 2026) |
 | [Integrate Singular inside KERI](#keri-integration) | outcome | Decision | superseded | Project owner (ruling 8 October 2026) |
@@ -111,15 +111,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Second serial child. Lean boundary first, then compiled admission, builders, codecs and identities, reusing Demo 1. [#505 restrict the runnable contract](https://github.com/lambdasistemi/singular/issues/505), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507).
 
-**Now — ready:** PR 523 green on all 69 checks at 6a80d4e7; merge slot granted 09:50 UTC; rebasing onto main for the final hosted run before the merge.
+**Now — landed:** Merged 9 October 10:16 UTC as e3c9ab01 (PR 523, all 69 checks green): the runnable contract admits only insertActive and updateTerminal.
 
 **Acceptance:** Lean admits exactly the two edges; compiled validators, builders and codecs agree; new identities are bound to the release; Demo 1 runs on them.
 
 **Dependencies:** [Keep the broader registry work for a later release](#preserve-broader-work)
 
-**Next:** Merge on a green rebased head; close #505.
+**Next:** #506 verifies the packaged contract and every deferred-edge refusal after protected rejection lands.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [PR 523 merged e3c9ab01](https://github.com/lambdasistemi/singular/pull/523)
 
 <a id="deferred-edges-refuse"></a>
 
@@ -730,7 +730,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [The registry command line is five commands; applications are their own executables](#command-line-split) | enabler | Ticketed — [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486) | planned | M1 desk (standalone lane singular-ms1-t528-cli-split) |
+| [The registry command line is five commands; applications are their own executables](#command-line-split) | enabler | Ticketed — [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486) | in-progress | M1 desk (standalone lane singular-ms1-t528-cli-split) |
 
 <a id="command-line-split"></a>
 
@@ -740,13 +740,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout. [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486).
 
-**Now — planned:** Launched when #505 merges; all logic lanes pause at a safe boundary while it rebases and merges.
+**Now — in-progress:** Desk lane opened 9 October 10:20 UTC after #505 merged: Sonnet 5.5 ticket owner, Muse coder, GLM auditor; merge in an exclusive window.
 
 **Acceptance:** singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.
 
 **Dependencies:** [Run a contract that admits only register and terminate](#restrict-runnable-contract)
 
-**Next:** After #505.
+**Next:** Mandate, plan review by the desk, then the slice.
 
 **Evidence:** No completion evidence claimed.
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8973fd60fcac000440af83615134b8c435a7ea087d276222c73c92586a53134d`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `23eca6433173c9053f418b411104848e207f02562ed118dd32eb310565880574`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
