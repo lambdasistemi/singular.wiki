@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-09T09:36:22Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-09T09:50:40Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -32,7 +32,7 @@ gantt
     todayMarker off
     section Permanent two-edge contract
     Keep the broader registry work for a later release [landed] :done, preserve-broader-work, 2025-01-01, 1d
-    Run a contract that admits only register and terminate [in-progress] :active, restrict-runnable-contract, 2025-01-02, 1d
+    Run a contract that admits only register and terminate [ready] :restrict-runnable-contract, 2025-01-02, 1d
     See every deferred edge refused by the packaged contract [planned] :deferred-edges-refuse, 2025-01-03, 1d
     Keep registries made by earlier releases working [superseded] :abandon-earlier-registries, 2025-01-01, 1d
     Integrate Singular inside KERI [superseded] :keri-integration, 2025-01-01, 1d
@@ -79,7 +79,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [Keep the broader registry work for a later release](#preserve-broader-work) | enabler | Ticketed — [#504 preserve broader work](https://github.com/lambdasistemi/singular/issues/504), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | landed | Epic #507 owner |
-| [Run a contract that admits only register and terminate](#restrict-runnable-contract) | product | Ticketed — [#505 restrict the runnable contract](https://github.com/lambdasistemi/singular/issues/505), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | in-progress | Epic #507 owner |
+| [Run a contract that admits only register and terminate](#restrict-runnable-contract) | product | Ticketed — [#505 restrict the runnable contract](https://github.com/lambdasistemi/singular/issues/505), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | ready | Epic #507 owner |
 | [See every deferred edge refused by the packaged contract](#deferred-edges-refuse) | enabler | Ticketed — [#506 verify deferred-edge refusals](https://github.com/lambdasistemi/singular/issues/506), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507) | planned | Epic #507 owner |
 | [Keep registries made by earlier releases working](#abandon-earlier-registries) | operation | Decision — [#480 earlier-release registries](https://github.com/lambdasistemi/singular/issues/480) | superseded | Project owner (ruling 8 October 2026) |
 | [Integrate Singular inside KERI](#keri-integration) | outcome | Decision | superseded | Project owner (ruling 8 October 2026) |
@@ -111,13 +111,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Second serial child. Lean boundary first, then compiled admission, builders, codecs and identities, reusing Demo 1. [#505 restrict the runnable contract](https://github.com/lambdasistemi/singular/issues/505), [#507 bounded-contract epic](https://github.com/lambdasistemi/singular/issues/507).
 
-**Now — in-progress:** Codex worker on #505 (kept by operator exception) repairing proofs after the carve; epic owner Opus 5.5 high relaunched 9 October. First merge slot after #485.
+**Now — ready:** PR 523 green on all 69 checks at 6a80d4e7; merge slot granted 09:50 UTC; rebasing onto main for the final hosted run before the merge.
 
 **Acceptance:** Lean admits exactly the two edges; compiled validators, builders and codecs agree; new identities are bound to the release; Demo 1 runs on them.
 
 **Dependencies:** [Keep the broader registry work for a later release](#preserve-broader-work)
 
-**Next:** Exact-head CI, then the merge slot.
+**Next:** Merge on a green rebased head; close #505.
 
 **Evidence:** No completion evidence claimed.
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4c8f9b08a0c0ff230e21e66e01ffc27f6181336bc1dcebb90f220a8ee0d578a4`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8973fd60fcac000440af83615134b8c435a7ea087d276222c73c92586a53134d`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
