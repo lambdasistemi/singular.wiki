@@ -455,7 +455,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [Create a registry without a stranded partial run](#create-registry-reliably) | product | Ticketed — [#406 funding judged before the first submission](https://github.com/lambdasistemi/singular/issues/406), [#478 no stranded partial creation](https://github.com/lambdasistemi/singular/issues/478), [#479 covering funding output](https://github.com/lambdasistemi/singular/issues/479), [#491 wallet outputs prepared by the command](https://github.com/lambdasistemi/singular/issues/491), [#520 epic: Carl creates a usable registry](https://github.com/lambdasistemi/singular/issues/520) | planned | Epic #520 owner |
-| [Let the chain refuse a forbidden transaction](#negative-host) | enabler | Ticketed — [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521) | in-progress | Epic #521 owner |
+| [Let the chain refuse a forbidden transaction](#negative-host) | enabler | Ticketed — [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521), [#559 a mutant for the registry-insertion pairs](https://github.com/lambdasistemi/singular/issues/559), [#560 a finished part run leaves its devnet behind](https://github.com/lambdasistemi/singular/issues/560) | in-progress | Epic #521 owner |
 | [Act on the 7 October rehearsal findings](#rehearsal-findings) | operation | Ticketed — [#484 rehearsal findings](https://github.com/lambdasistemi/singular/issues/484) | landed | Epic #301 owner |
 | [Clean up the preprod registries left by earlier attempts](#clean-up-preprod) | operation | Ticketed — [#481 preprod cleanup](https://github.com/lambdasistemi/singular/issues/481) | planned | Epic #301 owner |
 | [Rehearse Demo 1 with Alice and Bob on preprod](#two-player-rehearsal) | operation | Ticketed — [#359 two-player rehearsal](https://github.com/lambdasistemi/singular/issues/359) | planned | Epic #301 owner |
@@ -485,17 +485,17 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **As a demo reviewer, I want the singular-negative host to submit transactions the CLI would refuse, so the chain itself refuses them, so that refusals are shown at the contract, not only in the CLI.**
 
-**Tracking:** Ticketed. Sole child of epic #521, Bob attempts forbidden actions. [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521).
+**Tracking:** Ticketed. Sole child of epic #521, Bob attempts forbidden actions. [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521), [#559 a mutant for the registry-insertion pairs](https://github.com/lambdasistemi/singular/issues/559), [#560 a finished part run leaves its devnet behind](https://github.com/lambdasistemi/singular/issues/560).
 
-**Now — in-progress:** Slices 1 and 2 merged on 9 October. Slice 3 part A merged on 11 October 14:04 UTC (d8bc7dbc, PR 550): a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short are each refused by the chain beside their accepted control, all thirteen pairs green from the release archive. Part B (a mutant per pair that must turn its row red, the hosted mutant jobs, the documentation page, the part-cleanup fix) is in review.
+**Now — in-progress:** Slices 1 and 2 merged on 9 October. Slice 3 part A merged on 11 October 14:04 UTC (d8bc7dbc, PR 550): a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short are each refused by the chain beside their accepted control, all thirteen pairs green from the release archive. Part B1 merged on 11 October 17:51 UTC (403b4800, PR 558): each of the nine application pairs has a mutant validator job that turns its row red when the rule is removed, with a control pair that stays green, and two aggregate checks gather the pair and mutant jobs. Left: the four registry-insertion pairs have no mutant yet (#559); part B2 carries the reclaim step and the documentation page; a finished local part run can leave its devnet running (#560, out of this story).
 
 **Acceptance:** Each refused subcommand reaches the chain and is refused by the intended script.
 
 **Dependencies:** [Run a contract that admits only register and terminate](#restrict-runnable-contract)
 
-**Next:** Part B.
+**Next:** Part B2: the reclaim step and the documentation page "What singular-negative shows".
 
-**Evidence:** [PR 550 merged (d8bc7dbc)](https://github.com/lambdasistemi/singular/pull/550)
+**Evidence:** [PR 550 merged (d8bc7dbc)](https://github.com/lambdasistemi/singular/pull/550), [PR 558 merged (403b4800): a mutant job per application pair](https://github.com/lambdasistemi/singular/pull/558)
 
 <a id="rehearsal-findings"></a>
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `5c2122118bb2112c64ca7f3e231bcb329553bf65d7a01ae5089d4483c3068d9c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `542d427b1ae074b31d368f3ae2e305812aa47cc9ecb989ad98caa525b24a378b`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

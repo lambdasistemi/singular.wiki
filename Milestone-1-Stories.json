@@ -696,6 +696,10 @@
         {
           "label": "PR 550 merged (d8bc7dbc)",
           "url": "https://github.com/lambdasistemi/singular/pull/550"
+        },
+        {
+          "label": "PR 558 merged (403b4800): a mutant job per application pair",
+          "url": "https://github.com/lambdasistemi/singular/pull/558"
         }
       ],
       "id": "negative-host",
@@ -715,15 +719,23 @@
           {
             "label": "#521 epic: forbidden actions refused by the chain",
             "url": "https://github.com/lambdasistemi/singular/issues/521"
+          },
+          {
+            "label": "#559 a mutant for the registry-insertion pairs",
+            "url": "https://github.com/lambdasistemi/singular/issues/559"
+          },
+          {
+            "label": "#560 a finished part run leaves its devnet behind",
+            "url": "https://github.com/lambdasistemi/singular/issues/560"
           }
         ],
         "note": "Sole child of epic #521, Bob attempts forbidden actions."
       },
       "owner": "Epic #521 owner",
       "state": "in-progress",
-      "summary": "Slices 1 and 2 merged on 9 October. Slice 3 part A merged on 11 October 14:04 UTC (d8bc7dbc, PR 550): a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short are each refused by the chain beside their accepted control, all thirteen pairs green from the release archive. Part B (a mutant per pair that must turn its row red, the hosted mutant jobs, the documentation page, the part-cleanup fix) is in review.",
+      "summary": "Slices 1 and 2 merged on 9 October. Slice 3 part A merged on 11 October 14:04 UTC (d8bc7dbc, PR 550): a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short are each refused by the chain beside their accepted control, all thirteen pairs green from the release archive. Part B1 merged on 11 October 17:51 UTC (403b4800, PR 558): each of the nine application pairs has a mutant validator job that turns its row red when the rule is removed, with a control pair that stays green, and two aggregate checks gather the pair and mutant jobs. Left: the four registry-insertion pairs have no mutant yet (#559); part B2 carries the reclaim step and the documentation page; a finished local part run can leave its devnet running (#560, out of this story).",
       "acceptance": "Each refused subcommand reaches the chain and is refused by the intended script.",
-      "next": "Part B."
+      "next": "Part B2: the reclaim step and the documentation page \"What singular-negative shows\"."
     },
     {
       "dependencies": [],
