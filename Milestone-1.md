@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-11T11:04:46Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-11T14:05:50Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -50,11 +50,11 @@ gantt
     Retire reference carriers I own [planned] :retire-owned-carriers, 2025-01-03, 1d
     Read the registry page generated from chain [planned] :registry-page-from-chain, 2025-01-04, 1d
     Join from the state token alone and prove two actors share no directory [landed] :done, independent-actor-harness, 2025-01-02, 1d
-    Fold every settleable pending request at once [in-progress] :active, fold-every-settleable, 2025-01-01, 1d
+    Fold every settleable pending request at once [review] :fold-every-settleable, 2025-01-01, 1d
     Admit a request only inside its processing window [planned] :processing-window-admission, 2025-01-02, 1d
     section Demo 1 rehearsal and packaging
     Create a registry without a stranded partial run [planned] :create-registry-reliably, 2025-01-03, 1d
-    Let the chain refuse a forbidden transaction [review] :negative-host, 2025-01-03, 1d
+    Let the chain refuse a forbidden transaction [in-progress] :active, negative-host, 2025-01-03, 1d
     Act on the 7 October rehearsal findings [landed] :done, rehearsal-findings, 2025-01-01, 1d
     Clean up the preprod registries left by earlier attempts [planned] :clean-up-preprod, 2025-01-01, 1d
     Rehearse Demo 1 with Alice and Bob on preprod [planned] :two-player-rehearsal, 2025-01-06, 1d
@@ -303,7 +303,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Retire reference carriers I own](#retire-owned-carriers) | product | Ticketed — [#502 retire owned carriers](https://github.com/lambdasistemi/singular/issues/502), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437) | planned | Epic #371 owner |
 | [Read the registry page generated from chain](#registry-page-from-chain) | product | Ticketed — [#503 page from chain](https://github.com/lambdasistemi/singular/issues/503), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437) | planned | Epic #371 owner |
 | [Join from the state token alone and prove two actors share no directory](#independent-actor-harness) | enabler | Ticketed — [#485 CLI-managed state, no per-registry directory](https://github.com/lambdasistemi/singular/issues/485), [#381 independent-actor journey](https://github.com/lambdasistemi/singular/issues/381), [#492 inspect shows the registry](https://github.com/lambdasistemi/singular/issues/492) | landed | Epic #371 owner |
-| [Fold every settleable pending request at once](#fold-every-settleable) | product | Ticketed — [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396) | in-progress | Epic #396 owner |
+| [Fold every settleable pending request at once](#fold-every-settleable) | product | Ticketed — [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396) | review | Epic #396 owner |
 | [Admit a request only inside its processing window](#processing-window-admission) | product | Ticketed — [#519 processing-window admission](https://github.com/lambdasistemi/singular/issues/519) | planned | Epic #396 owner |
 
 <a id="join-from-state-token"></a>
@@ -422,13 +422,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October). [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396).
 
-**Now — in-progress:** Resumed 10 October on top of the command-line split. Pull request 1 (selection, builder, fold command change, devnet journey, fold page) has its code reviewed and approved; a fold aimed at one request that cannot be folded now names every other stuck request. Left: the devnet journey and the fold page. Pull request 2 (receipt readers, documentation) follows.
+**Now — review:** Pull request 1 (selection, builder, fold command change, devnet journey, fold page) is complete and holds the merge slot since 11 October 14:07 UTC: a fold aimed at one request that cannot be folded names every other stuck request. Pull request 2 (receipt readers, documentation) follows.
 
 **Acceptance:** Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Devnet journey and fold page, then the merge slot after PR 550.
+**Next:** Merge PR 1, then PR 2.
 
 **Evidence:** No completion evidence claimed.
 
@@ -455,7 +455,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
 | [Create a registry without a stranded partial run](#create-registry-reliably) | product | Ticketed — [#406 funding judged before the first submission](https://github.com/lambdasistemi/singular/issues/406), [#478 no stranded partial creation](https://github.com/lambdasistemi/singular/issues/478), [#479 covering funding output](https://github.com/lambdasistemi/singular/issues/479), [#491 wallet outputs prepared by the command](https://github.com/lambdasistemi/singular/issues/491), [#520 epic: Carl creates a usable registry](https://github.com/lambdasistemi/singular/issues/520) | planned | Epic #520 owner |
-| [Let the chain refuse a forbidden transaction](#negative-host) | enabler | Ticketed — [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521) | review | Epic #521 owner |
+| [Let the chain refuse a forbidden transaction](#negative-host) | enabler | Ticketed — [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521) | in-progress | Epic #521 owner |
 | [Act on the 7 October rehearsal findings](#rehearsal-findings) | operation | Ticketed — [#484 rehearsal findings](https://github.com/lambdasistemi/singular/issues/484) | landed | Epic #301 owner |
 | [Clean up the preprod registries left by earlier attempts](#clean-up-preprod) | operation | Ticketed — [#481 preprod cleanup](https://github.com/lambdasistemi/singular/issues/481) | planned | Epic #301 owner |
 | [Rehearse Demo 1 with Alice and Bob on preprod](#two-player-rehearsal) | operation | Ticketed — [#359 two-player rehearsal](https://github.com/lambdasistemi/singular/issues/359) | planned | Epic #301 owner |
@@ -487,15 +487,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Sole child of epic #521, Bob attempts forbidden actions. [#358 singular-negative host](https://github.com/lambdasistemi/singular/issues/358), [#521 epic: forbidden actions refused by the chain](https://github.com/lambdasistemi/singular/issues/521).
 
-**Now — review:** Slices 1 and 2 merged on 9 October (PR 533, PR 537). Slice 3 part A, PR 550 (a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short, each refused by the chain beside its accepted control) is green on every hosted check and takes the merge slot after #381. Part B (one mutant per pair, hosted mutant jobs, the part-cleanup fix) is in review.
+**Now — in-progress:** Slices 1 and 2 merged on 9 October. Slice 3 part A merged on 11 October 14:04 UTC (d8bc7dbc, PR 550): a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short are each refused by the chain beside their accepted control, all thirteen pairs green from the release archive. Part B (a mutant per pair that must turn its row red, the hosted mutant jobs, the documentation page, the part-cleanup fix) is in review.
 
 **Acceptance:** Each refused subcommand reaches the chain and is refused by the intended script.
 
 **Dependencies:** [Run a contract that admits only register and terminate](#restrict-runnable-contract)
 
-**Next:** PR 550 holds the merge slot since 11:06 UTC; then part B.
+**Next:** Part B.
 
-**Evidence:** [PR 550](https://github.com/lambdasistemi/singular/pull/550)
+**Evidence:** [PR 550 merged (d8bc7dbc)](https://github.com/lambdasistemi/singular/pull/550)
 
 <a id="rehearsal-findings"></a>
 
@@ -754,6 +754,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `c95fd0a0490c1c9402f08a5c48d96cb560eedbd6b178cf492f4e3ad412188097`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `ccd444c3a0b05875b9687f22a8f29a70f4ed67eeb508586344b9a339bbddbb90`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
