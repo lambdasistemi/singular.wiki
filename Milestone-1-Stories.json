@@ -3,7 +3,7 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-11T10:22:12Z",
+  "updatedAt": "2026-10-11T11:04:46Z",
   "operationalState": "running",
   "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
@@ -542,7 +542,7 @@
       ],
       "evidence": [
         {
-          "label": "PR 433",
+          "label": "PR 433 merged (f6783383)",
           "url": "https://github.com/lambdasistemi/singular/pull/433"
         }
       ],
@@ -572,10 +572,10 @@
         "note": "Children of epic #371, Bob joins and operates independently."
       },
       "owner": "Epic #371 owner",
-      "state": "review",
-      "summary": "#485 merged on 9 October (75f0708f, PR 525). #381 (two actors on separate machines, public replay) holds the merge slot since 11 October 06:45 UTC: PR 433 is rebased onto the command-line split, its journey runs the open-datum executable, every review is approved and the final local CI run passed; it rebases once more onto the latest main and merges on green hosted checks.",
+      "state": "landed",
+      "summary": "#485 merged on 9 October (PR 525). #381 merged on 11 October 11:03 UTC (f6783383, PR 433): two actors on separate machines join, book and fold from the state token alone, the public replay rebuilds the registry, and the journey runs the open-datum executable after the command-line split. #492 (inspect shows the whole registry) stays open in the same epic, paused.",
       "acceptance": "Two actors in separate empty directories rebuild the same tries from provider history, with controls.",
-      "next": "Merge PR 433, then release."
+      "next": "Next release; #492 when the epic is released."
     },
     {
       "dependencies": [],
@@ -718,7 +718,7 @@
       "state": "review",
       "summary": "Slices 1 and 2 merged on 9 October (PR 533, PR 537). Slice 3 part A, PR 550 (a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short, each refused by the chain beside its accepted control) is green on every hosted check and takes the merge slot after #381. Part B (one mutant per pair, hosted mutant jobs, the part-cleanup fix) is in review.",
       "acceptance": "Each refused subcommand reaches the chain and is refused by the intended script.",
-      "next": "Merge PR 550 after #381; then part B."
+      "next": "PR 550 holds the merge slot since 11:06 UTC; then part B."
     },
     {
       "dependencies": [],
