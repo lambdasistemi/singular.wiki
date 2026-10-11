@@ -1123,9 +1123,9 @@
       },
       "owner": "M1 desk (standalone lane singular-ms1-t528-cli-split)",
       "state": "in-progress",
-      "summary": "PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable in its own trees (applications/open-datum/, its own Aiken project and cabal package); the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. One acceptance item was left unmet: the common flags were still copied into each binary; #547 extracts one shared reader (approved, merges after #518 pull request 1). Open: the cardano-keri stub, which calls that shared reader.",
+      "summary": "PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable in its own trees (applications/open-datum/, its own Aiken project and cabal package); the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. The one acceptance item left unmet, a single reader for the common flags, was closed by PR 554 (#547), merged on 11 October 16:32 UTC (95e1d880): singular, open-datum and the negative host read the common flags through one function in registry-cli. Open: the cardano-keri stub, which calls that shared reader.",
       "acceptance": "singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.",
-      "next": "#547 (PR 554) holds the merge slot; then the cardano-keri stub.",
+      "next": "The cardano-keri stub: its parser starts on 95e1d880 and merges last in the queue.",
       "dependencies": [
         "restrict-runnable-contract"
       ],
@@ -1137,6 +1137,10 @@
         {
           "label": "#538 follow-up: structured documented-commands check",
           "url": "https://github.com/lambdasistemi/singular/issues/538"
+        },
+        {
+          "label": "PR 554 merged (95e1d880): one shared flag reader",
+          "url": "https://github.com/lambdasistemi/singular/pull/554"
         }
       ]
     },
