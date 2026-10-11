@@ -3,7 +3,7 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-11T06:43:04Z",
+  "updatedAt": "2026-10-11T10:22:01Z",
   "operationalState": "running",
   "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) runs in an exclusive window after the bounded contract lands. Ticket owners are Sonnet 5.5, epic owners Opus 5.5, Muse writes source, GLM audits.\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
@@ -542,12 +542,8 @@
       ],
       "evidence": [
         {
-          "label": "PR #433 independent actors and public replay (draft)",
+          "label": "PR 433",
           "url": "https://github.com/lambdasistemi/singular/pull/433"
-        },
-        {
-          "label": "PR #525 per-wallet managed state (merged 75f0708f)",
-          "url": "https://github.com/lambdasistemi/singular/pull/525"
         }
       ],
       "id": "independent-actor-harness",
@@ -576,10 +572,10 @@
         "note": "Children of epic #371, Bob joins and operates independently."
       },
       "owner": "Epic #371 owner",
-      "state": "in-progress",
-      "summary": "#485 (CLI-managed state per wallet) merged on 9 October as 75f0708f through PR 525, with every hosted check green on the exact head, split Demo 1 jobs included. #381, the two-actor journey stacked on it, restacks onto main after the #358 merge slot closes; #492 follows.",
+      "state": "review",
+      "summary": "#485 merged on 9 October (75f0708f, PR 525). #381 (two actors on separate machines, public replay) holds the merge slot since 11 October 06:45 UTC: PR 433 is rebased onto the command-line split, its journey runs the open-datum executable, every review is approved and the final local CI run passed; it rebases once more onto the latest main and merges on green hosted checks.",
       "acceptance": "Two actors in separate empty directories rebuild the same tries from provider history, with controls.",
-      "next": "Restack and finish #381 (two actors in separate directories rebuild the same tries), then #492."
+      "next": "Merge PR 433, then release."
     },
     {
       "dependencies": [],
@@ -610,10 +606,10 @@
         "note": "Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October)."
       },
       "owner": "Epic #396 owner",
-      "state": "planned",
-      "summary": "Plan reviewed 9 October (two pull requests; touch list committed); parked ready to code behind #485, #528 and #471.",
+      "state": "in-progress",
+      "summary": "Resumed 10 October on top of the command-line split. Pull request 1 (selection, builder, fold command change, devnet journey, fold page) has its code reviewed and approved; a fold aimed at one request that cannot be folded now names every other stuck request. Left: the devnet journey and the fold page. Pull request 2 (receipt readers, documentation) follows.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "Coding released by the desk in merge-queue order."
+      "next": "Devnet journey and fold page, then the merge slot after PR 550."
     },
     {
       "dependencies": [
@@ -693,12 +689,8 @@
       ],
       "evidence": [
         {
-          "label": "PR #533 negative host, first slice (merged f733a048)",
-          "url": "https://github.com/lambdasistemi/singular/pull/533"
-        },
-        {
-          "label": "PR #537 negative host, second slice (merged 7d76efb0)",
-          "url": "https://github.com/lambdasistemi/singular/pull/537"
+          "label": "PR 550",
+          "url": "https://github.com/lambdasistemi/singular/pull/550"
         }
       ],
       "id": "negative-host",
@@ -723,10 +715,10 @@
         "note": "Sole child of epic #521, Bob attempts forbidden actions."
       },
       "owner": "Epic #521 owner",
-      "state": "in-progress",
-      "summary": "Slices 1 and 2 of 3 merged on 9 October (f733a048 through PR 533, 7d76efb0 through PR 537): a stranger's update, and the application pairs where the controller herself is refused a tamper or a withdraw outside a fold, each pair one difference from its accepted control. Slice 3 (the registry pairs, the sequence, mutants and the page) remains.",
+      "state": "review",
+      "summary": "Slices 1 and 2 merged on 9 October (PR 533, PR 537). Slice 3 part A, PR 550 (a stranger or owner registering a taken key, reviving a terminated key, and a fold paying the controller short, each refused by the chain beside its accepted control) is green on every hosted check and takes the merge slot after #381. Part B (one mutant per pair, hosted mutant jobs, the part-cleanup fix) is in review.",
       "acceptance": "Each refused subcommand reaches the chain and is refused by the intended script.",
-      "next": "Slice 3: the registry pairs, the sequence, mutants and the page."
+      "next": "Merge PR 550 after #381; then part B."
     },
     {
       "dependencies": [],
@@ -1116,15 +1108,19 @@
           {
             "label": "#486 booking refuses what the state rules out",
             "url": "https://github.com/lambdasistemi/singular/issues/486"
+          },
+          {
+            "label": "#547 one shared flag reader for every binary",
+            "url": "https://github.com/lambdasistemi/singular/issues/547"
           }
         ],
         "note": "Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout."
       },
       "owner": "M1 desk (standalone lane singular-ms1-t528-cli-split)",
       "state": "in-progress",
-      "summary": "PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable and lives in its own trees, applications/open-datum/ with its own Aiken project and cabal package; the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. Open: the cardano-keri stub.",
+      "summary": "PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable in its own trees (applications/open-datum/, its own Aiken project and cabal package); the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. One acceptance item was left unmet: the common flags were still copied into each binary; #547 extracts one shared reader (approved, merges after #518 pull request 1). Open: the cardano-keri stub, which calls that shared reader.",
       "acceptance": "singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.",
-      "next": "The cardano-keri stub as its own pull request in applications/keri-stub/, built on the library alone.",
+      "next": "#547 merges; then the cardano-keri stub in applications/keri-stub/.",
       "dependencies": [
         "restrict-runnable-contract"
       ],
