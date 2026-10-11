@@ -3,7 +3,7 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-11T14:05:50Z",
+  "updatedAt": "2026-10-11T15:04:16Z",
   "operationalState": "running",
   "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
@@ -579,7 +579,12 @@
     },
     {
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "PR 556 merged (9d5f4c7a)",
+          "url": "https://github.com/lambdasistemi/singular/pull/556"
+        }
+      ],
       "id": "fold-every-settleable",
       "group": "independent-actors",
       "title": "Fold every settleable pending request at once",
@@ -606,10 +611,10 @@
         "note": "Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October)."
       },
       "owner": "Epic #396 owner",
-      "state": "review",
-      "summary": "Pull request 1 (selection, builder, fold command change, devnet journey, fold page) is complete and holds the merge slot since 11 October 14:07 UTC: a fold aimed at one request that cannot be folded names every other stuck request. Pull request 2 (receipt readers, documentation) follows.",
+      "state": "in-progress",
+      "summary": "Pull request 1 merged on 11 October 15:03 UTC (9d5f4c7a, PR 556): a fold settles the request it can take and names every request it cannot, with the selection checked against the model; capacity is one request per fold for now. Pull request 2 (receipt readers, remaining docs) and pull request 3 (many requests per fold, bound 9 with provenance, recovery for many) follow.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "Merge PR 1, then PR 2."
+      "next": "PR 2, then PR 3."
     },
     {
       "dependencies": [
@@ -1120,7 +1125,7 @@
       "state": "in-progress",
       "summary": "PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable in its own trees (applications/open-datum/, its own Aiken project and cabal package); the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. One acceptance item was left unmet: the common flags were still copied into each binary; #547 extracts one shared reader (approved, merges after #518 pull request 1). Open: the cardano-keri stub, which calls that shared reader.",
       "acceptance": "singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.",
-      "next": "#547 merges; then the cardano-keri stub in applications/keri-stub/.",
+      "next": "#547 (PR 554) holds the merge slot; then the cardano-keri stub.",
       "dependencies": [
         "restrict-runnable-contract"
       ],
