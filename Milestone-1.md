@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-11T15:04:16Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-12T06:56:41.182Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -59,6 +59,7 @@ gantt
     Clean up the preprod registries left by earlier attempts [planned] :clean-up-preprod, 2025-01-01, 1d
     Rehearse Demo 1 with Alice and Bob on preprod [planned] :two-player-rehearsal, 2025-01-06, 1d
     Run Demo 1 on preprod against the restricted contract [planned] :demo1-on-restricted-contract, 2025-01-07, 1d
+    Every test the repository declares runs in hosted CI [in-progress] :active, main-tests-are-real, 2025-01-01, 1d
     section Speed, recovery and readable command output
     Wait less for confirmations [landed] :done, reduce-waiting, 2025-01-01, 1d
     Shorten the evidence campaign [review] :faster-evidence-campaign, 2025-01-01, 1d
@@ -460,6 +461,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Clean up the preprod registries left by earlier attempts](#clean-up-preprod) | operation | Ticketed — [#481 preprod cleanup](https://github.com/lambdasistemi/singular/issues/481) | planned | Epic #301 owner |
 | [Rehearse Demo 1 with Alice and Bob on preprod](#two-player-rehearsal) | operation | Ticketed — [#359 two-player rehearsal](https://github.com/lambdasistemi/singular/issues/359) | planned | Epic #301 owner |
 | [Run Demo 1 on preprod against the restricted contract](#demo1-on-restricted-contract) | outcome | Ticketed — [#301 Demo 1 epic](https://github.com/lambdasistemi/singular/issues/301), [#300 pinned archive and preprod evidence](https://github.com/lambdasistemi/singular/issues/300), [#261 review card, 22 October](https://github.com/lambdasistemi/singular/issues/261) | planned | Epic #301 owner |
+| [Every test the repository declares runs in hosted CI](#main-tests-are-real) | enabler | Ticketed — [#562](https://github.com/lambdasistemi/singular/issues/562), [#563](https://github.com/lambdasistemi/singular/issues/563), [#564](https://github.com/lambdasistemi/singular/issues/564), [#565](https://github.com/lambdasistemi/singular/issues/565) | in-progress | M1 desk (standalone lane #562) |
 
 <a id="create-registry-reliably"></a>
 
@@ -568,6 +570,24 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 **Next:** Package after the rehearsal passes.
 
 **Evidence:** No completion evidence claimed.
+
+<a id="main-tests-are-real"></a>
+
+### Every test the repository declares runs in hosted CI
+
+**As a maintainer, I want every test, control and check that the repository declares, and that anyone cites as evidence, to run in a hosted job and pass on main, so that a green main means what it says, and a broken check is seen the day it breaks.**
+
+**Tracking:** Ticketed. Opened 2026-10-11 after an audit found four recovery parts and seven checks run by no hosted job, and three red on main; the operator paused other work to fix main first. [#562](https://github.com/lambdasistemi/singular/issues/562), [#563](https://github.com/lambdasistemi/singular/issues/563), [#564](https://github.com/lambdasistemi/singular/issues/564), [#565](https://github.com/lambdasistemi/singular/issues/565).
+
+**Now — in-progress:** PR 571 merged on 12 October 06:55 UTC (2c61a1c2): the evaluation cleanup controls, the negative-host node-free controls, the workflow-commands resolver and its controls, the CLI build graph check and its controls, the publication boundary controls, and the inventory and format controls run in hosted jobs. #343 (PR 568) already put the rollback, never-sent, whole-journal and trie-capability recovery parts in a hosted job, green. Left: a census that turns CI red for any declared check with no hosted job; the recovery parts in partitions without repeats (#563, #564); the release review archive check (#565).
+
+**Acceptance:** Every declared check either runs in a hosted job or is a marked tool never cited as evidence; rollback and trie-capability pass on main; the release review archive check passes and is hosted.
+
+**Dependencies:** No prerequisite story recorded; this is not dispatch authority.
+
+**Next:** The census pull request, then the recovery partitions, then #565.
+
+**Evidence:** [PR 571 merged (2c61a1c2): seven checks get hosted jobs](https://github.com/lambdasistemi/singular/pull/571), [PR 568 merged (d20f88e9): recovery parts judged in a hosted job, hooks out of the release](https://github.com/lambdasistemi/singular/pull/568), [Release 0.10.1](https://github.com/lambdasistemi/singular/releases/tag/v0.10.1)
 
 ## Speed, recovery and readable command output
 
@@ -754,6 +774,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `542d427b1ae074b31d368f3ae2e305812aa47cc9ecb989ad98caa525b24a378b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `770e1a32f12112648dbd4d57b462addea2c4f1735cfc4fab60de630577287ba0`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
