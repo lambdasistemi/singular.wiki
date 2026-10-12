@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-12T11:35:03.999Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-12T12:56:08.188Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -70,7 +70,7 @@ gantt
     Receipts name the right party and every transaction expires [planned] :truthful-receipts, 2025-01-03, 1d
     The Koios retry-ceiling test passes under full-suite load [planned] :koios-retry-flake, 2025-01-01, 1d
     section Registry command line and application binaries
-    The registry command line is five commands applications are their own executables [in-progress] :active, command-line-split, 2025-01-03, 1d
+    The registry command line is five commands applications are their own executables [landed] :done, command-line-split, 2025-01-03, 1d
 ```
 
 State key: **landed/delivered** = evidence linked; **review/ready** = not landed; **blocked/decision** = unresolved prerequisite; **planned** = not commissioned; **standing** = continuing obligation.
@@ -750,7 +750,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 | Story | Kind | Tracking | State | Owner |
 |---|---|---|---|---|
-| [The registry command line is five commands; applications are their own executables](#command-line-split) | enabler | Ticketed — [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486), [#547 one shared flag reader for every binary](https://github.com/lambdasistemi/singular/issues/547) | in-progress | M1 desk (standalone lane singular-ms1-t528-cli-split) |
+| [The registry command line is five commands; applications are their own executables](#command-line-split) | enabler | Ticketed — [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486), [#547 one shared flag reader for every binary](https://github.com/lambdasistemi/singular/issues/547) | landed | M1 desk (standalone lane singular-ms1-t528-cli-split) |
 
 <a id="command-line-split"></a>
 
@@ -760,20 +760,20 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Cleanup, not a logic change: runs in an exclusive window after #505 so every later slice is built on the new layout. [#528 registry-only CLI, open datum as its own executable](https://github.com/lambdasistemi/singular/issues/528), [#486 booking refuses what the state rules out](https://github.com/lambdasistemi/singular/issues/486), [#547 one shared flag reader for every binary](https://github.com/lambdasistemi/singular/issues/547).
 
-**Now — in-progress:** PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable in its own trees (applications/open-datum/, its own Aiken project and cabal package); the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. The one acceptance item left unmet, a single reader for the common flags, was closed by PR 554 (#547), merged on 11 October 16:32 UTC (95e1d880): singular, open-datum and the negative host read the common flags through one function in registry-cli. Open: the cardano-keri stub, which calls that shared reader.
+**Now — landed:** PR 535 merged on 11 October 06:41 UTC (c6748950): singular offers only create, fold, reject, reclaim and inspect; the open datum is its own executable in its own trees (applications/open-datum/, its own Aiken project and cabal package); the registry trees hold no open-datum code; every published script hash is unchanged; the booking refusal (#486) refuses before signing in every ordinary command. The one acceptance item left unmet, a single reader for the common flags, was closed by PR 554 (#547), merged on 11 October 16:32 UTC (95e1d880): singular, open-datum and the negative host read the common flags through one function in registry-cli. The cardano-keri stub merged on 12 October 12:55 UTC (6d2de3a5, PR 561): a second application registers, convicts and folds its own key on a devnet with its own policy through the library, needing nothing from the open datum. #528 is closed.
 
 **Acceptance:** singular accepts only registry commands; the open-datum executable covers insert, update and terminate; no registry module imports the open-datum package; a cardano-keri stub registers and convicts through the library on a devnet.
 
 **Dependencies:** [Run a contract that admits only register and terminate](#restrict-runnable-contract)
 
-**Next:** The cardano-keri stub: its parser starts on 95e1d880 and merges last in the queue.
+**Next:** Done.
 
-**Evidence:** [PR 535 merged (c6748950)](https://github.com/lambdasistemi/singular/pull/535), [#538 follow-up: structured documented-commands check](https://github.com/lambdasistemi/singular/issues/538), [PR 554 merged (95e1d880): one shared flag reader](https://github.com/lambdasistemi/singular/pull/554)
+**Evidence:** [PR 535 merged (c6748950)](https://github.com/lambdasistemi/singular/pull/535), [#538 follow-up: structured documented-commands check](https://github.com/lambdasistemi/singular/issues/538), [PR 554 merged (95e1d880): one shared flag reader](https://github.com/lambdasistemi/singular/pull/554), [PR 561 merged (6d2de3a5): the cardano-keri stub](https://github.com/lambdasistemi/singular/pull/561)
 
 ## Maintenance
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `53c4b7a1bc4e459fbe3194381b57c10a66e43bd4659853925d8443155cb7f78b`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `dbc9a7a850546834c9cbc63b7dd1f19805803c796e3a2381bd240c22da7b262d`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
