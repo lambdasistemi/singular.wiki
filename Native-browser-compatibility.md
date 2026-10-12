@@ -44,13 +44,18 @@ Names below are proposed component names. The first delivery freezes their exact
 
 ```mermaid
 flowchart TD
-  CLI[singular CLI and application CLIs] --> Native[singular-native]
-  CLI --> App[singular-runtime]
-  Web[Browser host: CIP-30, Fetch, storage] --> Bridge[singular-wasm bridge]
-  Bridge --> App
-  Native --> App
-  App --> Core[singular-core]
-  Core --> Cardano[Cardano tx-build, ledger, Plutus, MPF]
+  CLI[Registry CLI] --> Native[Native adapters]
+  CLI --> Runtime[singular-runtime]
+  OCLI[Open-datum CLI] --> Native
+  OCLI --> OD[Portable open-datum application]
+  Browser[Browser host and CIP-30 adapters] --> SW[Registry Wasm entry point]
+  Browser --> OW[Open-datum Wasm entry point]
+  SW --> Runtime
+  OW --> OD
+  OD --> Runtime
+  Native --> Runtime
+  Runtime --> Core[singular-core]
+  Core --> Cardano[Cardano ledger, tx-build, Plutus, MPF]
 ```
 
 | Component | Owns | Excluded from its dependency closure |
@@ -65,6 +70,26 @@ flowchart TD
 Split pure values from effectful loading within mixed modules. In particular: Wallet address codecs versus key loading; Signing witness assembly versus local signing; Blueprint/Deployment decoding versus files; Confirmation policy versus native clock implementation; ReceiptBody values versus Receipt/ManagedState/Root persistence; Koios wire interpretation versus transport/recorder setup. Move CLI workflow logic only after consuming #541/#543's ownership APIs. Preserve #528's application separation: open-datum remains an application consumer, not a dependency of the registry core.
 
 Use separately buildable Cabal packages or public sublibraries with an isolated Wasm project selecting only the portable graph. A flag that merely omits the CLI executable is insufficient if the portable library still drags in its dependencies. The native compatibility facade may retain existing module imports during migration; portable consumers must not need that facade. Do not add a new effect framework or depend on #430's proposed GADT parser redesign.
+
+## Open-datum is the first application consumer
+
+The registry library supplies registry operations and reusable execution services. Open-datum supplies its own envelope, application policy/approval construction, payload operations and application-specific checks. The dependency points from open-datum to Singular; Singular does not import open-datum.
+
+The surveyed [open-datum package](https://github.com/lambdasistemi/singular/blob/1d9f8b0da3aee5a4743b718b22abea99ef1501ff/applications/open-datum/offchain/open-datum.cabal) already lives outside the registry, but its single library mixes Envelope/Build/Book/Update with Command/Entry/Root and depends on singular-registry:registry-cli. Thus #528's application separation is a foundation, not yet the complete portable application boundary.
+
+Split it into a portable open-datum application component (domain/builders and application workflows over Singular's runtime ports), a native CLI adapter retaining the common Singular flag group, and a thin browser/Wasm entry point. Component names are frozen in #580. The application browser entry point may share the static integration host and adapter code with the registry entry point; separate logical modules do not mandate separate websites or duplicated Wasm runtimes. The registry-only portable component must build without linking open-datum.
+
+| User action | Open-datum responsibility | Singular responsibility |
+|---|---|---|
+| Register | Construct the application envelope and approval, choose its destination/data and book through the library | Build the generic request and fold insertActive |
+| Update payload | Spend/recreate the controlled application output, preserving its active token, control fields and protected deposit | Supply shared wallet, ledger, evaluation, submission, evidence and recovery services; no registry edge |
+| Terminate | Authorize/build the application request and supply the required application inputs | Fold updateTerminal and enforce the model-bound registry effects |
+
+Each application operation receives the same supplied wallet/ledger/store/runtime services as a registry operation. Open-datum has no private-key-bearing wallet API or separate CIP-30 implementation. It can expose an explicit fold option by calling Singular's fold API; wallet consent, witness assembly and recovery use the shared machinery. The browser host renders application-specific actions while the domain logic remains in Haskell.
+
+Acceptance in #580 requires both portable registry and application builds, with a negative dependency control for application-to-CLI leakage and registry-to-application leakage. #581 exercises open-datum preparation/signing through CIP-30. #582 proves the connected browser and native register → payload update → terminate journey through both libraries. Application behavior binds its own Lean model as well as the registry model: surveyed application Lean last-change revision 0d6e5736fa1351ad652c356506114508ca476442, tree 46a05f18210401e565ade28230baf80f5f832c67, including bookInsertStep, bookTerminateStep and updateStep. Rebind both models at implementation intake; conflicts require the constitution's escalation path.
+
+This makes open-datum the first executable consumer proving that a later Cardano KERI application can supply its own policy and commands without depending on either the open-datum implementation or Singular's CLI parser. It does not deliver or certify Cardano KERI integration.
 
 ## Wallet contract
 
