@@ -16,3 +16,5 @@
 - [September 2026](Logbook-September-2026)
 
 [Pull request status and ownership](Pull-request-status)
+
+[Native/browser compatibility interfaces](Native-browser-compatibility)
