@@ -3,9 +3,9 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-13T10:54:43.556Z",
+  "updatedAt": "2026-10-13T17:36:11.624Z",
   "operationalState": "running",
-  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**State on 13 October:** the protected-rejection epic is now the Lean model of protected rejection and of the whole economic system (bond, booking-time fault, tip, processor and treasury split, termination fee; #618), plus a paper written from the model for review now; its validators, request tag and builders move after the Demo 1 review (operator decision). The demo path has no contract change left. Working on the demo path: create from one output, one fold for several bookings, and the registry page from chain. Create funding and the bookkeeping clean-up merged today. Restoring reference scripts is parked until after the review.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
+  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**State on 13 October, evening:** merged today: create funded from several outputs and refused up front (PR 613), the bookkeeping clean-up (PR 617, milestone M4), the fold machinery for several requests (PR 622, bound still one) and the wallet floor (PR 619). In flight on the demo path: the registry page from chain (PR 614, merging next), create from one output, and the fold bound raised to nine with Alice and Bob in one fold (due 18 October). Protected rejection and its economics are paused: the paper draft got a major-revision review and the first of four design rulings is with the operator. Restoring reference scripts is parked until after the review.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
     {
       "id": "permanent-contract",
@@ -315,15 +315,19 @@
           {
             "label": "#498 protected rejection",
             "url": "https://github.com/lambdasistemi/singular/issues/498"
+          },
+          {
+            "label": "#618 rejection and termination economics",
+            "url": "https://github.com/lambdasistemi/singular/issues/618"
           }
         ],
         "note": "First child of protected rejection; a first-milestone closing condition."
       },
       "owner": "Milestone 1 owner",
-      "state": "in-progress",
-      "summary": "Released for coding on 13 October. The Lean admission rule is planned afresh from current main; the earlier model pull request (PR 508, 8 October) is superseded when the new one opens. The validators and the request tag follow in that order, by the same team.",
+      "state": "blocked",
+      "summary": "Lean rule steps one to three landed on PR 615 (rejection needs bound evidence; in-window rows). The economics model and a paper derived from it were started for an early review; the first draft (14 pages) got a major-revision review on 13 October (eight findings, all accepted by the desk). Paused until the operator rules on how forfeiture is triggered, the carried termination fee, termination retraction, and the flood and incentive claims. Model, papers and research are now written by Codex gpt-6-astra high.",
       "acceptance": "Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.",
-      "next": "Lean model of protected rejection and the full economics, then a paper from it for the operator to review (PR preview)."
+      "next": "Operator decision 1 of 4 (forfeit trigger), then resume the model and the paper."
     },
     {
       "dependencies": [
@@ -466,9 +470,49 @@
           {
             "label": "#437 join-by-token feature epic",
             "url": "https://github.com/lambdasistemi/singular/issues/437"
+          },
+          {
+            "label": "#603 fold refused naming the missing script",
+            "url": "https://github.com/lambdasistemi/singular/issues/603"
+          },
+          {
+            "label": "#604 preview what is missing",
+            "url": "https://github.com/lambdasistemi/singular/issues/604"
+          },
+          {
+            "label": "#605 publish and read back",
+            "url": "https://github.com/lambdasistemi/singular/issues/605"
+          },
+          {
+            "label": "#606 another actor folds after restoration",
+            "url": "https://github.com/lambdasistemi/singular/issues/606"
+          },
+          {
+            "label": "#607 recover an interrupted publication",
+            "url": "https://github.com/lambdasistemi/singular/issues/607"
+          },
+          {
+            "label": "#608 ordinary writes never spend a carrier",
+            "url": "https://github.com/lambdasistemi/singular/issues/608"
+          },
+          {
+            "label": "#609 funding views only",
+            "url": "https://github.com/lambdasistemi/singular/issues/609"
+          },
+          {
+            "label": "#610 raw ledger kernel in its own component",
+            "url": "https://github.com/lambdasistemi/singular/issues/610"
+          },
+          {
+            "label": "#611 hosted check against raw ledger access",
+            "url": "https://github.com/lambdasistemi/singular/issues/611"
+          },
+          {
+            "label": "#612 public controls",
+            "url": "https://github.com/lambdasistemi/singular/issues/612"
           }
         ],
-        "note": "Second child of #437."
+        "note": "Second child of #437. Re-cut 13 October into slices #603 to #612."
       },
       "owner": "Epic #371 owner",
       "state": "planned",
@@ -589,6 +633,10 @@
         {
           "label": "PR 569 merged (e3af83c1): receipts carry the settled list",
           "url": "https://github.com/lambdasistemi/singular/pull/569"
+        },
+        {
+          "label": "PR 622 merged (71fd4547): fold, builder and journal carry a selection of any size",
+          "url": "https://github.com/lambdasistemi/singular/pull/622"
         }
       ],
       "id": "fold-every-settleable",
@@ -622,9 +670,9 @@
       },
       "owner": "Epic #396 owner",
       "state": "in-progress",
-      "summary": "Pull requests 1 and 2 landed (one request per fold, receipts list what was settled). Pull request 3, many requests per fold, released 13 October and built on top of the bookkeeping branch (#543) so it need not wait for that merge; it moves onto main when that lands. Needed for the demo: Alice and Bob booking at the same time, one fold settling both.",
+      "summary": "Pull requests 1, 2 and 3a landed (one stuck request no longer blocks the rest; receipts list settled and excluded; the machinery for several requests, bound still one). Pull request 3b in progress: recovery reads every transition and the bound is nine (both accepted), receipt readers and the Demo 1 journey with two actors in one fold next. 3c (an interrupted two-request fold recovered on a devnet) and the remaining pages follow.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "Plan, then writer; merged by 18 October."
+      "next": "3b by 18 October; then 3c."
     },
     {
       "dependencies": [
@@ -662,6 +710,10 @@
         {
           "label": "PR 598 merged (4b76b326): Demo 1 docs fund a create from one output (#491 docs)",
           "url": "https://github.com/lambdasistemi/singular/pull/598"
+        },
+        {
+          "label": "PR 613 merged (f8b902cf): funded from several outputs, refused up front",
+          "url": "https://github.com/lambdasistemi/singular/pull/613"
         }
       ],
       "id": "create-registry-reliably",
@@ -699,7 +751,7 @@
       },
       "owner": "Epic #520 owner",
       "state": "in-progress",
-      "summary": "#406 is in progress (released 13 October): coin selection takes the largest outputs first, and the builder and the up-front judgement use one arithmetic, so a create that cannot be funded is refused before the first submission; closes #406 and #478 together. #479 and #491 follow. The Demo 1 docs already show a create funded from one output (PR 598).",
+      "summary": "#478 closed by PR 613. Create from one output (#406) is coded and reviewed, rebased, its push held until the page pull request merges; it also covers the create part of #491. #479 to be checked against the merged selection.",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
       "next": "#406 lane: auditor verdict, gates, one push, desk merge slot."
     },
@@ -1089,13 +1141,21 @@
           {
             "label": "#335 stranded booking reconciled",
             "url": "https://github.com/lambdasistemi/singular/issues/335"
+          },
+          {
+            "label": "#623 typed wallet shortfall for the other commands",
+            "url": "https://github.com/lambdasistemi/singular/issues/623"
+          },
+          {
+            "label": "#624 devnet insert from an empty wallet",
+            "url": "https://github.com/lambdasistemi/singular/issues/624"
           }
         ],
         "note": "Children of epic #522, placed 8 October."
       },
       "owner": "Epic #522 owner",
       "state": "planned",
-      "summary": "After the cached replay.",
+      "summary": "After the cached replay. #526 landed 13 October (PR 619, 6ec6b7f8): a write asks the wallet for what the operation costs; a shortfall is a client refusal naming the wallet, with the faucet step for an empty one. Follow-ups #623 and #624.",
       "acceptance": "Each outcome word is produced by a control for its real cause; an excluded fold is proven excluded; a stranded booking is folded or retracted, never doubled.",
       "next": "After #493.",
       "dependencies": [
