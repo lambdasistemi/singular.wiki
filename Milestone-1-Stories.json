@@ -3,9 +3,9 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-12T13:19:55.867Z",
+  "updatedAt": "2026-10-13T07:41:43.953Z",
   "operationalState": "running",
-  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
+  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**State on 13 October:** the milestone was paused on 12 October 18:10 UTC after PR 578 merged. On 13 October the operator released two lanes for work: #406 (create funding judged before the first submission) and epic #545 (milestone M4, landing #543 then #544, ahead of #518 pull request 3, which edits the same session, receipt and reconcile files). #592 (PR 597) and #471 (PR 516) were woken for a rebase onto main only. Every other lane stays paused.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
     {
       "id": "permanent-contract",
@@ -321,7 +321,7 @@
       },
       "owner": "Milestone 1 owner",
       "state": "review",
-      "summary": "Owner relaunched 9 October at Opus 5.5 high; #494 and #495 being planned; one operator decision pending on how the suite shows the in-window rejection until the validators change.",
+      "summary": "Owner relaunched 9 October at Opus 5.5 high; #494 and #495 being planned; one operator decision pending on how the suite shows the in-window rejection until the validators change. On 13 October: PR 508 is 349 commits behind main and its lane is paused with no live seat; it needs a rebase before review can continue.",
       "acceptance": "Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.",
       "next": "Release when #505 merges; then validators (#495)."
     },
@@ -355,6 +355,10 @@
           {
             "label": "#487 fold rejects justified requests in the same transaction",
             "url": "https://github.com/lambdasistemi/singular/issues/487"
+          },
+          {
+            "label": "#532 a reject refunds the owner, not the folder",
+            "url": "https://github.com/lambdasistemi/singular/issues/532"
           }
         ],
         "note": "Children of epic #498."
@@ -468,9 +472,9 @@
       },
       "owner": "Epic #371 owner",
       "state": "in-progress",
-      "summary": "Muse writing the registry-surface component under a GLM ticket owner; the writer is moving library modules (lineage, funding, driver) into new directories, which the command-line split will build on. One of the two working logic lanes. Packaging lane (e301) parked 9 October until checkpoint 9.",
+      "summary": "Implementation in progress since 8 October and paused since 9 October: branch feat/471-publish-references holds 28 commits plus 15 uncommitted files, 294 commits behind main; PR 516 is a draft. On 13 October the lane was woken to commit its work, rebase onto main and push, nothing else. The desk proposed re-cutting #471 into small slices from current main; operator decision pending.",
       "acceptance": "Explicit publish and restore with protected wallet funding, followed by a successful consuming fold.",
-      "next": "Merge slot after #505 and the cleanup window."
+      "next": "Rebase lands on PR 516; then the operator decides between resuming and re-cutting."
     },
     {
       "dependencies": [
@@ -610,15 +614,19 @@
           {
             "label": "#396 epic: several users book concurrently",
             "url": "https://github.com/lambdasistemi/singular/issues/396"
+          },
+          {
+            "label": "#545 epic (M4): command effects ownership, lands first",
+            "url": "https://github.com/lambdasistemi/singular/issues/545"
           }
         ],
         "note": "Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October)."
       },
       "owner": "Epic #396 owner",
-      "state": "in-progress",
-      "summary": "Pull request 1 merged on 11 October 15:03 UTC (9d5f4c7a, PR 556): a fold settles the request it can take and names every request it cannot, with the selection checked against the model; capacity is one request per fold for now. Pull request 2 (receipt readers, remaining docs) and pull request 3 (many requests per fold, bound 9 with provenance, recovery for many) follow. Pull request 2 merged on 12 October 11:34 UTC (e3af83c1, PR 569): the fold receipts carry the settled request list and the two-actor journey reads it.",
+      "state": "blocked",
+      "summary": "Pull request 1 (PR 556, 9d5f4c7a) and pull request 2 (PR 569, e3af83c1) landed: a fold judges every pending request but settles one per fold, and receipts carry the settled list. Blocked: pull request 3, many requests per fold (builder over several requests valid until the earliest deadline, chained journal steps, bound 9 with provenance, devnet evidence with two actors in one fold), edits Session.hs, Receipt.hs and Reconcile.hs, which epic #545 (milestone M4) is changing; the desk sequenced #545 first on 13 October. Lane paused.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "#518 pull request 3: many requests per fold."
+      "next": "When #545 lands: release #518 pull request 3, planned against that main."
     },
     {
       "dependencies": [
@@ -652,7 +660,12 @@
       "dependencies": [
         "publish-reference-scripts"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "PR 598 merged (4b76b326): Demo 1 docs fund a create from one output (#491 docs)",
+          "url": "https://github.com/lambdasistemi/singular/pull/598"
+        }
+      ],
       "id": "create-registry-reliably",
       "group": "rehearsal-packaging",
       "title": "Create a registry without a stranded partial run",
@@ -687,10 +700,10 @@
         "note": "Children of epic #520, Carl creates a usable registry."
       },
       "owner": "Epic #520 owner",
-      "state": "planned",
-      "summary": "Plans for #406/#478 and #491 reviewed 9 October; parked ready to code after #471 lands its funding boundary.",
+      "state": "in-progress",
+      "summary": "#406 is in progress (released 13 October): coin selection takes the largest outputs first, and the builder and the up-front judgement use one arithmetic, so a create that cannot be funded is refused before the first submission; closes #406 and #478 together. #479 and #491 follow. The Demo 1 docs already show a create funded from one output (PR 598).",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
-      "next": "Coding released by the desk in merge-queue order."
+      "next": "#406 lane: auditor verdict, gates, one push, desk merge slot."
     },
     {
       "dependencies": [
@@ -735,10 +748,6 @@
           {
             "label": "#559 a mutant for the registry-insertion pairs",
             "url": "https://github.com/lambdasistemi/singular/issues/559"
-          },
-          {
-            "label": "#560 a finished part run leaves its devnet behind",
-            "url": "https://github.com/lambdasistemi/singular/issues/560"
           }
         ],
         "note": "Sole child of epic #521, Bob attempts forbidden actions."
@@ -913,7 +922,12 @@
     },
     {
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "PR 515 merged: faster evidence copies, stable recovery fixtures",
+          "url": "https://github.com/lambdasistemi/singular/pull/515"
+        }
+      ],
       "id": "faster-evidence-campaign",
       "group": "speed-readability",
       "title": "Shorten the evidence campaign",
@@ -927,15 +941,19 @@
           {
             "label": "PR #515 speed up evidence copies",
             "url": "https://github.com/lambdasistemi/singular/pull/515"
+          },
+          {
+            "label": "#592 skip tests already verified green (result cache)",
+            "url": "https://github.com/lambdasistemi/singular/issues/592"
           }
         ],
         "note": "Pull request only, following #509."
       },
       "owner": "Milestone 1 owner",
-      "state": "review",
-      "summary": "PR #515 under review; CI work, not a demo feature.",
+      "state": "in-progress",
+      "summary": "PR 515 merged. #592 skips negative-host jobs whose exact inputs were already verified green (Nix-hash result cache): slice 1 is draft PR 597, paused since 12 October and woken on 13 October for a rebase only.",
       "acceptance": "Campaign faster with all required checks green.",
-      "next": "Merge when CI is green."
+      "next": "Release #592 to finish slice 1."
     },
     {
       "dependencies": [],
@@ -1188,15 +1206,20 @@
             "url": "https://github.com/lambdasistemi/singular/issues/531"
           }
         ],
-        "note": "Filed 9 October; assignment to an epic pending."
+        "note": "Filed 9 October; fixed as a standalone change 13 October."
       },
       "owner": "M1 desk",
-      "state": "planned",
-      "summary": "Unassigned; a test flake, not a product change.",
+      "state": "landed",
+      "summary": "Fixed by PR 601, merged 13 October (745d85c7); #531 closed.",
       "acceptance": "The test passes in the full suite on three consecutive hosted runs.",
-      "next": "Assign to the recovery epic or run as a standalone cleanup.",
+      "next": "None.",
       "dependencies": [],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR 601 merged (745d85c7): retry-ceiling test fixed",
+          "url": "https://github.com/lambdasistemi/singular/pull/601"
+        }
+      ]
     },
     {
       "dependencies": [],
@@ -1216,6 +1239,22 @@
         {
           "label": "PR 572 merged (6cb27c70): the census of declared checks",
           "url": "https://github.com/lambdasistemi/singular/pull/572"
+        },
+        {
+          "label": "PR 575 merged (758897ae): recovery parts in parallel partitions",
+          "url": "https://github.com/lambdasistemi/singular/pull/575"
+        },
+        {
+          "label": "PR 578 merged (d1a97a31): the release review archive check passes and is hosted",
+          "url": "https://github.com/lambdasistemi/singular/pull/578"
+        },
+        {
+          "label": "PR 593 merged (2a8ec380): superseded main runs are cancelled",
+          "url": "https://github.com/lambdasistemi/singular/pull/593"
+        },
+        {
+          "label": "PR 600 merged (2c5855aa): the CI summary skips cancelled runs",
+          "url": "https://github.com/lambdasistemi/singular/pull/600"
         }
       ],
       "id": "main-tests-are-real",
@@ -1248,10 +1287,117 @@
         "note": "Opened 2026-10-11 after an audit found four recovery parts and seven checks run by no hosted job, and three red on main; the operator paused other work to fix main first."
       },
       "owner": "M1 desk (standalone lane #562)",
-      "state": "in-progress",
-      "summary": "PR 571 merged on 12 October 06:55 UTC (2c61a1c2): seven formerly unhosted checks run in hosted jobs. PR 572 merged on 12 October 10:27 UTC (6cb27c70): the census, a hosted job that fails when a flake declares an app or check that no workflow step invokes and that has no reasoned exception; a marked tool class and a pending-wiring class tied to open issues. Left: recovery parts in parallel partitions without repeats (PR 575, #563, #564) and the release review archive check (PR 578, #565), both reviewed and rebasing.",
+      "state": "landed",
+      "summary": "Landed 12 October. PR 571 hosted seven unhosted checks; PR 572 added the census of declared checks; PR 575 (758897ae) runs the recovery parts in parallel partitions and closed #563 and #564; PR 578 (d1a97a31) made the release review archive check pass and hosted it, closing #565; #562 closed 12 October. Follow-ups #587 (a release control discards the verifier output when no refusal line is printed) and #590 (the mutant self-check runs for one mutant of eight, outside the aggregate) are open under the negative-host hardening and release story.",
       "acceptance": "Every declared check either runs in a hosted job or is a marked tool never cited as evidence; rollback and trie-capability pass on main; the release review archive check passes and is hosted.",
-      "next": "PR 575 and PR 578 merge back to back; then #562 to #565 close."
+      "next": "None for this story; follow-ups are tracked in their own stories."
+    },
+    {
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR 602 merged (e7b55ac9): 20000-slot devnet epochs (#573)",
+          "url": "https://github.com/lambdasistemi/singular/pull/602"
+        }
+      ],
+      "id": "negative-host-hardening",
+      "group": "speed-readability",
+      "title": "The negative host and its devnets clean up after themselves and check every mutant",
+      "persona": "a maintainer",
+      "want": "every negative-host pair and mutant to run in a hosted aggregate, and every devnet to stop and clean up by its own recorded identity",
+      "benefit": "red means a real refusal failed, never a leftover devnet or an unchecked mutant",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#590 mutant self-check runs for one mutant of eight",
+            "url": "https://github.com/lambdasistemi/singular/issues/590"
+          },
+          {
+            "label": "#552 pair for the protected-deposit update rule",
+            "url": "https://github.com/lambdasistemi/singular/issues/552"
+          },
+          {
+            "label": "#551 one home for forbidden-transaction crafting",
+            "url": "https://github.com/lambdasistemi/singular/issues/551"
+          },
+          {
+            "label": "#560 a finished part run leaves its devnet behind",
+            "url": "https://github.com/lambdasistemi/singular/issues/560"
+          },
+          {
+            "label": "#553 devnets stopped by recorded pids",
+            "url": "https://github.com/lambdasistemi/singular/issues/553"
+          },
+          {
+            "label": "#557 pinned node clients predate the unique devnet directory fix",
+            "url": "https://github.com/lambdasistemi/singular/issues/557"
+          },
+          {
+            "label": "#587 a release control discards the verifier output",
+            "url": "https://github.com/lambdasistemi/singular/issues/587"
+          }
+        ],
+        "note": "Follow-ups of the negative host (#358) and of the main-tests work, filed 9 to 12 October."
+      },
+      "owner": "M1 desk (no lane yet)",
+      "state": "planned",
+      "summary": "Filed, not started. #573 (devnet epochs long enough for a fold window, PR 602) landed 13 October.",
+      "acceptance": "All eight mutants checked inside the hosted aggregate; no devnet, node or directory left after any part run; concurrent devnets cannot delete each other.",
+      "next": "Assign to a lane after the Demo 1 critical path."
+    },
+    {
+      "dependencies": [],
+      "evidence": [],
+      "id": "documented-flags-from-binaries",
+      "group": "command-line-boundary",
+      "title": "The documented invocations are derived from the binaries",
+      "persona": "a reader of the documentation",
+      "want": "every documented command invocation checked against what the shipped binaries accept",
+      "benefit": "the docs never show a flag the command refuses",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#538 derive documented invocations from the binaries",
+            "url": "https://github.com/lambdasistemi/singular/issues/538"
+          }
+        ],
+        "note": "Follow-up of the command-line split (#528, #547)."
+      },
+      "owner": "M1 desk (no lane yet)",
+      "state": "planned",
+      "summary": "Filed, not started.",
+      "acceptance": "The documented-flags check reads the binaries, not prose.",
+      "next": "Assign after the Demo 1 critical path."
+    },
+    {
+      "dependencies": [],
+      "evidence": [],
+      "id": "test-suite-in-docs",
+      "group": "rehearsal-packaging",
+      "title": "Read the test suite in the documentation",
+      "persona": "a reviewer outside the project",
+      "want": "the test suite presented in the documentation, acceptance tests as manuals and folders by test class",
+      "benefit": "the evidence behind each claim can be read without the source tree",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#576 test suite in the documentation",
+            "url": "https://github.com/lambdasistemi/singular/issues/576"
+          }
+        ],
+        "note": "Filed 12 October."
+      },
+      "owner": "M1 desk (no lane yet)",
+      "state": "planned",
+      "summary": "Filed, not started.",
+      "acceptance": "Acceptance tests appear as manuals in the documentation, grouped by test class.",
+      "next": "Assign after the Demo 1 critical path."
     }
   ]
 }
