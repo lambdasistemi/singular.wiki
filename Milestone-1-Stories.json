@@ -3,9 +3,9 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-13T07:47:27.218Z",
+  "updatedAt": "2026-10-13T08:32:04.263Z",
   "operationalState": "running",
-  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**State on 13 October:** the milestone was paused on 12 October 18:10 UTC after PR 578 merged. On 13 October the operator released two lanes for work: #406 (create funding judged before the first submission) and epic #545 (milestone M4, landing #543 then #544, ahead of #518 pull request 3, which edits the same session, receipt and reconcile files). Later the same morning the operator released the protected-rejection lane (Lean admission rule, then validators, then request tag) and re-cut Bob restoring missing reference scripts into small slices, planning only. Every other lane stays paused.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
+  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**State on 13 October:** lanes working on the demo path: protected rejection (Lean rule, then validators, then request tag: the only contract changes, so the new preprod registry waits for them), create funding, one fold for several bookings, and the registry page from chain. The bookkeeping clean-up (milestone M4) is finishing. Restoring reference scripts is parked until after the review. Every other lane stays paused.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
     {
       "id": "permanent-contract",
@@ -472,9 +472,9 @@
       },
       "owner": "Epic #371 owner",
       "state": "planned",
-      "summary": "Re-cut by operator decision on 13 October: the half-built branch (28 commits plus uncommitted work, paused since 9 October, 294 commits behind main) is kept as a backup reference only. The journey is being split into small slices planned from current main: Bob publishes reference scripts with an explicit command (preview, then confirmed result); a command missing a script is refused with the script named; Bob folds after restoring; an interrupted publication recovers without a second submission.",
+      "summary": "Off the Demo 1 path (checked 13 October against the review card and the Demo 1 epic). Re-cut into small slices; the first slice is planned; the lane is parked until after the 22 October review. The old work is kept on the pushed backup branch.",
       "acceptance": "Explicit publish and restore with protected wallet funding, followed by a successful consuming fold.",
-      "next": "The epic owner files and plans the slices; coding starts slice by slice when the desk releases it."
+      "next": "Wake after the 22 October review."
     },
     {
       "dependencies": [
@@ -509,9 +509,7 @@
       "next": "Start after #471."
     },
     {
-      "dependencies": [
-        "retire-owned-carriers"
-      ],
+      "dependencies": [],
       "evidence": [],
       "id": "registry-page-from-chain",
       "group": "independent-actors",
@@ -534,11 +532,11 @@
         ],
         "note": "Fourth child of #437."
       },
-      "owner": "Epic #371 owner",
-      "state": "planned",
-      "summary": "Not started; not yet rehearsable.",
+      "owner": "M1 desk (standalone ticket lane)",
+      "state": "in-progress",
+      "summary": "Started 13 October as a standalone ticket: singular registry describe, given only a state token, shows the registry identity and release, its rules and its live state from public replay, with no wallet and no creator files. The old queue order behind reference retirement is dropped: the command reads public data only. Done includes the two-actor job row \"Alice reads the registry page and joins by state token\", pending today.",
       "acceptance": "The packaged CLI generates the release-bound page from public replay and it matches the chain.",
-      "next": "Start after #502."
+      "next": "Plan and touch list to the desk, then writer."
     },
     {
       "dependencies": [
@@ -623,10 +621,10 @@
         "note": "Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October)."
       },
       "owner": "Epic #396 owner",
-      "state": "blocked",
-      "summary": "Pull request 1 (PR 556, 9d5f4c7a) and pull request 2 (PR 569, e3af83c1) landed: a fold judges every pending request but settles one per fold, and receipts carry the settled list. Blocked: pull request 3, many requests per fold (builder over several requests valid until the earliest deadline, chained journal steps, bound 9 with provenance, devnet evidence with two actors in one fold), edits Session.hs, Receipt.hs and Reconcile.hs, which epic #545 (milestone M4) is changing; the desk sequenced #545 first on 13 October. Lane paused.",
+      "state": "in-progress",
+      "summary": "Pull requests 1 and 2 landed (one request per fold, receipts list what was settled). Pull request 3, many requests per fold, released 13 October and built on top of the bookkeeping branch (#543) so it need not wait for that merge; it moves onto main when that lands. Needed for the demo: Alice and Bob booking at the same time, one fold settling both.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "When #545 lands: release #518 pull request 3, planned against that main."
+      "next": "Plan, then writer; merged by 18 October."
     },
     {
       "dependencies": [
