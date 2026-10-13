@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-13T07:45:12.177Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-13T07:47:27.218Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -10,7 +10,7 @@ As a KERI integrator, I want a permanent registry that admits only register (ins
 
 **Rulings in force:** the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).
 
-**State on 13 October:** the milestone was paused on 12 October 18:10 UTC after PR 578 merged. On 13 October the operator released two lanes for work: #406 (create funding judged before the first submission) and epic #545 (milestone M4, landing #543 then #544, ahead of #518 pull request 3, which edits the same session, receipt and reconcile files). #592 (PR 597) and #471 (PR 516) were woken for a rebase onto main only. Every other lane stays paused.
+**State on 13 October:** the milestone was paused on 12 October 18:10 UTC after PR 578 merged. On 13 October the operator released two lanes for work: #406 (create funding judged before the first submission) and epic #545 (milestone M4, landing #543 then #544, ahead of #518 pull request 3, which edits the same session, receipt and reconcile files). Later the same morning the operator released the protected-rejection lane (Lean admission rule, then validators, then request tag) and re-cut Bob restoring missing reference scripts into small slices, planning only. Every other lane stays paused.
 
 **Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.
 
@@ -42,7 +42,7 @@ gantt
     section Open-datum application and protected requests
     Register a name with a payload and update it [in-progress] :active, register-and-update-payload, 2025-01-03, 1d
     Terminate permanently and get the deposit back [in-progress] :active, terminate-with-deposit, 2025-01-05, 1d
-    Define protected rejection in the Lean model [review] :protected-rejection-model, 2025-01-03, 1d
+    Define protected rejection in the Lean model [in-progress] :active, protected-rejection-model, 2025-01-03, 1d
     Refuse unjustified rejection on chain [blocked] :crit, protected-rejection-enforced, 2025-01-04, 1d
     Every request carries a Singular-minted tag and has an exit [planned] :request-tag, 2025-01-05, 1d
     section Independent actors from public chain data
@@ -205,7 +205,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [Register a name with a payload and update it](#register-and-update-payload) | product | Ticketed — [#310 open-datum application](https://github.com/lambdasistemi/singular/issues/310), [#301 Demo 1 epic](https://github.com/lambdasistemi/singular/issues/301) | in-progress | Epic #301 owner |
 | [Terminate permanently and get the deposit back](#terminate-with-deposit) | product | Ticketed — [#310 open-datum application](https://github.com/lambdasistemi/singular/issues/310) | in-progress | Epic #301 owner |
-| [Define protected rejection in the Lean model](#protected-rejection-model) | enabler | Ticketed — [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498) | review | Milestone 1 owner |
+| [Define protected rejection in the Lean model](#protected-rejection-model) | enabler | Ticketed — [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498) | in-progress | Milestone 1 owner |
 | [Refuse unjustified rejection on chain](#protected-rejection-enforced) | product | Ticketed — [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497), [#487 fold rejects justified requests in the same transaction](https://github.com/lambdasistemi/singular/issues/487), [#532 a reject refunds the owner, not the folder](https://github.com/lambdasistemi/singular/issues/532) | blocked | Milestone 1 owner |
 | [Every request carries a Singular-minted tag and has an exit](#request-tag) | product | Ticketed — [#529 request tag, bond and forfeit](https://github.com/lambdasistemi/singular/issues/529), [#500 pollution research (evidence)](https://github.com/lambdasistemi/singular/issues/500) | planned | Epic #498 owner |
 
@@ -253,13 +253,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. First child of protected rejection; a first-milestone closing condition. [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498).
 
-**Now — review:** Owner relaunched 9 October at Opus 5.5 high; #494 and #495 being planned; one operator decision pending on how the suite shows the in-window rejection until the validators change. On 13 October: PR 508 is 349 commits behind main and its lane is paused with no live seat; it needs a rebase before review can continue.
+**Now — in-progress:** Released for coding on 13 October. The Lean admission rule is planned afresh from current main; the earlier model pull request (PR 508, 8 October) is superseded when the new one opens. The validators and the request tag follow in that order, by the same team.
 
 **Acceptance:** Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.
 
 **Dependencies:** [Run a contract that admits only register and terminate](#restrict-runnable-contract)
 
-**Next:** Release when #505 merges; then validators (#495).
+**Next:** The Lean admission rule: rebase the plan onto main, write, review, merge.
 
 **Evidence:** [PR #508 proof-backed rejection in Lean](https://github.com/lambdasistemi/singular/pull/508)
 
@@ -836,6 +836,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `9710547c2589fa015388d674a46c266894088c88d2fed5a7ec4043853a29359c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `8b6adf8fbeb3f086b7bc6644a2c8ecbfa64d048512901f26effa5700a4525274`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
