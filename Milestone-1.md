@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-13T10:28:14.673Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-13T10:52:46.159Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -8,9 +8,9 @@ As a KERI integrator, I want a permanent registry that admits only register (ins
 
 **How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).
 
-**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); the new preprod registry is authorized once protected rejection and the request tag have merged and the release is cut; it is expected to be the permanent M1 registry, so every contract change lands before it (operator, 13 October); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).
+**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).
 
-**State on 13 October:** lanes working on the demo path: protected rejection (Lean rule, then validators, then request tag: the only contract changes, so the new preprod registry waits for them), create funding, one fold for several bookings, and the registry page from chain. The bookkeeping clean-up (milestone M4) is finishing. Restoring reference scripts is parked until after the review. Every other lane stays paused.
+**State on 13 October:** the protected-rejection epic (Lean rule, validators, request tag, and the bond and termination-fee economics in #618) moves after the Demo 1 review, by operator decision; the demo path has no contract change left. Working on the demo path: create from one output, one fold for several bookings, and the registry page from chain. Create funding and the bookkeeping clean-up merged today. Restoring reference scripts is parked until after the review.
 
 **Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.
 
@@ -42,8 +42,8 @@ gantt
     section Open-datum application and protected requests
     Register a name with a payload and update it [in-progress] :active, register-and-update-payload, 2025-01-03, 1d
     Terminate permanently and get the deposit back [in-progress] :active, terminate-with-deposit, 2025-01-05, 1d
-    Define protected rejection in the Lean model [in-progress] :active, protected-rejection-model, 2025-01-03, 1d
-    Refuse unjustified rejection on chain [blocked] :crit, protected-rejection-enforced, 2025-01-04, 1d
+    Define protected rejection in the Lean model [planned] :protected-rejection-model, 2025-01-03, 1d
+    Refuse unjustified rejection on chain [planned] :protected-rejection-enforced, 2025-01-04, 1d
     Every request carries a Singular-minted tag and has an exit [planned] :request-tag, 2025-01-05, 1d
     section Independent actors from public chain data
     Join a registry from its state token alone [landed] :done, join-from-state-token, 2025-01-01, 1d
@@ -205,8 +205,8 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 |---|---|---|---|---|
 | [Register a name with a payload and update it](#register-and-update-payload) | product | Ticketed — [#310 open-datum application](https://github.com/lambdasistemi/singular/issues/310), [#301 Demo 1 epic](https://github.com/lambdasistemi/singular/issues/301) | in-progress | Epic #301 owner |
 | [Terminate permanently and get the deposit back](#terminate-with-deposit) | product | Ticketed — [#310 open-datum application](https://github.com/lambdasistemi/singular/issues/310) | in-progress | Epic #301 owner |
-| [Define protected rejection in the Lean model](#protected-rejection-model) | enabler | Ticketed — [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498) | in-progress | Milestone 1 owner |
-| [Refuse unjustified rejection on chain](#protected-rejection-enforced) | product | Ticketed — [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497), [#487 fold rejects justified requests in the same transaction](https://github.com/lambdasistemi/singular/issues/487), [#532 a reject refunds the owner, not the folder](https://github.com/lambdasistemi/singular/issues/532) | blocked | Milestone 1 owner |
+| [Define protected rejection in the Lean model](#protected-rejection-model) | enabler | Ticketed — [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498) | planned | Milestone 1 owner |
+| [Refuse unjustified rejection on chain](#protected-rejection-enforced) | product | Ticketed — [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497), [#487 fold rejects justified requests in the same transaction](https://github.com/lambdasistemi/singular/issues/487), [#532 a reject refunds the owner, not the folder](https://github.com/lambdasistemi/singular/issues/532) | planned | Milestone 1 owner |
 | [Every request carries a Singular-minted tag and has an exit](#request-tag) | product | Ticketed — [#529 request tag, bond and forfeit](https://github.com/lambdasistemi/singular/issues/529), [#500 pollution research (evidence)](https://github.com/lambdasistemi/singular/issues/500) | planned | Epic #498 owner |
 
 <a id="register-and-update-payload"></a>
@@ -253,13 +253,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. First child of protected rejection; a first-milestone closing condition. [#494 Lean admission](https://github.com/lambdasistemi/singular/issues/494), [#498 protected rejection](https://github.com/lambdasistemi/singular/issues/498).
 
-**Now — in-progress:** Released for coding on 13 October. The Lean admission rule is planned afresh from current main; the earlier model pull request (PR 508, 8 October) is superseded when the new one opens. The validators and the request tag follow in that order, by the same team.
+**Now — planned:** Released for coding on 13 October. The Lean admission rule is planned afresh from current main; the earlier model pull request (PR 508, 8 October) is superseded when the new one opens. The validators and the request tag follow in that order, by the same team.
 
 **Acceptance:** Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.
 
 **Dependencies:** [Run a contract that admits only register and terminate](#restrict-runnable-contract)
 
-**Next:** The Lean admission rule: rebase the plan onto main, write, review, merge.
+**Next:** After the 22 October Demo 1 review (operator, 13 October).
 
 **Evidence:** [PR #508 proof-backed rejection in Lean](https://github.com/lambdasistemi/singular/pull/508)
 
@@ -271,13 +271,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #498. [#495 validators](https://github.com/lambdasistemi/singular/issues/495), [#496 production fold path](https://github.com/lambdasistemi/singular/issues/496), [#497 verify across layers](https://github.com/lambdasistemi/singular/issues/497), [#487 fold rejects justified requests in the same transaction](https://github.com/lambdasistemi/singular/issues/487), [#532 a reject refunds the owner, not the folder](https://github.com/lambdasistemi/singular/issues/532).
 
-**Now — blocked:** Blocked on #505 and the Lean rule; then the request tag (#529).
+**Now — planned:** Blocked on #505 and the Lean rule; then the request tag (#529).
 
 **Acceptance:** Validators refuse unjustified rejection with accepting controls; evidence built through the production fold; model, validators and packaged CLI agree.
 
 **Dependencies:** [Define protected rejection in the Lean model](#protected-rejection-model)
 
-**Next:** Start #495 after #505 merges and the Lean model lands.
+**Next:** After the 22 October Demo 1 review (operator, 13 October).
 
 **Evidence:** No completion evidence claimed.
 
@@ -295,7 +295,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Dependencies:** [Refuse unjustified rejection on chain](#protected-rejection-enforced)
 
-**Next:** After #495.
+**Next:** After the 22 October Demo 1 review (operator, 13 October).
 
 **Evidence:** No completion evidence claimed.
 
@@ -836,6 +836,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `2a4492f72fe9276fd2aeb65278f34194f03bcf405b411049c1e07f7c4f3f9691`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `43a76c2289ad6151e1caea6595088ef504857646184cbacb08573cff8d799ced`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
