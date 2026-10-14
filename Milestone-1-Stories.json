@@ -578,9 +578,9 @@
       },
       "owner": "M1 desk (standalone ticket lane)",
       "state": "in-progress",
-      "summary": "Started 13 October as a standalone ticket: singular registry describe, given only a state token, shows the registry identity and release, its rules and its live state from public replay, with no wallet and no creator files. The old queue order behind reference retirement is dropped: the command reads public data only. Done includes the two-actor job row \"Alice reads the registry page and joins by state token\", pending today.",
+      "summary": "First pull request merged 13 October (PR 614): singular registry describe shows the registry identity, release, rules and live state from public replay, with no wallet and no creator files, provenance naming Koios as unverified. Second pull request in progress on 14 October: the archive carries version.txt, create prints the describe command, and Demo 1 reads the page from the extracted archive.",
       "acceptance": "The packaged CLI generates the release-bound page from public replay and it matches the chain.",
-      "next": "Plan and touch list to the desk, then writer."
+      "next": "Second pull request merged by 18 October."
     },
     {
       "dependencies": [
@@ -637,6 +637,10 @@
         {
           "label": "PR 622 merged (71fd4547): fold, builder and journal carry a selection of any size",
           "url": "https://github.com/lambdasistemi/singular/pull/622"
+        },
+        {
+          "label": "PR 626 merged (33ed29fc): recovery reads every transition, bound nine, receipt readers, Demo 1 with two actors in one fold",
+          "url": "https://github.com/lambdasistemi/singular/pull/626"
         }
       ],
       "id": "fold-every-settleable",
@@ -670,9 +674,9 @@
       },
       "owner": "Epic #396 owner",
       "state": "in-progress",
-      "summary": "Pull requests 1, 2 and 3a landed (one stuck request no longer blocks the rest; receipts list settled and excluded; the machinery for several requests, bound still one). Pull request 3b in progress: recovery reads every transition and the bound is nine (both accepted), receipt readers and the Demo 1 journey with two actors in one fold next. 3c (an interrupted two-request fold recovered on a devnet) and the remaining pages follow.",
+      "summary": "Pull requests 1, 2, 3a and 3b landed (3b on 14 October, 33ed29fc: recovery reads every transition, the bound is nine, receipt readers, the Demo 1 journey settles two actors in one fold, the node guide). 3c (an interrupted two-request fold recovered on a devnet) is next, then the remaining pages.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "3b by 18 October; then 3c."
+      "next": "3c by 18 October."
     },
     {
       "dependencies": [
@@ -714,6 +718,10 @@
         {
           "label": "PR 613 merged (f8b902cf): funded from several outputs, refused up front",
           "url": "https://github.com/lambdasistemi/singular/pull/613"
+        },
+        {
+          "label": "PR 625 merged (0272dadc): create from one ada-only output, seed from the first publication change",
+          "url": "https://github.com/lambdasistemi/singular/pull/625"
         }
       ],
       "id": "create-registry-reliably",
@@ -751,9 +759,9 @@
       },
       "owner": "Epic #520 owner",
       "state": "in-progress",
-      "summary": "#478 closed by PR 613. Create from one output (#406) is coded and reviewed, rebased, its push held until the page pull request merges; it also covers the create part of #491. #479 to be checked against the merged selection.",
+      "summary": "#478 closed by PR 613; #406 and #479 closed by PR 625 on 14 October (0272dadc): create works from one ada-only output, refuses up front naming the short step and total, and covers the create part of #491. The rest of #491 (the command prepares wallet outputs) is the next slice.",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
-      "next": "#406 lane: auditor verdict, gates, one push, desk merge slot."
+      "next": "#406 lane slice 3 (#491 remainder): plan to the desk, then writer."
     },
     {
       "dependencies": [

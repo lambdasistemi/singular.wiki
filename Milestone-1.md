@@ -392,13 +392,13 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Fourth child of #437. [#503 page from chain](https://github.com/lambdasistemi/singular/issues/503), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437).
 
-**Now — in-progress:** Started 13 October as a standalone ticket: singular registry describe, given only a state token, shows the registry identity and release, its rules and its live state from public replay, with no wallet and no creator files. The old queue order behind reference retirement is dropped: the command reads public data only. Done includes the two-actor job row "Alice reads the registry page and joins by state token", pending today.
+**Now — in-progress:** First pull request merged 13 October (PR 614): singular registry describe shows the registry identity, release, rules and live state from public replay, with no wallet and no creator files, provenance naming Koios as unverified. Second pull request in progress on 14 October: the archive carries version.txt, create prints the describe command, and Demo 1 reads the page from the extracted archive.
 
 **Acceptance:** The packaged CLI generates the release-bound page from public replay and it matches the chain.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** Plan and touch list to the desk, then writer.
+**Next:** Second pull request merged by 18 October.
 
 **Evidence:** No completion evidence claimed.
 
@@ -428,15 +428,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October). [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396), [#545 epic (M4): command effects ownership, lands first](https://github.com/lambdasistemi/singular/issues/545).
 
-**Now — in-progress:** Pull requests 1, 2 and 3a landed (one stuck request no longer blocks the rest; receipts list settled and excluded; the machinery for several requests, bound still one). Pull request 3b in progress: recovery reads every transition and the bound is nine (both accepted), receipt readers and the Demo 1 journey with two actors in one fold next. 3c (an interrupted two-request fold recovered on a devnet) and the remaining pages follow.
+**Now — in-progress:** Pull requests 1, 2, 3a and 3b landed (3b on 14 October, 33ed29fc: recovery reads every transition, the bound is nine, receipt readers, the Demo 1 journey settles two actors in one fold, the node guide). 3c (an interrupted two-request fold recovered on a devnet) is next, then the remaining pages.
 
 **Acceptance:** Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.
 
 **Dependencies:** No prerequisite story recorded; this is not dispatch authority.
 
-**Next:** 3b by 18 October; then 3c.
+**Next:** 3c by 18 October.
 
-**Evidence:** [PR 556 merged (9d5f4c7a)](https://github.com/lambdasistemi/singular/pull/556), [PR 569 merged (e3af83c1): receipts carry the settled list](https://github.com/lambdasistemi/singular/pull/569), [PR 622 merged (71fd4547): fold, builder and journal carry a selection of any size](https://github.com/lambdasistemi/singular/pull/622)
+**Evidence:** [PR 556 merged (9d5f4c7a)](https://github.com/lambdasistemi/singular/pull/556), [PR 569 merged (e3af83c1): receipts carry the settled list](https://github.com/lambdasistemi/singular/pull/569), [PR 622 merged (71fd4547): fold, builder and journal carry a selection of any size](https://github.com/lambdasistemi/singular/pull/622), [PR 626 merged (33ed29fc): recovery reads every transition, bound nine, receipt readers, Demo 1 with two actors in one fold](https://github.com/lambdasistemi/singular/pull/626)
 
 <a id="processing-window-admission"></a>
 
@@ -477,15 +477,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #520, Carl creates a usable registry. [#406 funding judged before the first submission](https://github.com/lambdasistemi/singular/issues/406), [#478 no stranded partial creation](https://github.com/lambdasistemi/singular/issues/478), [#479 covering funding output](https://github.com/lambdasistemi/singular/issues/479), [#491 wallet outputs prepared by the command](https://github.com/lambdasistemi/singular/issues/491), [#520 epic: Carl creates a usable registry](https://github.com/lambdasistemi/singular/issues/520).
 
-**Now — in-progress:** #478 closed by PR 613. Create from one output (#406) is coded and reviewed, rebased, its push held until the page pull request merges; it also covers the create part of #491. #479 to be checked against the merged selection.
+**Now — in-progress:** #478 closed by PR 613; #406 and #479 closed by PR 625 on 14 October (0272dadc): create works from one ada-only output, refuses up front naming the short step and total, and covers the create part of #491. The rest of #491 (the command prepares wallet outputs) is the next slice.
 
 **Acceptance:** Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.
 
 **Dependencies:** [Publish missing reference scripts safely](#publish-reference-scripts)
 
-**Next:** #406 lane: auditor verdict, gates, one push, desk merge slot.
+**Next:** #406 lane slice 3 (#491 remainder): plan to the desk, then writer.
 
-**Evidence:** [PR 598 merged (4b76b326): Demo 1 docs fund a create from one output (#491 docs)](https://github.com/lambdasistemi/singular/pull/598), [PR 613 merged (f8b902cf): funded from several outputs, refused up front](https://github.com/lambdasistemi/singular/pull/613)
+**Evidence:** [PR 598 merged (4b76b326): Demo 1 docs fund a create from one output (#491 docs)](https://github.com/lambdasistemi/singular/pull/598), [PR 613 merged (f8b902cf): funded from several outputs, refused up front](https://github.com/lambdasistemi/singular/pull/613), [PR 625 merged (0272dadc): create from one ada-only output, seed from the first publication change](https://github.com/lambdasistemi/singular/pull/625)
 
 <a id="negative-host"></a>
 
@@ -836,6 +836,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `de700f391d7beb8f218ada3e20334f431a353c4e496fecc1488276cccc0fed4c`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `4d374588d07725e0ff59777f453e6d9050d7d9360178e9f1f8a58380b048b9ea`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
