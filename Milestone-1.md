@@ -53,7 +53,7 @@ gantt
     Read the registry page generated from chain [in-progress] :active, registry-page-from-chain, 2025-01-01, 1d
     Join from the state token alone and prove two actors share no directory [landed] :done, independent-actor-harness, 2025-01-02, 1d
     Fold every settleable pending request at once [landed] :done, fold-every-settleable, 2025-01-01, 1d
-    Admit a request only inside its processing window [planned] :processing-window-admission, 2025-01-02, 1d
+    Admit a request only inside its processing window [in-progress] :active, processing-window-admission, 2025-01-02, 1d
     section Demo 1 rehearsal and packaging
     Create a registry without a stranded partial run [in-progress] :active, create-registry-reliably, 2025-01-03, 1d
     Let the chain refuse a forbidden transaction [landed] :done, negative-host, 2025-01-03, 1d
@@ -310,7 +310,7 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 | [Read the registry page generated from chain](#registry-page-from-chain) | product | Ticketed — [#503 page from chain](https://github.com/lambdasistemi/singular/issues/503), [#437 join-by-token feature epic](https://github.com/lambdasistemi/singular/issues/437) | in-progress | M1 desk (standalone ticket lane) |
 | [Join from the state token alone and prove two actors share no directory](#independent-actor-harness) | enabler | Ticketed — [#485 CLI-managed state, no per-registry directory](https://github.com/lambdasistemi/singular/issues/485), [#381 independent-actor journey](https://github.com/lambdasistemi/singular/issues/381), [#492 inspect shows the registry](https://github.com/lambdasistemi/singular/issues/492) | landed | Epic #371 owner |
 | [Fold every settleable pending request at once](#fold-every-settleable) | product | Ticketed — [#518 fold every settleable pending](https://github.com/lambdasistemi/singular/issues/518), [#488 no stuck request blocks the others](https://github.com/lambdasistemi/singular/issues/488), [#396 epic: several users book concurrently](https://github.com/lambdasistemi/singular/issues/396), [#545 epic (M4): command effects ownership, lands first](https://github.com/lambdasistemi/singular/issues/545) | landed | Epic #396 owner |
-| [Admit a request only inside its processing window](#processing-window-admission) | product | Ticketed — [#519 processing-window admission](https://github.com/lambdasistemi/singular/issues/519) | planned | Epic #396 owner |
+| [Admit a request only inside its processing window](#processing-window-admission) | product | Ticketed — [#519 processing-window admission](https://github.com/lambdasistemi/singular/issues/519) | in-progress | Epic #396 owner |
 
 <a id="join-from-state-token"></a>
 
@@ -446,15 +446,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Follows #518. [#519 processing-window admission](https://github.com/lambdasistemi/singular/issues/519).
 
-**Now — planned:** Plan reviewed 9 October (four pull requests; the register-then-terminate corpus row becomes a refusal per the 2026-10-06 ruling); parked ready to code after #518.
+**Now — in-progress:** Released 14 October by the operator for Demo 1. Four pull requests: (1) merged 14 October (d4f8d94a): the model refuses a batch whose termination burns a holding an earlier request of the same batch created; (2) the model admits a fold only inside its window; (3) builder and receipt say the same in the model words; (4) tests against the compiled validator (after #495 and #529). No pull request moves a script identity: the deployed validator already refuses the late fold.
 
 **Acceptance:** Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.
 
 **Dependencies:** [Fold every settleable pending request at once](#fold-every-settleable)
 
-**Next:** Coding released by the desk in merge-queue order.
+**Next:** Pull request 2 (Lean, window admission), then 3 after the first wallet-preparation pull request.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [PR 630 merged (d4f8d94a): the model refuses a batch that terminates a key it just registered](https://github.com/lambdasistemi/singular/pull/630)
 
 ## Demo 1 rehearsal and packaging
 
@@ -836,6 +836,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `1d3c50fd5631634b3e3973e6e29ccbbe97dc89959fff91b865336014dce29938`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `b6a56942388ba9da8134a54896c869c90864f2ddec06200fa267a5c686113bce`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->

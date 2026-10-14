@@ -686,7 +686,12 @@
       "dependencies": [
         "fold-every-settleable"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "PR 630 merged (d4f8d94a): the model refuses a batch that terminates a key it just registered",
+          "url": "https://github.com/lambdasistemi/singular/pull/630"
+        }
+      ],
       "id": "processing-window-admission",
       "group": "independent-actors",
       "title": "Admit a request only inside its processing window",
@@ -705,10 +710,10 @@
         "note": "Follows #518."
       },
       "owner": "Epic #396 owner",
-      "state": "planned",
-      "summary": "Plan reviewed 9 October (four pull requests; the register-then-terminate corpus row becomes a refusal per the 2026-10-06 ruling); parked ready to code after #518.",
+      "state": "in-progress",
+      "summary": "Released 14 October by the operator for Demo 1. Four pull requests: (1) merged 14 October (d4f8d94a): the model refuses a batch whose termination burns a holding an earlier request of the same batch created; (2) the model admits a fold only inside its window; (3) builder and receipt say the same in the model words; (4) tests against the compiled validator (after #495 and #529). No pull request moves a script identity: the deployed validator already refuses the late fold.",
       "acceptance": "Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.",
-      "next": "Coding released by the desk in merge-queue order."
+      "next": "Pull request 2 (Lean, window admission), then 3 after the first wallet-preparation pull request."
     },
     {
       "dependencies": [
