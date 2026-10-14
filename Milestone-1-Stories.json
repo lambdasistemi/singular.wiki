@@ -690,6 +690,10 @@
         {
           "label": "PR 630 merged (d4f8d94a): the model refuses a batch that terminates a key it just registered",
           "url": "https://github.com/lambdasistemi/singular/pull/630"
+        },
+        {
+          "label": "PR 634 merged (55a64aa9): the model admits a fold only inside every request window",
+          "url": "https://github.com/lambdasistemi/singular/pull/634"
         }
       ],
       "id": "processing-window-admission",
@@ -711,9 +715,9 @@
       },
       "owner": "Epic #396 owner",
       "state": "in-progress",
-      "summary": "Released 14 October by the operator for Demo 1. Four pull requests: (1) merged 14 October (d4f8d94a): the model refuses a batch whose termination burns a holding an earlier request of the same batch created; (2) the model admits a fold only inside its window; (3) builder and receipt say the same in the model words; (4) tests against the compiled validator (after #495 and #529). No pull request moves a script identity: the deployed validator already refuses the late fold.",
+      "summary": "Released 14 October by the operator for Demo 1. Four pull requests: (1) merged 14 October (d4f8d94a): the model refuses a batch whose termination burns a holding an earlier request of the same batch created; (2) merged 14 October (55a64aa9): the model admits a fold only inside every request window; (3) builder and receipt say the same in the model words; (4) tests against the compiled validator (after #495 and #529). No pull request moves a script identity: the deployed validator already refuses the late fold.",
       "acceptance": "Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.",
-      "next": "Pull request 2 (Lean, window admission), then 3 after the first wallet-preparation pull request."
+      "next": "Pull request 3 (builder and receipt) now, in parallel with the first wallet-preparation pull request; first green merges first."
     },
     {
       "dependencies": [
