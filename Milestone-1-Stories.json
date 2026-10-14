@@ -641,6 +641,10 @@
         {
           "label": "PR 626 merged (33ed29fc): recovery reads every transition, bound nine, receipt readers, Demo 1 with two actors in one fold",
           "url": "https://github.com/lambdasistemi/singular/pull/626"
+        },
+        {
+          "label": "PR 627 merged (38c7fbc1): an interrupted two-request fold reconciles both keys on a devnet; #518 closed",
+          "url": "https://github.com/lambdasistemi/singular/pull/627"
         }
       ],
       "id": "fold-every-settleable",
@@ -673,10 +677,10 @@
         "note": "Children of epic #396, several users book concurrently. #489 closed into the epic; #486 moved to the command-line split, #487 to protected rejection (desk answer A-002, 9 October)."
       },
       "owner": "Epic #396 owner",
-      "state": "in-progress",
-      "summary": "Pull requests 1, 2, 3a and 3b landed (3b on 14 October, 33ed29fc: recovery reads every transition, the bound is nine, receipt readers, the Demo 1 journey settles two actors in one fold, the node guide). 3c (an interrupted two-request fold recovered on a devnet) is next, then the remaining pages.",
+      "state": "landed",
+      "summary": "Landed on 14 October: #518 closed by PR 627 (38c7fbc1) after pull requests 556, 569, 591, 622 and 626. One fold settles every settleable pending request up to nine; journal, reconciliation and replay bind every transition; the receipt names settled and excluded requests; devnet evidence covers two actors in one fold, an excluded request named, and an interrupted two-request fold recovered. Epic #396 stays open for its remaining children.",
       "acceptance": "Fold settles all settleable pending requests in one transaction; receipt names settled and excluded requests with reasons.",
-      "next": "3c by 18 October."
+      "next": "Epic #396 owner: residuals mapped at #518 closure; Demo 1 rehearsal reads it."
     },
     {
       "dependencies": [
