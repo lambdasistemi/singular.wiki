@@ -3,9 +3,9 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-13T17:36:11.624Z",
+  "updatedAt": "2026-10-18T12:55:00Z",
   "operationalState": "running",
-  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528).\n\n**State on 13 October, evening:** merged today: create funded from several outputs and refused up front (PR 613), the bookkeeping clean-up (PR 617, milestone M4), the fold machinery for several requests (PR 622, bound still one) and the wallet floor (PR 619). In flight on the demo path: the registry page from chain (PR 614, merging next), create from one output, and the fold bound raised to nine with Alice and Bob in one fold (due 18 October). Protected rejection and its economics are paused: the paper draft got a major-revision review and the first of four design rulings is with the operator. Restoring reference scripts is parked until after the review.\n\n**Rehearsable today on preprod (current broad contract):** create (fragile), register name and payload, token payload update, Bob refused on Alice's payload, Bob joins by token (devnet-proven only), Bob books and folds alone, Alice terminates with deposit returned. **Not yet:** both requests pending at once, protected rejection, the page from chain, chain refusals through the negative host, recovery after interruption shown live.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
+  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528); every write ends in a bundle or signs from the vault, and the plaintext key file stays until #672, which waits until after the review (operator, 15 and 18 October); protected rejection is the 1.x line, merged after the review as 1.0.0 (operator, 15 October).\n\n**State on 18 October:** the wallet work is on main. A user creates a wallet with `singular wallet create` into a passphrase-encrypted vault, and every registry and open-datum write either signs from that vault in one command or ends in a bundle that another signer completes and `singular submit` sends without sending anything twice (#638 to #642, merged 15 to 18 October). Demo 1 on the devnet now runs Alice from her vault and Bob with an external signer. Also merged since 13 October: create from one ada-only output, folds of up to nine requests, the fold window refused on chain, fold, reject, reclaim, insert and terminate preparing their own funding output, the closed-datum registry whose payload is written once, the registry page from the extracted archive, and the Lean admission rule for protected rejection. In flight: the booking preview that plans its preparation (#491, PR 684, rebased onto main), the one-command rehearsal recording (#656), and release 0.12.0 with the vault (PR 673, then the tag). The preprod run with the vault waits for the operator's go. Protected rejection and the request tag are the 1.x line, built at their own pace and merged after the review.\n\n**Rehearsable today:** on the devnet from main, the whole Demo 1 play with wallets from `singular wallet create` (Alice signs from her vault, Bob signs externally), the closed-datum journey, a fold settling several requests, the registry page from the extracted archive, and the forbidden transactions refused through the negative host. On preprod, only the 7 October rehearsal exists, made with `cardano-cli` wallets and key files. **Not yet:** a release with the vault (v0.11.0 has none), the preprod run with the vault, protected rejection.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
     {
       "id": "permanent-contract",
@@ -30,6 +30,10 @@
     {
       "id": "command-line-boundary",
       "title": "Registry command line and application binaries"
+    },
+    {
+      "id": "wallets-and-signing",
+      "title": "Wallets and signing"
     }
   ],
   "stories": [
@@ -296,6 +300,10 @@
         {
           "label": "PR #508 proof-backed rejection in Lean",
           "url": "https://github.com/lambdasistemi/singular/pull/508"
+        },
+        {
+          "label": "PR 615 merged: protected rejection admission in the Lean model (#494)",
+          "url": "https://github.com/lambdasistemi/singular/pull/615"
         }
       ],
       "id": "protected-rejection-model",
@@ -324,10 +332,10 @@
         "note": "First child of protected rejection; a first-milestone closing condition."
       },
       "owner": "Milestone 1 owner",
-      "state": "blocked",
-      "summary": "Lean rule steps one to three landed on PR 615 (rejection needs bound evidence; in-window rows). The economics model and a paper derived from it were started for an early review; the first draft (14 pages) got a major-revision review on 13 October (eight findings, all accepted by the desk). Paused until the operator rules on how forfeiture is triggered, the carried termination fee, termination retraction, and the flood and incentive claims. Model, papers and research are now written by Codex gpt-6-astra high.",
+      "state": "landed",
+      "summary": "The Lean admission rule landed on 16 October (PR 615, #494 closed): a rejection needs bound evidence that the request is unjustified. The rejection and termination economics were ruled in the 13 October hearing (#618 closed). Implementing it is the 1.x line (operator, 15 October).",
       "acceptance": "Lean rejection admission requires proof; theorems and conformance rows updated; required checks green.",
-      "next": "Operator decision 1 of 4 (forfeit trigger), then resume the model and the paper."
+      "next": "The validators and the fold path (#495 to #497) in the 1.x line."
     },
     {
       "dependencies": [
@@ -363,15 +371,19 @@
           {
             "label": "#532 a reject refunds the owner, not the folder",
             "url": "https://github.com/lambdasistemi/singular/issues/532"
+          },
+          {
+            "label": "#668 retire the first-stage rejection from the model",
+            "url": "https://github.com/lambdasistemi/singular/issues/668"
           }
         ],
         "note": "Children of epic #498."
       },
       "owner": "Milestone 1 owner",
       "state": "planned",
-      "summary": "Blocked on #505 and the Lean rule; then the request tag (#529).",
+      "summary": "The 1.x line, merged after the 22 October review as 1.0.0 (operator, 15 October). #495 to #497 are paused; the request tag (#529) is being built first.",
       "acceptance": "Validators refuse unjustified rejection with accepting controls; evidence built through the production fold; model, validators and packaged CLI agree.",
-      "next": "After the 22 October Demo 1 review (operator, 13 October)."
+      "next": "After the request tag; the operator releases each ticket."
     },
     {
       "dependencies": [],
@@ -558,6 +570,10 @@
         {
           "label": "PR 628 merged (7dbe3568): archive version, create prints the describe command, Demo 1 reads the page from the archive",
           "url": "https://github.com/lambdasistemi/singular/pull/628"
+        },
+        {
+          "label": "PR 628 merged: the registry page from the extracted archive",
+          "url": "https://github.com/lambdasistemi/singular/pull/628"
         }
       ],
       "id": "registry-page-from-chain",
@@ -699,6 +715,10 @@
         {
           "label": "PR 634 merged (55a64aa9): the model admits a fold only inside every request window",
           "url": "https://github.com/lambdasistemi/singular/pull/634"
+        },
+        {
+          "label": "PR 646 merged: a fold outside its window is refused and named not-phase1",
+          "url": "https://github.com/lambdasistemi/singular/pull/646"
         }
       ],
       "id": "processing-window-admission",
@@ -719,10 +739,10 @@
         "note": "Follows #518."
       },
       "owner": "Epic #396 owner",
-      "state": "in-progress",
-      "summary": "Released 14 October by the operator for Demo 1. Four pull requests: (1) merged 14 October (d4f8d94a): the model refuses a batch whose termination burns a holding an earlier request of the same batch created; (2) merged 14 October (55a64aa9): the model admits a fold only inside every request window; (3) builder and receipt say the same in the model words; (4) tests against the compiled validator (after #495 and #529). No pull request moves a script identity: the deployed validator already refuses the late fold.",
+      "state": "blocked",
+      "summary": "Pull requests 1 to 3 merged (14 and 15 October): the model refuses a batch terminating a key it just registered, admits a fold only inside every request window, and the builder and receipt refuse a late fold in the model's words (PR 646). Blocked: part 4, tests against the compiled validator, waits for #495 and #529 in the 1.x line.",
       "acceptance": "Lean, off-chain builder and validators agree on window admission; a batch never consumes an output it creates.",
-      "next": "Pull request 3 (builder and receipt) now, in parallel with the first wallet-preparation pull request; first green merges first."
+      "next": "Part 4 after #495 and #529."
     },
     {
       "dependencies": [
@@ -740,6 +760,14 @@
         {
           "label": "PR 625 merged (0272dadc): create from one ada-only output, seed from the first publication change",
           "url": "https://github.com/lambdasistemi/singular/pull/625"
+        },
+        {
+          "label": "PR 645 merged: fold, reject and reclaim prepare a funding output (#491 part 1)",
+          "url": "https://github.com/lambdasistemi/singular/pull/645"
+        },
+        {
+          "label": "PR 658 merged: insert and terminate prepare a funding output (#491 part 2)",
+          "url": "https://github.com/lambdasistemi/singular/pull/658"
         }
       ],
       "id": "create-registry-reliably",
@@ -777,9 +805,9 @@
       },
       "owner": "Epic #520 owner",
       "state": "in-progress",
-      "summary": "#478 closed by PR 613; #406 and #479 closed by PR 625 on 14 October (0272dadc): create works from one ada-only output, refuses up front naming the short step and total, and covers the create part of #491. The rest of #491 (the command prepares wallet outputs) is the next slice.",
+      "summary": "#478, #406 and #479 closed (PR 613, PR 625). #491: parts 1 and 2 merged 15 October, so every write prepares its own funding output when none suits; part 2b (the booking preview plans the preparation, PR 684) was rebased onto main on 18 October with a Sonnet writer and reviewed. Part 3 (update and the pages) waits.",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
-      "next": "#406 lane slice 3 (#491 remainder): plan to the desk, then writer."
+      "next": "PR 684: hosted CI, merge on the desk grant; it goes into release 0.12.0."
     },
     {
       "dependencies": [
@@ -955,15 +983,19 @@
           {
             "label": "#261 review card, 22 October",
             "url": "https://github.com/lambdasistemi/singular/issues/261"
+          },
+          {
+            "label": "#671 measure costs on the target network",
+            "url": "https://github.com/lambdasistemi/singular/issues/671"
           }
         ],
         "note": "The milestone closing bar. Protected rejection is also a closing condition."
       },
       "owner": "Epic #301 owner",
       "state": "planned",
-      "summary": "Review date 22 October. Not yet: depends on the restricted contract, protected rejection and the rehearsal.",
+      "summary": "Review date 22 October. Ready on the devnet from main with the vault and the external signer. Missing: release 0.12.0 with the vault (PR 673, then the tag v0.12.0), and the preprod run with Alice's vault and Bob's external signer, which needs the operator's go. Protected rejection is no longer on this path (1.x, after the review).",
       "acceptance": "Pinned application archive, preprod transactions and readbacks for register, payload update, refusals and termination with deposit return, bound to the restricted contract. Public readback uses Koios only (operator, 13 October): one indexer, not two.",
-      "next": "Package after the rehearsal passes."
+      "next": "Merge PR 684, cut 0.12.0, then the operator's go for preprod."
     },
     {
       "dependencies": [],
@@ -1181,7 +1213,7 @@
       },
       "owner": "Epic #522 owner",
       "state": "planned",
-      "summary": "After the cached replay. #526 landed 13 October (PR 619, 6ec6b7f8): a write asks the wallet for what the operation costs; a shortfall is a client refusal naming the wallet, with the faucet step for an empty one. Follow-ups #623 and #624.",
+      "summary": "After the cached replay. #526 landed 13 October (PR 619, 6ec6b7f8): a write asks the wallet for what the operation costs; a shortfall is a client refusal naming the wallet, with the faucet step for an empty one. Follow-ups #623 and #624. #334 widened on 18 October: since the bundle journal, a staged write without an upper bound that can never land stops its wallet for ever (devnet reproduction in the issue).",
       "acceptance": "Each outcome word is produced by a control for its real cause; an excluded fold is proven excluded; a stranded booking is folded or retracted, never doubled.",
       "next": "After #493.",
       "dependencies": [
@@ -1212,10 +1244,10 @@
         "note": "Child of epic #498 since 8 October; the forfeit destination is an open decision."
       },
       "owner": "Epic #498 owner",
-      "state": "planned",
-      "summary": "After the protected-rejection validators; before the one new preprod registry, because it changes the request wire. On 13 October the operator replaced the forfeit taken from the deposit with a new registry parameter, the bond: every request carries it beside its deposit, a provable rejection forfeits only the bond, and the deposit and approval return to the owner, enforced on chain.",
+      "state": "in-progress",
+      "summary": "Released by the operator on 17 October as the one running ticket of the 1.x line; built on its own integration branch at its own pace. Its first part is a draft pull request; the new open-datum signer rows from #642 need the tag's cost and width, which the lane adds.",
       "acceptance": "Mint refuses an unauthenticated request; untagged outputs spent by a stranger; a tagged request exited permissionlessly after expiry with its refund.",
-      "next": "After the 22 October Demo 1 review (operator, 13 October).",
+      "next": "Hosted CI green on the first part; then the next parts; merged after the review.",
       "dependencies": [
         "protected-rejection-enforced"
       ],
@@ -1482,6 +1514,319 @@
       "summary": "Filed, not started.",
       "acceptance": "Acceptance tests appear as manuals in the documentation, grouped by test class.",
       "next": "Assign after the Demo 1 critical path."
+    },
+    {
+      "id": "wallet-in-a-vault",
+      "group": "wallets-and-signing",
+      "title": "Create a wallet and sign from an encrypted vault",
+      "persona": "Alice",
+      "want": "to create my wallet with singular itself, see its address and sign every write from a passphrase-encrypted vault",
+      "benefit": "I never install cardano-cli and my key never sits on disk in plaintext",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#490 wallet, vault and signing",
+            "url": "https://github.com/lambdasistemi/singular/issues/490"
+          },
+          {
+            "label": "#638 create a wallet into a vault",
+            "url": "https://github.com/lambdasistemi/singular/issues/638"
+          },
+          {
+            "label": "#639 sign a bundle from the vault",
+            "url": "https://github.com/lambdasistemi/singular/issues/639"
+          },
+          {
+            "label": "#641 registry writes sign from the vault",
+            "url": "https://github.com/lambdasistemi/singular/issues/641"
+          },
+          {
+            "label": "#642 open-datum and the guides",
+            "url": "https://github.com/lambdasistemi/singular/issues/642"
+          }
+        ],
+        "note": "Epic #490, split into five tickets on 15 October; #490 stays open for #672."
+      },
+      "owner": "Milestone 1 owner",
+      "state": "landed",
+      "summary": "`singular wallet create --vault FILE` makes a fresh key offline into an age file locked by a passphrase, refuses to overwrite and prints the address; `--vault FILE` with `--passphrase-fd N` on any registry or open-datum write signs in memory and submits. Demo 1 on the devnet runs Alice this way.",
+      "acceptance": "Creation, overwrite refusal, a wrong passphrase and a signed write covered by executed controls; Demo 1 runs a vault wallet end to end on the devnet.",
+      "next": "Shown in release 0.12.0 and the preprod run.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR 647 merged: create a wallet into a vault",
+          "url": "https://github.com/lambdasistemi/singular/pull/647"
+        },
+        {
+          "label": "PR 665 merged: sign a bundle from the vault",
+          "url": "https://github.com/lambdasistemi/singular/pull/665"
+        },
+        {
+          "label": "PR 675 merged 73e9c2c3: registry writes",
+          "url": "https://github.com/lambdasistemi/singular/pull/675"
+        },
+        {
+          "label": "PR 685 merged 4ba0f5b4: open-datum writes",
+          "url": "https://github.com/lambdasistemi/singular/pull/685"
+        },
+        {
+          "label": "PR 688 merged 0b3c04c3: Demo 1 with wallets from singular wallet create",
+          "url": "https://github.com/lambdasistemi/singular/pull/688"
+        }
+      ]
+    },
+    {
+      "id": "sign-externally",
+      "group": "wallets-and-signing",
+      "title": "Sign a write elsewhere and submit it without sending anything twice",
+      "persona": "Bob",
+      "want": "a write to give me a bundle of unsigned transactions I sign with my own signer, then send with singular submit",
+      "benefit": "I never hand singular my key, and a repeated submit sends only what is missing",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#640 submit a signed bundle",
+            "url": "https://github.com/lambdasistemi/singular/issues/640"
+          },
+          {
+            "label": "#641 registry writes end in a bundle",
+            "url": "https://github.com/lambdasistemi/singular/issues/641"
+          },
+          {
+            "label": "#642 open-datum writes end in a bundle",
+            "url": "https://github.com/lambdasistemi/singular/issues/642"
+          }
+        ],
+        "note": "Same epic #490."
+      },
+      "owner": "Milestone 1 owner",
+      "state": "landed",
+      "summary": "A write with `--wallet-address` and `--bundle` builds the whole chain, writes one bundle and exits with status 19 (waiting for signatures); the next write of that registry by that wallet stops while the bundle is pending. `singular submit` checks each witness against the exact body and key and sends in order. Limits stated in the guides: a pending bundle stops writes only in its own registry; a bundle whose members carry no deadline and that can never land keeps stopping its wallet (#334), with `--seed` or `--state-dir` as the way out.",
+      "acceptance": "A witness for another body or key refused; an expired body refused; a repeated submit sends only the missing transactions; Bob signs externally in Demo 1 on the devnet.",
+      "next": "Shown in release 0.12.0 and the preprod run.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR 674 merged 45cd8a75: submit",
+          "url": "https://github.com/lambdasistemi/singular/pull/674"
+        },
+        {
+          "label": "PR 675 merged 73e9c2c3: registry bundles",
+          "url": "https://github.com/lambdasistemi/singular/pull/675"
+        },
+        {
+          "label": "PR 685 merged 4ba0f5b4: open-datum bundles",
+          "url": "https://github.com/lambdasistemi/singular/pull/685"
+        },
+        {
+          "label": "PR 689 merged a1cb80cc: the guides",
+          "url": "https://github.com/lambdasistemi/singular/pull/689"
+        }
+      ]
+    },
+    {
+      "id": "retire-key-file",
+      "group": "wallets-and-signing",
+      "title": "Retire the plaintext key file",
+      "persona": "a Singular user",
+      "want": "the write commands to refuse a plaintext key file by name",
+      "benefit": "no guide or harness can lead me back to a key on disk",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#672 retire the key file and move the harnesses to the vault",
+            "url": "https://github.com/lambdasistemi/singular/issues/672"
+          }
+        ],
+        "note": "Includes open-datum's key file, the bounded registry journey and the deployment tool (decisions of 17 October)."
+      },
+      "owner": "Milestone 1 owner",
+      "state": "planned",
+      "summary": "Waits by the operator's decision of 18 October: not before the review. Most hosted harnesses still sign with key files; the vault controls seal devnet keys with a test-only tool. The guides already teach only the vault and the external signer.",
+      "acceptance": "`--help` of every write prints no key-file flag; a key-file invocation is refused by name; every hosted journey runs with a vault and stays green.",
+      "next": "After the 22 October review, when the operator releases it.",
+      "dependencies": [
+        "wallet-in-a-vault",
+        "sign-externally"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "one-command-rehearsal",
+      "group": "rehearsal-packaging",
+      "title": "Record the Demo 1 play with one command",
+      "persona": "the Demo 1 presenter",
+      "want": "to record the whole play on a fresh devnet with nix run .#demo1-rehearsal, one cast per scene and the gate result",
+      "benefit": "re-recording takes fifteen minutes and no AI recorder",
+      "kind": "operation",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#656 one-command rehearsal",
+            "url": "https://github.com/lambdasistemi/singular/issues/656"
+          }
+        ],
+        "note": "Deadline: the presenter records with it on 22 October."
+      },
+      "owner": "Ticket #656 owner",
+      "state": "in-progress",
+      "summary": "Resumed 18 October with a Sonnet writer: the recorders' scripts are moved into demo1/rehearsal/ (one local commit, nothing pushed); the scenes move to the vault and the external signer from the current Demo 1 page. The first full run failed at devnet start.",
+      "acceptance": "A clean checkout runs it to completion in under 20 minutes and the casts pass the gate.",
+      "next": "Rebase, green full run, pull request, merge; record from v0.12.0.",
+      "dependencies": [
+        "wallet-in-a-vault",
+        "sign-externally"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "write-once-registry",
+      "group": "application-protection",
+      "title": "Create a registry whose payload is written once",
+      "persona": "Alice",
+      "want": "a closed-datum registry where a payload, once inserted, cannot be updated",
+      "benefit": "a reader trusts that the value never changed",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#650 closed-datum epic",
+            "url": "https://github.com/lambdasistemi/singular/issues/650"
+          },
+          {
+            "label": "#651 closed-datum validator",
+            "url": "https://github.com/lambdasistemi/singular/issues/651"
+          }
+        ],
+        "note": "A flag over open-datum; no Lean model (declared limit)."
+      },
+      "owner": "Milestone 1 owner",
+      "state": "landed",
+      "summary": "`open-datum create --closed` creates a registry whose updates the chain refuses; a journey from the release archive and a negative-host part show it.",
+      "acceptance": "An update on a closed registry is refused by the node; the journey from the release archive is green.",
+      "next": "Scene 6 of the play (reusable registry).",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR 653 merged: the closed validator",
+          "url": "https://github.com/lambdasistemi/singular/pull/653"
+        },
+        {
+          "label": "PR 657 merged: closed mode",
+          "url": "https://github.com/lambdasistemi/singular/pull/657"
+        },
+        {
+          "label": "PR 662 merged: closed-datum journey",
+          "url": "https://github.com/lambdasistemi/singular/pull/662"
+        },
+        {
+          "label": "PR 664 merged: negative host refuses the update",
+          "url": "https://github.com/lambdasistemi/singular/pull/664"
+        }
+      ]
+    },
+    {
+      "id": "ledger-level-guarantees",
+      "group": "permanent-contract",
+      "title": "Prove the minting policies and asset names at the ledger level",
+      "persona": "a KERI integrator",
+      "want": "the model to prove that the state token is unique and that the compiled policies and names agree with it",
+      "benefit": "a fold I see is this registry's and no other",
+      "kind": "enabler",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#676 epic: ledger-level guarantees",
+            "url": "https://github.com/lambdasistemi/singular/issues/676"
+          },
+          {
+            "label": "#678 genesis checks the policy pins (1.x)",
+            "url": "https://github.com/lambdasistemi/singular/issues/678"
+          },
+          {
+            "label": "#679 ledger boundary model",
+            "url": "https://github.com/lambdasistemi/singular/issues/679"
+          },
+          {
+            "label": "#680 registry identity over ledger histories",
+            "url": "https://github.com/lambdasistemi/singular/issues/680"
+          },
+          {
+            "label": "#681 correspondence with the compiled policy",
+            "url": "https://github.com/lambdasistemi/singular/issues/681"
+          },
+          {
+            "label": "#682 no staking surface",
+            "url": "https://github.com/lambdasistemi/singular/issues/682"
+          }
+        ],
+        "note": "Epic #676."
+      },
+      "owner": "Epic #676 owner",
+      "state": "planned",
+      "summary": "Paused since 16 October; the first model pull request (PR 683) is a draft.",
+      "acceptance": "Lean theorems for the mint guarantees and identity; correspondence with the compiled policy; required checks green.",
+      "next": "When the operator releases the lane.",
+      "dependencies": [
+        "restrict-runnable-contract"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "harness-reliability",
+      "group": "speed-readability",
+      "title": "Hosted journeys and controls fail only for product reasons",
+      "persona": "a reviewer",
+      "want": "every red hosted job to mean a product defect, not a leaking or starving harness",
+      "benefit": "a green run and a red run both say something about the code",
+      "kind": "operation",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#629 recovery controls count only prepared lines",
+            "url": "https://github.com/lambdasistemi/singular/issues/629"
+          },
+          {
+            "label": "#659 release-archive journeys lose open-datum",
+            "url": "https://github.com/lambdasistemi/singular/issues/659"
+          },
+          {
+            "label": "#663 run pages outside the speech check",
+            "url": "https://github.com/lambdasistemi/singular/issues/663"
+          },
+          {
+            "label": "#667 two-actor control fails in setup",
+            "url": "https://github.com/lambdasistemi/singular/issues/667"
+          },
+          {
+            "label": "#687 devnet memory grows with run length",
+            "url": "https://github.com/lambdasistemi/singular/issues/687"
+          },
+          {
+            "label": "#690 two-actor runs leak a directory per run",
+            "url": "https://github.com/lambdasistemi/singular/issues/690"
+          }
+        ],
+        "note": "Harness defects filed by the lanes; on 17 October the CI disk filled twice and failed unrelated jobs."
+      },
+      "owner": "Milestone 1 owner",
+      "state": "planned",
+      "summary": "Unstaffed. Each is a harness defect seen in hosted runs; none changes product behaviour.",
+      "acceptance": "Each ticket closed with a control that shows the old failure.",
+      "next": "After the review unless one blocks a merge.",
+      "dependencies": [],
+      "evidence": []
     }
   ]
 }
