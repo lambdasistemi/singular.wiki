@@ -1,6 +1,6 @@
 # Permanent two-edge registry for KERI, with Demo 1
 
-Last reconciled: **2026-10-18T12:55:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
+Last reconciled: **2026-10-18T15:10:00Z**. Team: **RUNNING**. [Milestone](https://github.com/lambdasistemi/singular/milestone/1).
 
 As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).
 
@@ -10,9 +10,9 @@ As a KERI integrator, I want a permanent registry that admits only register (ins
 
 **Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528); every write ends in a bundle or signs from the vault, and the plaintext key file stays until #672, which waits until after the review (operator, 15 and 18 October); protected rejection is the 1.x line, merged after the review as 1.0.0 (operator, 15 October).
 
-**State on 18 October:** the wallet work is on main. A user creates a wallet with `singular wallet create` into a passphrase-encrypted vault, and every registry and open-datum write either signs from that vault in one command or ends in a bundle that another signer completes and `singular submit` sends without sending anything twice (#638 to #642, merged 15 to 18 October). Demo 1 on the devnet now runs Alice from her vault and Bob with an external signer. Also merged since 13 October: create from one ada-only output, folds of up to nine requests, the fold window refused on chain, fold, reject, reclaim, insert and terminate preparing their own funding output, the closed-datum registry whose payload is written once, the registry page from the extracted archive, and the Lean admission rule for protected rejection. In flight: the booking preview that plans its preparation (#491, PR 684, rebased onto main), the one-command rehearsal recording (#656), and release 0.12.0 with the vault (PR 673, then the tag). The preprod run with the vault waits for the operator's go. Protected rejection and the request tag are the 1.x line, built at their own pace and merged after the review.
+**State on 18 October:** the wallet work is on main. A user creates a wallet with `singular wallet create` into a passphrase-encrypted vault, and every registry and open-datum write either signs from that vault in one command or ends in a bundle that another signer completes and `singular submit` sends without sending anything twice (#638 to #642, merged 15 to 18 October). Demo 1 on the devnet now runs Alice from her vault and Bob with an external signer. Also merged since 13 October: create from one ada-only output, folds of up to nine requests, the fold window refused on chain, fold, reject, reclaim, insert and terminate preparing their own funding output, the closed-datum registry whose payload is written once, the registry page from the extracted archive, and the Lean admission rule for protected rejection. Released on 18 October: **v0.12.0** with the vault, the external signer and the booking preview that plans its preparation (PR 684), published and verified from its downloaded assets; the Demo 1 journey from its archive is green at the tag. In flight: the one-command rehearsal recording (#656). The preprod run with the vault waits for the operator's go. Protected rejection and the request tag are the 1.x line, built at their own pace and merged after the review.
 
-**Rehearsable today:** on the devnet from main, the whole Demo 1 play with wallets from `singular wallet create` (Alice signs from her vault, Bob signs externally), the closed-datum journey, a fold settling several requests, the registry page from the extracted archive, and the forbidden transactions refused through the negative host. On preprod, only the 7 October rehearsal exists, made with `cardano-cli` wallets and key files. **Not yet:** a release with the vault (v0.11.0 has none), the preprod run with the vault, protected rejection.
+**Rehearsable today:** on the devnet from main, the whole Demo 1 play with wallets from `singular wallet create` (Alice signs from her vault, Bob signs externally), the closed-datum journey, a fold settling several requests, the registry page from the extracted archive, and the forbidden transactions refused through the negative host. On preprod, only the 7 October rehearsal exists, made with `cardano-cli` wallets and key files. **Not yet:** the preprod run with the vault (waits for the operator's go), protected rejection.
 
 **Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.
 
@@ -524,15 +524,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. Children of epic #520, Carl creates a usable registry. [#406 funding judged before the first submission](https://github.com/lambdasistemi/singular/issues/406), [#478 no stranded partial creation](https://github.com/lambdasistemi/singular/issues/478), [#479 covering funding output](https://github.com/lambdasistemi/singular/issues/479), [#491 wallet outputs prepared by the command](https://github.com/lambdasistemi/singular/issues/491), [#520 epic: Carl creates a usable registry](https://github.com/lambdasistemi/singular/issues/520).
 
-**Now — in-progress:** #478, #406 and #479 closed (PR 613, PR 625). #491: parts 1 and 2 merged 15 October, so every write prepares its own funding output when none suits; part 2b (the booking preview plans the preparation, PR 684) was rebased onto main on 18 October with a Sonnet writer and reviewed. Part 3 (update and the pages) waits.
+**Now — in-progress:** #478, #406 and #479 closed (PR 613, PR 625). #491: parts 1, 2 and 2b merged (15 and 18 October): every write prepares its own funding output when none suits, and insert and terminate previews show the planned preparation. Part 3 (update, the pages, one row per signer, a devnet terminate from a token-only wallet) waits for its release.
 
 **Acceptance:** Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.
 
 **Dependencies:** [Publish missing reference scripts safely](#publish-reference-scripts)
 
-**Next:** PR 684: hosted CI, merge on the desk grant; it goes into release 0.12.0.
+**Next:** #491 part 3 when released.
 
-**Evidence:** [PR 598 merged (4b76b326): Demo 1 docs fund a create from one output (#491 docs)](https://github.com/lambdasistemi/singular/pull/598), [PR 613 merged (f8b902cf): funded from several outputs, refused up front](https://github.com/lambdasistemi/singular/pull/613), [PR 625 merged (0272dadc): create from one ada-only output, seed from the first publication change](https://github.com/lambdasistemi/singular/pull/625), [PR 645 merged: fold, reject and reclaim prepare a funding output (#491 part 1)](https://github.com/lambdasistemi/singular/pull/645), [PR 658 merged: insert and terminate prepare a funding output (#491 part 2)](https://github.com/lambdasistemi/singular/pull/658)
+**Evidence:** [PR 598 merged (4b76b326): Demo 1 docs fund a create from one output (#491 docs)](https://github.com/lambdasistemi/singular/pull/598), [PR 613 merged (f8b902cf): funded from several outputs, refused up front](https://github.com/lambdasistemi/singular/pull/613), [PR 625 merged (0272dadc): create from one ada-only output, seed from the first publication change](https://github.com/lambdasistemi/singular/pull/625), [PR 645 merged: fold, reject and reclaim prepare a funding output (#491 part 1)](https://github.com/lambdasistemi/singular/pull/645), [PR 658 merged: insert and terminate prepare a funding output (#491 part 2)](https://github.com/lambdasistemi/singular/pull/658), [PR 684 merged 53ca21d1: the booking preview plans the preparation (#491 part 2b)](https://github.com/lambdasistemi/singular/pull/684)
 
 <a id="negative-host"></a>
 
@@ -614,15 +614,15 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 **Tracking:** Ticketed. The milestone closing bar. Protected rejection is also a closing condition. [#301 Demo 1 epic](https://github.com/lambdasistemi/singular/issues/301), [#300 pinned archive and preprod evidence](https://github.com/lambdasistemi/singular/issues/300), [#261 review card, 22 October](https://github.com/lambdasistemi/singular/issues/261), [#671 measure costs on the target network](https://github.com/lambdasistemi/singular/issues/671).
 
-**Now — planned:** Review date 22 October. Ready on the devnet from main with the vault and the external signer. Missing: release 0.12.0 with the vault (PR 673, then the tag v0.12.0), and the preprod run with Alice's vault and Bob's external signer, which needs the operator's go. Protected rejection is no longer on this path (1.x, after the review).
+**Now — planned:** Review date 22 October. v0.12.0 is published with the vault and the external signer; the Demo 1 journey from its release archive is green at the tag on the devnet. Missing: the preprod run with Alice's vault and Bob's external signer, which needs the operator's go, and the recording (#656). Protected rejection is no longer on this path (1.x, after the review).
 
 **Acceptance:** Pinned application archive, preprod transactions and readbacks for register, payload update, refusals and termination with deposit return, bound to the restricted contract. Public readback uses Koios only (operator, 13 October): one indexer, not two.
 
 **Dependencies:** [Rehearse Demo 1 with Alice and Bob on preprod](#two-player-rehearsal); [Refuse unjustified rejection on chain](#protected-rejection-enforced)
 
-**Next:** Merge PR 684, cut 0.12.0, then the operator's go for preprod.
+**Next:** The operator's go for the preprod run from v0.12.0.
 
-**Evidence:** No completion evidence claimed.
+**Evidence:** [v0.12.0 release (vault, external signer, booking preview)](https://github.com/lambdasistemi/singular/releases/tag/v0.12.0)
 
 <a id="main-tests-are-real"></a>
 
@@ -982,6 +982,6 @@ State key: **landed/delivered** = evidence linked; **review/ready** = not landed
 
 This page and its Gantt are generated from the adjacent story register. The milestone owner must reconcile it on material state changes and before handoff. Updating the timestamp alone is not reconciliation. A normal debrief reads this page; an authorised state sweep updates and publishes it. If publication is blocked, the desk must name the stale publication and pending changes.
 
-Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `65f28b7db70923f94a0e13066cc31c977e2e83d28f9327c43106d51f796ee798`.
+Register schema: `milestone-stories/v1`. Parsed-register SHA-256: `792031abe981d777957c0b69c36676862d97084fe382e9f02f7be2a90b97371a`.
 
 <!-- Generated by debrief/scripts/render-milestone.mjs; edit the JSON register, then regenerate. -->
