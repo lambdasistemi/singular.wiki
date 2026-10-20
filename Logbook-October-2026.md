@@ -22,6 +22,24 @@ A sweep of all 151 open issues against main and the milestone scope settled this
 
 Two rulings came out of the sweep. The Singular executable is the registry only; the open datum becomes its own executable built on the Singular library, which is how cardano-keri's `ckeri` will be built ([#528][528]). Every request carries a tag minted by Singular's request policy, untagged outputs at the request address are spendable by anyone, and every tagged request has an exit ([#529][529]). The fleet rule that every ticket is searched and placed before filing landed in the shared skills.
 
+## Sunday 18th
+
+### Release 0.12.0 and Demo 1 on preprod (PV)
+
+Release 0.12.0 ships the wallet vault and the external signer: every write signs from an encrypted vault in one command, or ends in a bundle another machine signs and `singular submit` sends without sending anything twice ([v0.12.0][v0120]). The same evening Demo 1 runs on preprod from that release: Alice signs from her vault, Bob signs externally, fourteen transactions land and every expected refusal appears, on a registry created by an earlier release. The one-command rehearsal recording merges ([#693][693]).
+
+## Monday 19th
+
+### Ready-built executables and a command line a user can read (PV)
+
+Release 0.13.0 is the first with executables for Linux on x86_64 and macOS on Apple Silicon: download, check against `SHA256SUMS`, unpack and run `singular --version`, which prints the release and the commit ([v0.13.0][v0130], [#698][698]). The command line is rebuilt on opt-env-conf with a one-screen overview, per-command help, short errors and shell completion ([#701][701]); six settings come from environment variables or a `singular.json` file ([#703][703]). The Demo 1 preprod runbook is published and the Demo 1 shell repository is linked from the docs ([#697][697], [#700][700]). Protected rejection is paused until after the review.
+
+## Tuesday 20th
+
+### Release pages a user can read (PV)
+
+Every release page from 0.2.0 on gets a title that says what it gives and notes in plain language, with steps that match its files; three factual errors in old notes are corrected. The pipeline now titles a release by version, lists each change once and leads with the executables ([#705][705]), confirmed on release 0.13.1 ([v0.13.1][v0131]).
+
 [327]: https://github.com/lambdasistemi/singular/pull/327
 [328]: https://github.com/lambdasistemi/singular/pull/328
 [329]: https://github.com/lambdasistemi/singular/pull/329
@@ -35,8 +53,18 @@ Two rulings came out of the sweep. The Singular executable is the registry only;
 [366]: https://github.com/lambdasistemi/singular/pull/366
 [367]: https://github.com/lambdasistemi/singular/pull/367
 [369]: https://github.com/lambdasistemi/singular/pull/369
-: https://github.com/lambdasistemi/singular/issues/528
+[528]: https://github.com/lambdasistemi/singular/issues/528
 [529]: https://github.com/lambdasistemi/singular/issues/529
 [m6]: https://github.com/lambdasistemi/singular/milestone/6
 [374]: https://github.com/lambdasistemi/singular/pull/374
 [378]: https://github.com/lambdasistemi/singular/pull/378
+[v0120]: https://github.com/lambdasistemi/singular/releases/tag/v0.12.0
+[v0130]: https://github.com/lambdasistemi/singular/releases/tag/v0.13.0
+[v0131]: https://github.com/lambdasistemi/singular/releases/tag/v0.13.1
+[693]: https://github.com/lambdasistemi/singular/pull/693
+[697]: https://github.com/lambdasistemi/singular/pull/697
+[698]: https://github.com/lambdasistemi/singular/pull/698
+[700]: https://github.com/lambdasistemi/singular/pull/700
+[701]: https://github.com/lambdasistemi/singular/pull/701
+[703]: https://github.com/lambdasistemi/singular/pull/703
+[705]: https://github.com/lambdasistemi/singular/pull/705

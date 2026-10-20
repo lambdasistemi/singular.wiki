@@ -1,18 +1,14 @@
 # Pull request status
 
-**Snapshot: 7 October 2026.** Main is [25c79a01](https://github.com/lambdasistemi/singular/tree/25c79a018c5526f0f08cce8074cc5d86013811d8), with successful CI, Registry and Conformance runs. This is the current delivery queue, not a product acceptance count. The [milestone](Milestone-1) and [demo page](Demo-Path-2026-2027) retain the coverage gaps left by CI restructuring.
+**Snapshot: 20 October 2026.** Main is [994f3aab](https://github.com/lambdasistemi/singular/tree/994f3aabdcdeaec949f779b585de2003142df22d), the v0.13.1 release commit. CI, Registry, Conformance, Negative host, Release bundles and Documentation release are green on it. Every lane is paused; nothing below merges before the 22 October review unless the operator says so. This is the delivery queue, not a product acceptance count; the [milestone](Milestone-1) holds the stories.
 
 | PR | Public state | Scope and next condition |
 |---|---|---|
-| [#460](https://github.com/lambdasistemi/singular/pull/460) | Open; three failed checks at 6de04fb9 | Provider cleanup/read evidence. Bounded journey and node/boot/insert/config failures make the E2E aggregate red. Local repairs need their own review, published candidate and hosted results. Full original acceptance remains held. |
-| [#433](https://github.com/lambdasistemi/singular/pull/433) | Draft; red historical head 6939c8a8 | Separate-terminal harness. Public request data and state-token joining remain dependencies; no completed independent-actor outcome. |
-| [#421](https://github.com/lambdasistemi/singular/pull/421) | Draft; red historical head ddcff12e | Public datum/fold inputs. Current local implementation is distinct from the published candidate. Resolve its citation-check failure and complete current-head integration. |
-| [#418](https://github.com/lambdasistemi/singular/pull/418) | Draft; red historical head 88763d37 | Typed command narration; local work continues beyond the public draft. |
-| [#384](https://github.com/lambdasistemi/singular/pull/384) | Paused draft | E209/#233 remains paused; public intake checks do not accept its retained local implementation or uncovered constructor evidence. |
-| [#354](https://github.com/lambdasistemi/singular/pull/354) | Automated release proposal | Proposes v0.10.0; v0.9.0 remains the latest published release. Release readiness is a separate decision. |
-| [#246](https://github.com/lambdasistemi/singular/pull/246) | Deferred draft; historical lint failure | Project tracking maintenance requires a fresh intake and current-main checks. |
-| [#200](https://github.com/lambdasistemi/singular/pull/200) | Deferred draft | Commit-subject maintenance requires a fresh intake; not active demo delivery. |
+| [#692](https://github.com/lambdasistemi/singular/pull/692) | Draft, head ca158245 | Protected rejection, the 1.x line ([#529](https://github.com/lambdasistemi/singular/issues/529)). Paused by the operator on 19 October; merges as 1.0.0 after the review. |
+| [#683](https://github.com/lambdasistemi/singular/pull/683) | Draft, head 57935f9d | Ledger boundary model ([#676](https://github.com/lambdasistemi/singular/issues/676)). Paused since 16 October. |
+| [#644](https://github.com/lambdasistemi/singular/pull/644) | Open, head 0587aaa1 | Ledger client core as its own library (milestone M4). Not on the Demo 1 path. |
+| [#597](https://github.com/lambdasistemi/singular/pull/597) | Draft, head 43dbb31e | Skip negative-host jobs already verified green ([#592](https://github.com/lambdasistemi/singular/issues/592)). Paused since 13 October. |
+| [#516](https://github.com/lambdasistemi/singular/pull/516) | Draft, head dd72feeb | Publish reference scripts with protected wallet funding ([#471](https://github.com/lambdasistemi/singular/issues/471)). Waits. |
+| [#384](https://github.com/lambdasistemi/singular/pull/384) | Draft, head b1ead5ee | Conformance migration of authentication and wire-format rows. Paused. |
 
-Interface/client/replay PRs #390/#391/#392 and later #402/#410/#411 are merged. The fold-control and attach-window repairs #440/#434 are merged. Their source landings do not close #381/#383/#389 or the Demo 1 outcome.
-
-The retired planning drafts #308 and #379 remain closed. The ordinary CLI landed through #319; persistent indexing #377 remains parked. Historical checks stay bound to their actual candidate; an old red PR head does not contradict green current main, and green current main does not validate an unpublished local candidate.
+Released since the previous snapshot (7 October): 0.10.0, 0.10.1, 0.11.0, 0.12.0, 0.13.0 and 0.13.1 ([releases](https://github.com/lambdasistemi/singular/releases)).

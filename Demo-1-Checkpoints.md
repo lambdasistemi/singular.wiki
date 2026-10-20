@@ -1,5 +1,7 @@
 # Demo 1 checkpoints
 
+> **Status on 20 October:** this page is the plan of 9 October and is kept as it was written. The current state of every Demo 1 story, with evidence, is on the [milestone page](Milestone-1). Since then Demo 1 has run on preprod from v0.12.0 (18 October), and v0.13.1 ships ready-built executables for Linux and macOS ([releases](https://github.com/lambdasistemi/singular/releases)).
+
 Each checkpoint is a rehearsal that can be run and recorded once its tickets have merged. They are in merge order, which is the order the desk grants merge slots. "Today" is the rehearsal of 7 and 8 October: Carol created a registry after splitting her wallet outputs by hand, Alice and Bob joined by copying Carol's registry directory and patching their own addresses, one request was folded at a time, a stuck invalid request lost Bob's registration, and termination returned the deposit. Review date: 22 October ([review card](https://github.com/lambdasistemi/singular/issues/261)).
 
 ## 1. Bob starts from nothing but the token

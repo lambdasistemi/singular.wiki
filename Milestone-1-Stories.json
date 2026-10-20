@@ -3,9 +3,9 @@
   "title": "Permanent two-edge registry for KERI, with Demo 1",
   "milestoneUrl": "https://github.com/lambdasistemi/singular/milestone/1",
   "wikiUrl": "https://github.com/lambdasistemi/singular/wiki/Milestone-1",
-  "updatedAt": "2026-10-18T15:10:00Z",
-  "operationalState": "running",
-  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528); every write ends in a bundle or signs from the vault, and the plaintext key file stays until #672, which waits until after the review (operator, 15 and 18 October); protected rejection is the 1.x line, merged after the review as 1.0.0 (operator, 15 October).\n\n**State on 18 October:** the wallet work is on main. A user creates a wallet with `singular wallet create` into a passphrase-encrypted vault, and every registry and open-datum write either signs from that vault in one command or ends in a bundle that another signer completes and `singular submit` sends without sending anything twice (#638 to #642, merged 15 to 18 October). Demo 1 on the devnet now runs Alice from her vault and Bob with an external signer. Also merged since 13 October: create from one ada-only output, folds of up to nine requests, the fold window refused on chain, fold, reject, reclaim, insert and terminate preparing their own funding output, the closed-datum registry whose payload is written once, the registry page from the extracted archive, and the Lean admission rule for protected rejection. Released on 18 October: **v0.12.0** with the vault, the external signer and the booking preview that plans its preparation (PR 684), published and verified from its downloaded assets; the Demo 1 journey from its archive is green at the tag. In flight: the one-command rehearsal recording (#656). The preprod run with the vault waits for the operator's go. Protected rejection and the request tag are the 1.x line, built at their own pace and merged after the review.\n\n**Rehearsable today:** on the devnet from main, the whole Demo 1 play with wallets from `singular wallet create` (Alice signs from her vault, Bob signs externally), the closed-datum journey, a fold settling several requests, the registry page from the extracted archive, and the forbidden transactions refused through the negative host. On preprod, only the 7 October rehearsal exists, made with `cardano-cli` wallets and key files. **Not yet:** the preprod run with the vault (waits for the operator's go), protected rejection.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
+  "updatedAt": "2026-10-20T08:00:00Z",
+  "operationalState": "paused",
+  "summary": "As a KERI integrator, I want a permanent registry that admits only register (insertActive) and permanent termination (updateTerminal), shown through Demo 1, so that later Singular capabilities never change my instance. Scope settled 8 October 2026; see the [delivery roadmap](Project-roadmap).\n\n**Closing bar:** the open-datum demos are complete: the Demo 1 application runs on preprod against the restricted contract, and protected rejection has landed. KERI's own integration is not a condition of this milestone. Payload updates are application spends, not registry edges. Registries made by earlier releases are abandoned when identities change. **Review date: 22 October 2026** ([review card](https://github.com/lambdasistemi/singular/issues/261)).\n\n**How the work is organised since 9 October:** nine journey epics, each a user journey, with the desk at the milestone. Two epics change code logic at any time, plus one that is almost conflict-free; the rest wait at a safe boundary. Merges go one at a time through a desk-granted slot. Cleanup that moves code without changing behaviour takes the stage ahead of logic changes, because the layout is coupled: the command-line split (#528) merged on 11 October in an exclusive window. A separate quality epic (#545, milestone M4) makes effects and state explicit on main in parallel; the product stays single-threaded unless there is a written reason (operator, 11 October). Ticket owners are Sonnet 5.5 and epic owners Opus 5.5; Muse and GLM write source, alternating and racing on difficult code, and Codex audits every slice (11 October).\n\n**Rulings in force:** a provable rejection forfeits a new registry parameter, the bond, carried by every request beside its deposit and burned as a treasury donation; the owner gets the whole deposit and the approval back, enforced on chain (operator, 13 October; replaces the forfeit taken from the deposit); Demo 1 reads the chain through Koios only (operator, 13 October). Several providers is a valid requirement, deferred: under the Lockness rules Koios answers are unverified (no ledger proofs, and Demo 1 has no anchor), and a second unverified indexer would not change that. Every page and readback states its provider claims as unverified; the request keeps carrying its datum inline and the application decides its size (9 October); every request will carry a Singular-minted tag with a bond, and a rejection forfeits, burned as a treasury donation (#529, settled 9 October); the registry command line is create, fold, reject, reclaim, inspect, and every application is its own executable on the Singular library (#528); every write ends in a bundle or signs from the vault, and the plaintext key file stays until #672, which waits until after the review (operator, 15 and 18 October); protected rejection is the 1.x line, merged after the review as 1.0.0 (operator, 15 October).\n\n**State on 20 October:** the programs are ready to download. **v0.13.0** (19 October) is the first release with ready-built executables for Linux on x86_64 and macOS on Apple Silicon (`singular` and `open-datum`, no Nix), a command line rebuilt on opt-env-conf with per-command help, `--version` printing the release and the commit, and six settings readable from environment variables or a `singular.json` file. **v0.13.1** (20 October) fixes the release pages: every release since 0.2.0 now has a title and notes a user can read, and the pipeline titles a new release by version and lists each change once. The Demo 1 preprod runbook is published, and the Demo 1 shell repository (https://github.com/lambdasistemi/singular-demo) is linked as the quickest way to the programs. On 18 October Demo 1 ran on preprod from v0.12.0: Alice signed from her vault and Bob externally, fourteen transactions landed, every expected refusal appeared, on a registry created by an earlier release. Every lane is paused since the evening of 19 October; protected rejection (#529) is paused by the operator and stays after the review.\n\n**Rehearsable today:** on a private development node, the whole Demo 1 play from the Demo 1 shell or the archive's `DEMO1.md`, with vault and external signer, the closed-datum journey, a fold settling several requests, the registry page and the forbidden transactions refused through the negative host; the whole play recorded with one command (`nix run .#demo1-rehearsal`). On preprod, steps 3 to 16 of the runbook with release 0.12.0 (18 October). **Not yet:** a preprod `create` from the 0.13 series, protected rejection.\n\n**Moved out on 8 October:** the conformance-bible epic and its children to assurance; shared scripts and Demo 2 to the new milestone M1.5; the registry-interface page to M2; fold batch capacity (#530) and the dead journey programs (#375) to tooling.",
   "groups": [
     {
       "id": "permanent-contract",
@@ -809,7 +809,7 @@
       },
       "owner": "Epic #520 owner",
       "state": "in-progress",
-      "summary": "#478, #406 and #479 closed (PR 613, PR 625). #491: parts 1, 2 and 2b merged (15 and 18 October): every write prepares its own funding output when none suits, and insert and terminate previews show the planned preparation. Part 3 (update, the pages, one row per signer, a devnet terminate from a token-only wallet) waits for its release.",
+      "summary": "#478, #406 and #479 closed (PR 613, PR 625). #491: parts 1, 2 and 2b merged (15 and 18 October): every write prepares its own funding output when none suits, and insert and terminate previews show the planned preparation. Part 3 (update, the pages, one row per signer, a devnet terminate from a token-only wallet) is parked; the lane is paused.",
       "acceptance": "Create succeeds from an ordinary wallet or refuses before booting; a partial run is usable or resumable.",
       "next": "#491 part 3 when released."
     },
@@ -936,7 +936,12 @@
         "bounded-journal",
         "cached-replay"
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "label": "Play Demo 1 on preprod (runbook, with the table of what has run)",
+          "url": "https://lambdasistemi.github.io/singular/docs/demo1-on-preprod/"
+        }
+      ],
       "id": "two-player-rehearsal",
       "group": "rehearsal-packaging",
       "title": "Rehearse Demo 1 with Alice and Bob on preprod",
@@ -955,10 +960,10 @@
         "note": "Rehearsal only; packaging is separate."
       },
       "owner": "Epic #301 owner",
-      "state": "planned",
-      "summary": "Waits on the restricted contract, independent actors, batch fold and the negative host.",
+      "state": "in-progress",
+      "summary": "Ran on preprod on 18 October from v0.12.0: Alice signed every write from her vault, Bob signed his five writes externally and sent them with `singular submit`; fourteen transactions landed with a final Koios readback, and the expected client refusals appeared (early reject, write while a bundle waits, a stranger's vault). The registry was created by an earlier release; no `create` from the 0.13 series has run on preprod.",
       "acceptance": "Alice and Bob in separate empty directories run the full journey on the restricted contract, with refusals shown by the chain.",
-      "next": "Schedule once its dependencies land."
+      "next": "A preprod pass with the 0.13.1 executables, create included, on the operator's go."
     },
     {
       "dependencies": [
@@ -967,8 +972,12 @@
       ],
       "evidence": [
         {
-          "label": "v0.12.0 release (vault, external signer, booking preview)",
-          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.12.0"
+          "label": "v0.13.1 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.1"
+        },
+        {
+          "label": "Play Demo 1 on preprod",
+          "url": "https://lambdasistemi.github.io/singular/docs/demo1-on-preprod/"
         }
       ],
       "id": "demo1-on-restricted-contract",
@@ -1001,10 +1010,10 @@
         "note": "The milestone closing bar. Protected rejection is also a closing condition."
       },
       "owner": "Epic #301 owner",
-      "state": "planned",
-      "summary": "Review date 22 October. v0.12.0 is published with the vault and the external signer; the Demo 1 journey from its release archive is green at the tag on the devnet. Missing: the preprod run with Alice's vault and Bob's external signer, which needs the operator's go, and the recording (#656). Protected rejection is no longer on this path (1.x, after the review).",
+      "state": "in-progress",
+      "summary": "Review date 22 October. v0.13.1 is published and verified with executables for Linux and macOS; the preprod runbook a Cardano user can follow literally is published (#694); steps 3 to 16 ran on preprod with v0.12.0 on 18 October. Missing: a preprod run from the 0.13 series including create. Protected rejection is not on this path (1.x, after the review).",
       "acceptance": "Pinned application archive, preprod transactions and readbacks for register, payload update, refusals and termination with deposit return, bound to the restricted contract. Public readback uses Koios only (operator, 13 October): one indexer, not two.",
-      "next": "The operator's go for the preprod run from v0.12.0."
+      "next": "The operator's go for a preprod pass with the 0.13.1 executables."
     },
     {
       "dependencies": [],
@@ -1254,9 +1263,9 @@
       },
       "owner": "Epic #498 owner",
       "state": "in-progress",
-      "summary": "Released by the operator on 17 October as the one running ticket of the 1.x line; built on its own integration branch at its own pace. Its first part is a draft pull request; the new open-datum signer rows from #642 need the tag's cost and width, which the lane adds.",
+      "summary": "The one ticket of the 1.x line, built on its own branch (draft PR 692). Paused by the operator on 19 October with all four seats; chunk 3 is approved through the identities step and not pushed. Nothing of it merges before the review.",
       "acceptance": "Mint refuses an unauthenticated request; untagged outputs spent by a stranger; a tagged request exited permissionlessly after expiry with its refund.",
-      "next": "Hosted CI green on the first part; then the next parts; merged after the review.",
+      "next": "Resume on the operator's word, after the review.",
       "dependencies": [
         "protected-rejection-enforced"
       ],
@@ -1686,15 +1695,24 @@
         "note": "Deadline: the presenter records with it on 22 October."
       },
       "owner": "Ticket #656 owner",
-      "state": "in-progress",
-      "summary": "Resumed 18 October with a Sonnet writer: the recorders' scripts are moved into demo1/rehearsal/ (one local commit, nothing pushed); the scenes move to the vault and the external signer from the current Demo 1 page. The first full run failed at devnet start.",
+      "state": "delivered",
+      "summary": "Merged on 18 October (PR 693, 60f59f97) and released in 0.13.0: one command records the Demo 1 play on a fresh devnet, one cast per scene, with the gate result.",
       "acceptance": "A clean checkout runs it to completion in under 20 minutes and the casts pass the gate.",
-      "next": "Rebase, green full run, pull request, merge; record from v0.12.0.",
+      "next": "None; the presenter records with it.",
       "dependencies": [
         "wallet-in-a-vault",
         "sign-externally"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "label": "PR #693 one-command rehearsal",
+          "url": "https://github.com/lambdasistemi/singular/pull/693"
+        },
+        {
+          "label": "v0.13.0 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.0"
+        }
+      ]
     },
     {
       "id": "write-once-registry",
@@ -1836,6 +1854,233 @@
       "next": "After the review unless one blocks a merge.",
       "dependencies": [],
       "evidence": []
+    },
+    {
+      "id": "install-without-nix",
+      "group": "rehearsal-packaging",
+      "title": "Install the commands without Nix",
+      "persona": "a Cardano developer on Linux or an Apple Silicon Mac",
+      "want": "to download one file for my machine, check it against the release checksums, unpack it and run singular and open-datum",
+      "benefit": "I try Demo 1 without installing Nix or compiling a Haskell stack",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#695 Linux and macOS executables",
+            "url": "https://github.com/lambdasistemi/singular/issues/695"
+          }
+        ],
+        "note": "Delivered by PR 698 and PR 704; the issue is still open."
+      },
+      "owner": "Ticket #695 owner",
+      "state": "delivered",
+      "summary": "Released in 0.13.0 and 0.13.1: one tarball per platform (x86_64 Linux, Apple Silicon macOS) under one SHA256SUMS, each built and smoke-tested on its platform before the tag; the release run verifies the downloaded files and runs the published macOS bundle on a Mac. Limits: no Intel Mac or Linux on ARM build; the macOS programs are signed ad hoc, not notarised; the tarball holds no development node.",
+      "acceptance": "Each release carries a verified tarball per platform that runs `singular --version` with no Nix.",
+      "next": "None for the review. Close #695.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "v0.13.0 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.0"
+        },
+        {
+          "label": "v0.13.1 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.1"
+        },
+        {
+          "label": "Install the commands without Nix",
+          "url": "https://lambdasistemi.github.io/singular/docs/install/"
+        },
+        {
+          "label": "PR #698 executables",
+          "url": "https://github.com/lambdasistemi/singular/pull/698"
+        }
+      ]
+    },
+    {
+      "id": "know-which-build",
+      "group": "command-line-boundary",
+      "title": "Know which release and commit I am running",
+      "persona": "any user of singular or open-datum",
+      "want": "`--version` and the first line of help to print the program, its release and the commit it was built from",
+      "benefit": "I can tell what I am running and report it",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#695 Linux and macOS executables",
+            "url": "https://github.com/lambdasistemi/singular/issues/695"
+          },
+          {
+            "label": "#696 readable help",
+            "url": "https://github.com/lambdasistemi/singular/issues/696"
+          }
+        ],
+        "note": "The identity line came with the executables (PR 698) and the help rewrite (PR 701)."
+      },
+      "owner": "Ticket #695 owner",
+      "state": "delivered",
+      "summary": "Released in 0.13.0: every packaged build (the tarball, nix run, a build from the archive) prints `<program> <release> (commit <commit>)`, and the release checks read it.",
+      "acceptance": "`--version` prints the release version and commit on every packaged build, checked in CI.",
+      "next": "None.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "v0.13.0 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.0"
+        },
+        {
+          "label": "PR #698",
+          "url": "https://github.com/lambdasistemi/singular/pull/698"
+        }
+      ]
+    },
+    {
+      "id": "readable-help",
+      "group": "command-line-boundary",
+      "title": "Read help that says what each command does",
+      "persona": "a Cardano developer new to Singular",
+      "want": "a one-screen overview, per-command help with every option described, its default and environment variable, examples, and short errors that point at the right help",
+      "benefit": "I can use the commands without reading the source",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#696 readable help",
+            "url": "https://github.com/lambdasistemi/singular/issues/696"
+          }
+        ],
+        "note": "Help, usage, refusals and completion on opt-env-conf landed in PR 701; the follow-up on misleading messages and examples is on a parked local branch."
+      },
+      "owner": "Ticket #696 owner",
+      "state": "landed",
+      "summary": "Released in 0.13.0: singular and open-datum are rebuilt on opt-env-conf; the overview fits one screen; every command has its own help with defaults, environment variables, examples for writes and exit statuses; a refused command line prints the refusal, the usage, the nearest command and exits 2; shell completion for bash, zsh and fish. Remaining: some messages are still misleading and some commands lack examples.",
+      "acceptance": "Every command and option meets the cli-user-first bar, help snapshots under test.",
+      "next": "Release the parked follow-up on messages and examples.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "PR #701 help",
+          "url": "https://github.com/lambdasistemi/singular/pull/701"
+        },
+        {
+          "label": "v0.13.0 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.0"
+        }
+      ]
+    },
+    {
+      "id": "settings-once",
+      "group": "command-line-boundary",
+      "title": "Give the chain, contract and registry settings once",
+      "persona": "a Cardano developer running Demo 1",
+      "want": "to put the Koios URL, network magic, network time, blueprint, state directory and state token in environment variables or a singular.json file",
+      "benefit": "I stop typing the same six flags on every command",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#702 settings from environment and file",
+            "url": "https://github.com/lambdasistemi/singular/issues/702"
+          }
+        ],
+        "note": "Delivered by PR 703; the issue is still open. The signer, passphrase, token file and trace settings stay on the command line by design."
+      },
+      "owner": "Ticket #696 owner",
+      "state": "delivered",
+      "summary": "Released in 0.13.0: each of the six settings comes from its flag, then its environment variable (`SINGULAR_KOIOS_URL` and so on), then a key in `singular.json` or the file named by `--config` or `SINGULAR_CONFIG`; a file naming a passphrase is refused.",
+      "acceptance": "The six settings resolve flag, environment, file, default, documented in the command reference.",
+      "next": "None. Close #702.",
+      "dependencies": [
+        "readable-help"
+      ],
+      "evidence": [
+        {
+          "label": "PR #703 settings",
+          "url": "https://github.com/lambdasistemi/singular/pull/703"
+        },
+        {
+          "label": "v0.13.0 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.0"
+        }
+      ]
+    },
+    {
+      "id": "demo1-runbook-on-preprod",
+      "group": "rehearsal-packaging",
+      "title": "Follow Demo 1 on preprod literally from the docs",
+      "persona": "a Cardano developer with test ada",
+      "want": "one page that takes me from the download through every step of Demo 1 on preprod, with faucet amounts, the Koios address, the waits and each expected refusal",
+      "benefit": "I play Demo 1 on a public network without asking anyone",
+      "kind": "product",
+      "tracking": {
+        "kind": "ticketed",
+        "tickets": [
+          {
+            "label": "#694 Demo 1 docs",
+            "url": "https://github.com/lambdasistemi/singular/issues/694"
+          }
+        ],
+        "note": "Closed 19 October (PR 697, PR 700)."
+      },
+      "owner": "Ticket #694 owner",
+      "state": "delivered",
+      "summary": "Published in 0.13.0: the preprod runbook, the archive run page rebuilt so it runs from a plain extraction, the install page, and the Demo 1 shell repository linked as the first way to get the programs. The runbook was written against v0.12.0 and builds or takes the programs from the shell; it does not yet use the executables directly.",
+      "acceptance": "A Cardano user follows the page step by step and sees each expected result and refusal.",
+      "next": "Point the runbook at the executables when the 0.13 series is run on preprod.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "Play Demo 1 on preprod",
+          "url": "https://lambdasistemi.github.io/singular/docs/demo1-on-preprod/"
+        },
+        {
+          "label": "PR #697",
+          "url": "https://github.com/lambdasistemi/singular/pull/697"
+        },
+        {
+          "label": "PR #700",
+          "url": "https://github.com/lambdasistemi/singular/pull/700"
+        }
+      ]
+    },
+    {
+      "id": "readable-release-pages",
+      "group": "rehearsal-packaging",
+      "title": "Understand a release from its page",
+      "persona": "a Cardano developer opening a Singular release",
+      "want": "a title that says what the release gives me, notes in plain language, and steps for the files it actually carries",
+      "benefit": "I know in seconds whether and how to use it",
+      "kind": "operation",
+      "tracking": {
+        "kind": "unticketed",
+        "tickets": [],
+        "note": "Asked by the operator on 20 October; the source fix is PR 705, released in 0.13.1. Disposition: done; the release skill now requires the headline and notes at every release."
+      },
+      "owner": "Milestone 1 owner",
+      "state": "delivered",
+      "summary": "All sixteen releases from 0.2.0 to 0.13.1 have a meaningful title and rewritten notes; three factual errors were corrected (0.4.1, 0.6.0, 0.11.0). The pipeline now titles a release by version, lists each change once and leads with the executables, confirmed on the 0.13.1 page.",
+      "acceptance": "Every release page names what it gives, lists each change once and has steps that match its assets.",
+      "next": "Headline and notes written at every release.",
+      "dependencies": [],
+      "evidence": [
+        {
+          "label": "Releases",
+          "url": "https://github.com/lambdasistemi/singular/releases"
+        },
+        {
+          "label": "PR #705",
+          "url": "https://github.com/lambdasistemi/singular/pull/705"
+        },
+        {
+          "label": "v0.13.1 release",
+          "url": "https://github.com/lambdasistemi/singular/releases/tag/v0.13.1"
+        }
+      ]
     }
   ]
 }
